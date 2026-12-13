@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a1e24">
+  <title>ATA 72 · Engine · FIM</title>
+  <style>
+    :root {color-scheme:dark;--bg:#1a1e24;--panel:#242b34;--ink:#edf0f4;--muted:#b7c0cd;--line:#505c6a;--accent:#e4bd78;--hover:#303c48}
+    * {box-sizing:border-box}
+    body {margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI",Arial,sans-serif}
+    .shell {max-width:1440px;margin:auto;padding:36px 36px 70px}
+    .topline {display:flex;align-items:center;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:16px}
+    header {text-align:center;padding:30px 0 26px}
+    header h1 {display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1.2;font-weight:600;margin:0 0 10px}
+    .chapter {font-size:48px;letter-spacing:.06em;color:var(--accent)}
+    .chapter-title {font-size:24px;letter-spacing:.12em}
+    .library {color:var(--muted);font-size:13px;margin:6px 0 12px}
+    .notice {color:var(--muted);font-size:11px;letter-spacing:.08em;font-weight:700}
+    nav {display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:10px;margin-top:22px}
+    a {color:inherit;text-decoration:none}
+    nav a,.back {display:inline-flex;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:8px 20px;font-size:11px;font-weight:600;letter-spacing:.04em}
+    nav .back-index {gap:9px;margin-right:24px;padding:8px 14px;font-size:12px;letter-spacing:0}
+    .back-index span {color:var(--accent);font-size:18px;line-height:1}
+    a:hover {background:var(--hover);border-color:var(--accent)}
+    :focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+    .card {border:1px solid var(--line);border-radius:3px;background:var(--panel);padding:clamp(22px,4vw,48px)}
+    .empty {text-align:center}
+    h2 {margin:0 0 6px;font-size:22px;font-weight:600}
+    main p {margin:0;color:var(--muted)}
+    #mel {display:none;scroll-margin:16px}
+    #mel:target {display:block}
+    #mel:target ~ #catalogo {display:none}
+    .chapters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin:20px 0}
+    .chapters a {display:flex;align-items:baseline;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:3px}
+    .chapters b {flex:none;color:var(--accent);font:600 14px Consolas,monospace}
+    .chapters a:hover {border-color:var(--accent)}
+    footer {font-size:11px;color:var(--muted);border-top:1px solid var(--line);margin-top:40px;padding-top:16px}
+    @media(max-width:740px) {.shell{padding:20px 16px 40px}.topline{font-size:10px}header{padding:24px 0}.chapter{font-size:36px}.chapter-title{font-size:21px}nav .back-index{margin-right:12px}}
+  </style>
+</head>
+<body><div class="shell">
+<div class="topline"><span>737 NG / Fault Isolation Manual</span></div><header><h1><span class="chapter">ATA 72</span><span class="chapter-title">ENGINE</span></h1><p class="library">Fault Isolation Manual · Fault Library</p><div class="notice">NON APPROVED DATA</div><nav aria-label="Related reference pages"><a class="back-index" href="index.html" aria-label="Back to index"><span aria-hidden="true">&#8592;</span> Index</a><a href="b737ng_ssm_ata72.html">SCHEMATICS</a><a href="b737ng_amm_ata72.html">AMM</a><a href="#mel" aria-label="MEL chapters available in this library">MEL</a></nav></header>
+  <main>
+    <section id="mel" class="card" tabindex="-1" aria-labelledby="mel-title">
+      <h2 id="mel-title">Available MEL chapters</h2>
+      <p>This library has no MEL chapter for ATA 72. Select an available chapter below.</p>
+      <div class="chapters">
+        <a href="b737ng_mel_ata21.html"><b>ATA 21</b> <span lang="en">Air Conditioning</span></a>
+        <a href="b737ng_mel_ata22.html"><b>ATA 22</b> <span lang="en">Autoflight</span></a>
+        <a href="b737ng_mel_ata23.html"><b>ATA 23</b> <span lang="en">Communications</span></a>
+        <a href="b737ng_mel_ata24.html"><b>ATA 24</b> <span lang="en">Electrical Power</span></a>
+        <a href="b737ng_mel_ata25.html"><b>ATA 25</b> <span lang="en">Equipment/Furnishings</span></a>
+        <a href="b737ng_mel_ata26.html"><b>ATA 26</b> <span lang="en">Fire Protection</span></a>
+        <a href="b737ng_mel_ata27.html"><b>ATA 27</b> <span lang="en">Flight Controls</span></a>
+        <a href="b737ng_mel_ata28.html"><b>ATA 28</b> <span lang="en">Fuel</span></a>
+        <a href="b737ng_mel_ata29.html"><b>ATA 29</b> <span lang="en">Hydraulic Power</span></a>
+        <a href="b737ng_mel_ata30.html"><b>ATA 30</b> <span lang="en">Ice and Rain Protection</span></a>
+        <a href="b737ng_mel_ata31.html"><b>ATA 31</b> <span lang="en">Indicating/Recording Systems</span></a>
+        <a href="b737ng_mel_ata32.html"><b>ATA 32</b> <span lang="en">Landing Gear</span></a>
+        <a href="b737ng_mel_ata33.html"><b>ATA 33</b> <span lang="en">Lights</span></a>
+        <a href="b737ng_mel_ata34.html"><b>ATA 34</b> <span lang="en">Navigation</span></a>
+        <a href="b737ng_mel_ata35.html"><b>ATA 35</b> <span lang="en">Oxygen</span></a>
+        <a href="b737ng_mel_ata36.html"><b>ATA 36</b> <span lang="en">Pneumatic</span></a>
+        <a href="b737ng_mel_ata38.html"><b>ATA 38</b> <span lang="en">Water/Waste</span></a>
+        <a href="b737ng_mel_ata46.html"><b>ATA 46</b> <span lang="en">Information Systems</span></a>
+        <a href="b737ng_mel_ata47.html"><b>ATA 47</b> <span lang="en">Inert Gas System</span></a>
+        <a href="b737ng_mel_ata49.html"><b>ATA 49</b> <span lang="en">Airborne Auxiliary Power</span></a>
+        <a href="b737ng_mel_ata52.html"><b>ATA 52</b> <span lang="en">Doors</span></a>
+        <a href="b737ng_mel_ata53.html"><b>ATA 53</b> <span lang="en">Fuselage</span></a>
+        <a href="b737ng_mel_ata55.html"><b>ATA 55</b> <span lang="en">Stabilizer</span></a>
+        <a href="b737ng_mel_ata57.html"><b>ATA 57</b> <span lang="en">Wings</span></a>
+        <a href="b737ng_mel_ata73.html"><b>ATA 73</b> <span lang="en">Engine Fuel and Control</span></a>
+        <a href="b737ng_mel_ata74.html"><b>ATA 74</b> <span lang="en">Ignition</span></a>
+        <a href="b737ng_mel_ata77.html"><b>ATA 77</b> <span lang="en">Engine Indicating</span></a>
+        <a href="b737ng_mel_ata78.html"><b>ATA 78</b> <span lang="en">Engine Exhaust</span></a>
+        <a href="b737ng_mel_ata79.html"><b>ATA 79</b> <span lang="en">Engine Oil</span></a>
+        <a href="b737ng_mel_ata80.html"><b>ATA 80</b> <span lang="en">Starting</span></a>
+      </div>
+      <a class="back" href="#catalogo">← Back to FIM 72</a>
+    </section>
+    <section class="card empty" id="catalogo" tabindex="-1" aria-labelledby="empty-title">
+      <h2 id="empty-title">The ATA 72 fault catalog is empty</h2>
+      <p>No faults or fault isolation tasks have been added to this chapter yet.</p>
+    </section>
+  </main>
+  <footer>ATA 72 · Engine · Fault Isolation Manual</footer>
+</div></body></html>
