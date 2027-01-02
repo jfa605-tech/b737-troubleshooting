@@ -14,14 +14,22 @@
      TEXT:            como funciona
      LOGIC:           la logica que hay detras
      * OFF:           el nombre y el texto de cada posicion
+     NOTE:            la nota del final
+     AT:              donde esta un computador o un circuit breaker.
+                      Se cambia una sola vez, en las dos listas del final
+                      del texto, y cambia en todas las ventanas.
 
   QUE NO HAY QUE TOCAR:
      ID:              une el texto con su boton de la imagen
-     SOURCES:         las fuentes de esa ficha (lista completa al final)
+     COMPUTERS:       los computadores de esa ficha
+     BREAKERS:        los circuit breakers de esa ficha
+                      Puedes quitar o anadir codigos de las listas del final
+                      (unit.fmc1, cb.fmc1...). Entre corchetes va el lado o
+                      el motor: BREAKERS [ENG 1]: cb.fd1
      El orden y el numero de las lineas que empiezan por *
 ======================================================================
 -->
-<html lang="en"><head><meta charset="utf-8"><title>B737 pedestal</title><meta name="claude:search" content="Interactive Boeing 737 NG pedestal: CDUs, lower display, control stand, fire panel, radios and trim. Tap any item to operate it; a callout explains how it works, the logic behind it and its sources, official or not. Training reference only."><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0e1118"></head><body>
+<html lang="en"><head><meta charset="utf-8"><title>B737 pedestal</title><meta name="claude:search" content="Interactive Boeing 737 NG pedestal: CDUs, lower display, control stand, fire panel, radios and trim. Tap any item to operate it; a callout explains how it works, the logic behind it, and the related computers and circuit breakers. Training reference only."><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0e1118"></head><body>
 <script type="text/plain" id="texts">
 
 
@@ -33,7 +41,12 @@
 ID: cdu.screen
 TEXT: Shows the pages of the flight management computer (FMC). The top line is the page title, the middle has six lines on each side, and the bottom line is the scratchpad.
 LOGIC: Whatever you type goes to the scratchpad first. A line select key then moves it to a field. The FMC checks the format before accepting it. The data shown here is only an example.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+COMPUTERS: unit.fmc1, unit.fmc2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
+BREAKERS: cb.fmc1, cb.fmc2, cb.fmcx
 
 === LINE SELECT KEY ===
 ID: cdu.lsk
@@ -41,7 +54,12 @@ TEXT: Works on the line beside it.
 LOGIC: If the scratchpad has text, it moves to that field. If the scratchpad is empty, the field is copied down to it. On lines marked with < or > the key opens another page.
   * OUT: Released.
   * PUSH: Moves data between the scratchpad and the line.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+COMPUTERS: unit.fmc1, unit.fmc2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
+BREAKERS: cb.fmc1, cb.fmc2, cb.fmcx
 
 === INIT REF key ===
 ID: cdu.INIT
@@ -49,7 +67,12 @@ TEXT: Opens initialization and reference pages: IDENT, POS INIT, PERF INIT, TAKE
 LOGIC: The FMC opens the page that fits the flight phase, so one key covers preflight, takeoff and approach.
   * OUT: Released.
   * PUSH: Opens the page.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+COMPUTERS: unit.fmc1, unit.fmc2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
+BREAKERS: cb.fmc1, cb.fmc2, cb.fmcx
 
 === RTE key ===
 ID: cdu.RTE
@@ -57,7 +80,12 @@ TEXT: Opens the route page: origin, destination, airways and waypoints.
 LOGIC: A new route does nothing until it is activated and then confirmed with EXEC.
   * OUT: Released.
   * PUSH: Opens the page.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+COMPUTERS: unit.fmc1, unit.fmc2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
+BREAKERS: cb.fmc1, cb.fmc2, cb.fmcx
 
 === CLB key ===
 ID: cdu.CLB
@@ -65,7 +93,12 @@ TEXT: Opens the climb page: target speed and altitude restrictions.
 LOGIC: VNAV uses it to compute the climb. ECON speed depends on the cost index.
   * OUT: Released.
   * PUSH: Opens the page.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+COMPUTERS: unit.fmc1, unit.fmc2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
+BREAKERS: cb.fmc1, cb.fmc2, cb.fmcx
 
 === CRZ key ===
 ID: cdu.CRZ
@@ -73,7 +106,12 @@ TEXT: Opens the cruise page: cruise altitude, speed, optimum and maximum altitud
 LOGIC: Changing the cruise level here changes the VNAV path and the top of descent.
   * OUT: Released.
   * PUSH: Opens the page.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+COMPUTERS: unit.fmc1, unit.fmc2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
+BREAKERS: cb.fmc1, cb.fmc2, cb.fmcx
 
 === DES key ===
 ID: cdu.DES
@@ -81,7 +119,12 @@ TEXT: Opens the descent page: target speed, path and restrictions.
 LOGIC: The FMC computes the path backwards from the runway to find the top of descent.
   * OUT: Released.
   * PUSH: Opens the page.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+COMPUTERS: unit.fmc1, unit.fmc2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
+BREAKERS: cb.fmc1, cb.fmc2, cb.fmcx
 
 === MENU key ===
 ID: cdu.MENU
@@ -89,7 +132,12 @@ TEXT: Opens the menu of systems that can use the CDU.
 LOGIC: The CDU is a shared terminal: the FMC is one of the systems behind it, and others such as ACARS may be too.
   * OUT: Released.
   * PUSH: Opens the page.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+COMPUTERS: unit.fmc1, unit.fmc2, unit.cmu
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
+BREAKERS: cb.fmc1, cb.fmc2, cb.cmuac, cb.cmudc
 
 === LEGS key ===
 ID: cdu.LEGS
@@ -97,7 +145,12 @@ TEXT: Lists the waypoints in order, with course, distance, speed and altitude.
 LOGIC: LNAV and VNAV fly this list. Check here for route discontinuities, because LNAV does not cross them.
   * OUT: Released.
   * PUSH: Opens the page.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+COMPUTERS: unit.fmc1, unit.fmc2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
+BREAKERS: cb.fmc1, cb.fmc2, cb.fmcx
 
 === DEP ARR key ===
 ID: cdu.DEP
@@ -105,7 +158,12 @@ TEXT: Selects runway, departure (SID), arrival (STAR) and approach.
 LOGIC: It inserts the procedure from the navigation database into LEGS. EXEC confirms it.
   * OUT: Released.
   * PUSH: Opens the page.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+COMPUTERS: unit.fmc1, unit.fmc2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
+BREAKERS: cb.fmc1, cb.fmc2, cb.fmcx
 
 === HOLD key ===
 ID: cdu.HOLD
@@ -113,7 +171,12 @@ TEXT: Creates or shows a holding pattern.
 LOGIC: The hold is added to LEGS at the chosen waypoint. LNAV stays in it until you select the exit.
   * OUT: Released.
   * PUSH: Opens the page.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+COMPUTERS: unit.fmc1, unit.fmc2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
+BREAKERS: cb.fmc1, cb.fmc2, cb.fmcx
 
 === PROG key ===
 ID: cdu.PROG
@@ -121,7 +184,12 @@ TEXT: Shows flight progress: distance, time and fuel at the next points and at d
 LOGIC: It is read-only prediction, computed from present position, wind and fuel.
   * OUT: Released.
   * PUSH: Opens the page.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+COMPUTERS: unit.fmc1, unit.fmc2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
+BREAKERS: cb.fmc1, cb.fmc2, cb.fmcx
 
 === N1 LIMIT key ===
 ID: cdu.N1
@@ -129,7 +197,12 @@ TEXT: Shows and selects the thrust limit: takeoff, derates, climb, cruise and go
 LOGIC: The FMC normally changes the limit with the flight phase. The autothrottle does not exceed the active limit.
   * OUT: Released.
   * PUSH: Opens the page.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+COMPUTERS: unit.fmc1, unit.fmc2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
+BREAKERS: cb.fmc1, cb.fmc2, cb.fmcx
 
 === FIX key ===
 ID: cdu.FIX
@@ -137,7 +210,12 @@ TEXT: Draws radials and distance rings around a chosen fix on the map.
 LOGIC: It is a visual aid only. It does not change the route.
   * OUT: Released.
   * PUSH: Opens the page.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+COMPUTERS: unit.fmc1, unit.fmc2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
+BREAKERS: cb.fmc1, cb.fmc2, cb.fmcx
 
 === PREV PAGE key ===
 ID: cdu.PREV
@@ -145,7 +223,12 @@ TEXT: Shows the previous page when there are several.
 LOGIC: The page number is at the top right, for example 2/3.
   * OUT: Released.
   * PUSH: Opens the page.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+COMPUTERS: unit.fmc1, unit.fmc2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
+BREAKERS: cb.fmc1, cb.fmc2, cb.fmcx
 
 === NEXT PAGE key ===
 ID: cdu.NEXT
@@ -153,7 +236,12 @@ TEXT: Shows the next page when there are several.
 LOGIC: The page number is at the top right, for example 1/3.
   * OUT: Released.
   * PUSH: Opens the page.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+COMPUTERS: unit.fmc1, unit.fmc2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
+BREAKERS: cb.fmc1, cb.fmc2, cb.fmcx
 
 === EXEC key ===
 ID: cdu.EXEC
@@ -161,13 +249,23 @@ TEXT: Confirms a change and makes it active.
 LOGIC: The light bar above it comes on when there is a pending change. With the light off, the key does nothing. This forces a check before LNAV or VNAV follow the new data.
   * OUT: Released.
   * PUSH: Activates the pending change.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+COMPUTERS: unit.fmc1, unit.fmc2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
+BREAKERS: cb.fmc1, cb.fmc2, cb.fmcx
 
 === EXEC light ===
 ID: cdu.execl
 TEXT: White. A change is waiting to be confirmed.
 LOGIC: It turns on with a pending modification and goes out when you press EXEC or erase the change.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+COMPUTERS: unit.fmc1, unit.fmc2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
+BREAKERS: cb.fmc1, cb.fmc2, cb.fmcx
 
 === BRT / DIM ===
 ID: cdu.BRT
@@ -176,7 +274,10 @@ LOGIC: Tap the right side for brighter and the left side for dimmer. Each CDU ha
   * DIM: Dimmer.
   * NORM: Medium.
   * BRT: Brighter.
-SOURCES: none
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
 
 === LETTER KEY ===
 ID: cdu.letter
@@ -184,7 +285,10 @@ TEXT: Types this letter in the scratchpad.
 LOGIC: Nothing changes in the FMC until the text is moved to a line and, if needed, confirmed with EXEC.
   * OUT: Released.
   * PUSH: Types the letter.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
 
 === NUMBER KEY ===
 ID: cdu.digit
@@ -192,7 +296,10 @@ TEXT: Types this character in the scratchpad.
 LOGIC: The +/- key types a minus first, and a plus if pressed again.
   * OUT: Released.
   * PUSH: Types the character.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
 
 === SP key ===
 ID: cdu.SP
@@ -200,7 +307,10 @@ TEXT: Types a space.
 LOGIC: Used mainly in free text messages. Most FMC fields do not take spaces.
   * OUT: Released.
   * PUSH: Types a space.
-SOURCES: none
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
 
 === DEL key ===
 ID: cdu.DEL
@@ -208,7 +318,10 @@ TEXT: Writes DELETE in the scratchpad.
 LOGIC: Press a line select key next to delete that field. Some fields cannot be deleted.
   * OUT: Released.
   * PUSH: Writes DELETE.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
 
 === / key ===
 ID: cdu.SLASH
@@ -216,7 +329,10 @@ TEXT: Types a slash.
 LOGIC: It separates paired values, such as speed/altitude (250/6000) or place/bearing/distance.
   * OUT: Released.
   * PUSH: Types a slash.
-SOURCES: none
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
 
 === CLR key ===
 ID: cdu.CLR
@@ -224,31 +340,54 @@ TEXT: Clears the last character of the scratchpad, or a message.
 LOGIC: A short press removes one character. On the real unit, holding it clears the whole line.
   * OUT: Released.
   * PUSH: Clears one character.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
 
 === CALL light ===
 ID: cdu.CALL
 TEXT: White. Another system connected to the CDU wants attention.
 LOGIC: Press MENU to see which system is calling.
-SOURCES: none
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+COMPUTERS: unit.fmc1, unit.fmc2, unit.cmu
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
+BREAKERS: cb.fmc1, cb.fmc2, cb.cmuac, cb.cmudc
 
 === FAIL light ===
 ID: cdu.FAIL
 TEXT: Amber. The selected FMC has failed.
 LOGIC: With two FMCs, the FMC transfer switch on the overhead panel can move both sides to the good one.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+COMPUTERS: unit.fmc1, unit.fmc2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
+BREAKERS: cb.fmc1, cb.fmc2, cb.fmcx
 
 === MSG light ===
 ID: cdu.MSG
 TEXT: White. The FMC has a message in the scratchpad.
 LOGIC: It goes out when the message is cleared with CLR or its cause is corrected.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+COMPUTERS: unit.fmc1, unit.fmc2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
+BREAKERS: cb.fmc1, cb.fmc2, cb.fmcx
 
 === OFST light ===
 ID: cdu.OFST
 TEXT: White. LNAV is flying a path parallel to the route.
 LOGIC: It comes on when a lateral offset is active and goes out when the airplane returns to the route.
-SOURCES: simtuts
+COMPUTERS [LEFT]: unit.cdu1
+COMPUTERS [RIGHT]: unit.cdu2
+COMPUTERS: unit.fmc1, unit.fmc2
+BREAKERS [LEFT]: cb.cdu1
+BREAKERS [RIGHT]: cb.cdu2
+BREAKERS: cb.fmc1, cb.fmc2, cb.fmcx
 
 
 # ------------------------------------------------------------------
@@ -259,37 +398,48 @@ SOURCES: simtuts
 ID: du.n2
 TEXT: Speed of the high pressure rotor (core), in percent.
 LOGIC: It is the first value to rise during start. The start lever goes to IDLE at about 25% N2 and the starter cuts out at about 56%. The certified maximum is 105% (15,183 rpm). Move the thrust levers to see it change.
-SOURCES: cfm, vault
+COMPUTERS: unit.eec1, unit.eec2, unit.deu1, unit.deu2
+BREAKERS: cb.ldu, cb.deu1, cb.deu1h, cb.deu2, cb.deu2h, cb.eec1a, cb.eec1b, cb.eec2a, cb.eec2b
+NOTE: With the engine running, its own alternator powers the EEC. The ALTN PWR breakers are the airplane supply.
 
 === FF, fuel flow ===
 ID: du.ff
 TEXT: Fuel going to each engine, here in thousands of kilograms per hour.
 LOGIC: It starts when the start lever goes to IDLE, because that lever opens the fuel valves. It drops to zero at CUTOFF or when the fire switch is pulled.
-SOURCES: vault
+COMPUTERS: unit.eec1, unit.eec2, unit.deu1, unit.deu2
+BREAKERS: cb.ldu, cb.deu1, cb.deu1h, cb.deu2, cb.deu2h, cb.eec1a, cb.eec1b, cb.eec2a, cb.eec2b
+NOTE: With the engine running, its own alternator powers the EEC. The ALTN PWR breakers are the airplane supply.
 
 === OIL PRESS ===
 ID: du.oilp
 TEXT: Engine oil pressure.
 LOGIC: Certified minimum is 90 kPa (about 13 psi). In the amber band with takeoff thrust set, do not take off. Below the red line the LOW OIL PRESSURE alert also appears.
-SOURCES: cfm, vault
+COMPUTERS: unit.eec1, unit.eec2, unit.deu1, unit.deu2
+BREAKERS: cb.ldu, cb.deu1, cb.deu1h, cb.deu2, cb.deu2h, cb.eec1a, cb.eec1b, cb.eec2a, cb.eec2b
+NOTE: With the engine running, its own alternator powers the EEC. The ALTN PWR breakers are the airplane supply.
 
 === OIL TEMP ===
 ID: du.oilt
 TEXT: Engine oil temperature in °C.
 LOGIC: Certified continuous maximum is 140 °C above idle. Up to 155 °C is allowed for 45 minutes. It must be rising before takeoff.
-SOURCES: cfm, vault
+COMPUTERS: unit.eec1, unit.eec2, unit.deu1, unit.deu2
+BREAKERS: cb.ldu, cb.deu1, cb.deu1h, cb.deu2, cb.deu2h, cb.eec1a, cb.eec1b, cb.eec2a, cb.eec2b
+NOTE: With the engine running, its own alternator powers the EEC. The ALTN PWR breakers are the airplane supply.
 
 === OIL QTY % ===
 ID: du.oilq
 TEXT: Usable oil quantity in each tank.
 LOGIC: It falls after start, because part of the oil is moving through the engine. A steady fall afterwards means consumption or a leak.
-SOURCES: none
+COMPUTERS: unit.deu1, unit.deu2
+BREAKERS: cb.ldu, cb.deu1, cb.deu1h, cb.deu2, cb.deu2h
+NOTE: No separate breaker for oil quantity was found in the public lists.
 
 === VIB ===
 ID: du.vib
 TEXT: Engine vibration level.
 LOGIC: It has no certified limit in the engine data sheet. A rise together with a change in N1, N2 or EGT suggests damage or ice on the fan blades.
-SOURCES: none
+COMPUTERS: unit.avm, unit.deu1, unit.deu2
+BREAKERS: cb.avm, cb.ldu, cb.deu1, cb.deu1h, cb.deu2, cb.deu2h
 
 
 # ------------------------------------------------------------------
@@ -300,13 +450,17 @@ SOURCES: none
 ID: st.wheel
 TEXT: Moves the horizontal stabilizer by hand through cables. Both wheels are joined. Tap the top for airplane nose down and the bottom for nose up.
 LOGIC: It turns by itself whenever the stabilizer moves electrically, so the crew can see and hear it. Holding it overrides electric trim. It is the last step of the runaway stabilizer procedure and it works without electrical power. About 15 turns move the stabilizer one degree. Fold the handle in when not in use.
-SOURCES: fr, ahstand
+COMPUTERS: unit.fcca, unit.fccb
+BREAKERS: cb.stabact, cb.stabcon, cb.fcca, cb.fccb
+NOTE: By hand the wheel works through cables, with no computer and no electrical power.
 
 === STAB TRIM INDICATOR and GREEN BAND ===
 ID: st.ind
 TEXT: The pointer shows the stabilizer position in units. The green band is the takeoff range.
 LOGIC: If the pointer is outside the green band when thrust is advanced on the ground, the takeoff warning horn sounds. The rule requires a position indicator with the safe takeoff range marked. The exact setting depends on weight, balance and flaps, so the band drawn here is an example.
-SOURCES: p25d, ahstand, wsfc
+COMPUTERS: unit.pseu, unit.aural
+BREAKERS: cb.aural, cb.tocut, cb.pseu1, cb.pseu2
+NOTE: The pointer itself is mechanical. These belong to the takeoff warning that checks the green band.
 
 === SPEED BRAKE LEVER ===
 ID: st.sb
@@ -316,7 +470,9 @@ LOGIC: ARMED prepares automatic extension: at touchdown an actuator moves the le
   * ARMED: Automatic extension ready for landing.
   * FLIGHT DETENT: Maximum flight spoiler position for use in flight.
   * UP: All flight and ground spoilers fully up. Ground use only.
-SOURCES: ahsb, ssfc, p25d
+COMPUTERS: unit.aacu, unit.ra1, unit.ra2, unit.pseu
+BREAKERS: cb.autosb, cb.asin, cb.asout, cb.ra1, cb.ra2
+NOTE: By hand the lever is mechanical. These belong to the automatic extension on landing.
 
 === FORWARD THRUST LEVER ===
 ID: st.thr
@@ -325,7 +481,12 @@ LOGIC: It cannot be advanced while its reverse lever is raised. Advancing it on 
   * TAKEOFF: High thrust.
   * CLIMB: Intermediate thrust.
   * IDLE: Rear stop. Needed to use reverse.
-SOURCES: ahstand, wsfc, arff
+COMPUTERS [ENG 1]: unit.eec1
+COMPUTERS [ENG 2]: unit.eec2
+COMPUTERS: unit.at, unit.pseu
+BREAKERS [ENG 1]: cb.eec1a, cb.eec1b
+BREAKERS [ENG 2]: cb.eec2a, cb.eec2b
+BREAKERS: cb.at1, cb.at2, cb.tocut
 
 === A/T DISENGAGE SWITCH ===
 ID: st.at
@@ -333,7 +494,8 @@ TEXT: Disconnects the autothrottle. There is one on the outside of each thrust l
 LOGIC: The first push releases the A/T ARM switch and flashes the A/T disengage lights. The second push turns the lights off. The levers stay where they are.
   * OUT: Released.
   * PUSH: Disconnects, or cancels the warning.
-SOURCES: ahstand
+COMPUTERS: unit.at
+BREAKERS: cb.at1, cb.at2
 
 === TO/GA SWITCH ===
 ID: st.toga
@@ -341,7 +503,8 @@ TEXT: Takeoff / go-around. Commands takeoff or go-around thrust and flight direc
 LOGIC: On the ground it starts takeoff mode if the autothrottle is armed. Near landing it starts the go-around. The guard against wrong use is that the mode must be armed first.
   * OUT: Released.
   * PUSH: Requests takeoff or go-around.
-SOURCES: ahstand
+COMPUTERS: unit.at, unit.fcca, unit.fccb
+BREAKERS: cb.at1, cb.at2, cb.fcca, cb.fccb
 
 === REVERSE THRUST LEVER ===
 ID: st.rev
@@ -350,7 +513,12 @@ LOGIC: Two interlocks: the forward lever must be at IDLE, and the reverser works
   * DOWN: Reverser stowed.
   * IDLE REVERSE: Reverser opens, engine at idle.
   * FULL REVERSE: Maximum reverse thrust.
-SOURCES: ahstand, vault
+COMPUTERS [ENG 1]: unit.eec1
+COMPUTERS [ENG 2]: unit.eec2
+COMPUTERS: unit.eau, unit.ra1, unit.ra2
+BREAKERS [ENG 1]: cb.rc1, cb.ri1, cb.rl1, cb.rs1
+BREAKERS [ENG 2]: cb.rc2, cb.ri2, cb.rl2, cb.rs2
+BREAKERS: cb.ra1, cb.ra2
 
 === ENGINE START LEVER ===
 ID: st.start
@@ -358,7 +526,11 @@ TEXT: Opens or closes the fuel to its engine and controls ignition.
 LOGIC: IDLE opens the spar valve and the engine fuel valve and gives ignition through the EEC. CUTOFF closes both. In a normal start it goes to IDLE at about 25% N2. It lights up red with an engine fire. In this trainer the start is simplified: IDLE starts the engine.
   * IDLE: Fuel valves open and ignition available.
   * CUTOFF: Fuel valves closed, engine off.
-SOURCES: arff, ahstand, vault
+COMPUTERS [ENG 1]: unit.eec1
+COMPUTERS [ENG 2]: unit.eec2
+BREAKERS [ENG 1]: cb.sl1a, cb.sl1b, cb.spar1, cb.hp1, cb.hpi1, cb.igl1, cb.igr1
+BREAKERS [ENG 2]: cb.sl2a, cb.sl2b, cb.spar2, cb.hp2, cb.hpi2, cb.igl2, cb.igr2
+BREAKERS: cb.sparind
 
 === PARKING BRAKE LEVER ===
 ID: st.pb
@@ -366,13 +538,15 @@ TEXT: Sets the brakes with the airplane parked.
 LOGIC: Press both brake pedals fully, pull the lever, then release the pedals. Pressing the pedals again releases it. It holds the pressure that is there, so it needs hydraulic or accumulator pressure. If set at takeoff thrust, the warning horn sounds.
   * RELEASED: Lever forward.
   * SET: Lever aft, brakes held.
-SOURCES: p25d, ahstand, wsfc
+COMPUTERS: unit.aacu, unit.pseu
+BREAKERS: cb.pb, cb.asin, cb.asout
 
 === PARKING BRAKE light ===
 ID: st.pbl
 TEXT: Red. The parking brake is set.
 LOGIC: It works from the battery, so it is visible with the airplane otherwise unpowered. The rule requires an indication in the cockpit whenever the brake is not fully released. It shows the lever and valve position, not the brake pressure.
-SOURCES: p25d, ahstand
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.pb
 
 === FLAP LEVER ===
 ID: st.flap
@@ -387,13 +561,16 @@ LOGIC: The lever sets a hydraulic valve and the flaps stop when they reach the s
   * 25: Takeoff setting, or transition to landing.
   * 30: Normal landing setting.
   * 40: Landing setting for short runways.
-SOURCES: ahflap, ssfc, wsfc, p25d
+COMPUTERS: unit.fseu, unit.smyd1, unit.smyd2, unit.pseu
+BREAKERS: cb.fseu1, cb.fseu2, cb.flpl, cb.flpr, cb.fllr, cb.flso, cb.slat1, cb.slat2
+NOTE: The lever moves the flap valve through cables. The computers watch for asymmetry and skew, and control load relief and autoslat.
 
 === FLAP GATE ===
 ID: st.gate
 TEXT: Mechanical stop on the lever track, at flaps 1 and flaps 15.
 LOGIC: You must lift the lever to pass it. It stops the crew from retracting too far in a go-around: 15 for a normal one and 1 with one engine inoperative.
-SOURCES: ahflap, ssfc
+COMPUTERS: None. It is a mechanical stop.
+BREAKERS: None.
 
 === GEAR HORN CUTOUT ===
 ID: st.horn
@@ -401,7 +578,8 @@ TEXT: Silences the landing gear warning horn.
 LOGIC: It works only with flaps from UP to 10. With more flap the airplane is clearly landing, so the horn cannot be silenced until the gear is down. The horn sounds with gear up, thrust at idle and below 800 ft, or with landing flap. Try it with Airplane state > Approach, gear up.
   * OUT: Released.
   * PUSH: Silences the horn if the logic allows it.
-SOURCES: ahstand, wsfc, p25d
+COMPUTERS: unit.pseu, unit.aural
+BREAKERS: cb.aural, cb.gearw, cb.pseu1, cb.pseu2
 
 === STAB TRIM CUTOUT, MAIN ELECT ===
 ID: st.cutm
@@ -409,7 +587,8 @@ TEXT: Cuts the electric trim commanded from the control wheel switches.
 LOGIC: It isolates one of the two electric inputs, so on the NG you can stop the pilot trim circuit and keep the autopilot one. In a runaway both switches go to CUTOUT and the crew trims with the wheel. On the MAX these switches are labelled PRI and B/U, are wired in series and both do the same.
   * NORMAL: Guarded position. Wheel switch trim available.
   * CUTOUT: Wheel switch trim disconnected.
-SOURCES: tab, fr, ssfc
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.stabcon, cb.stabact
 
 === STAB TRIM CUTOUT, AUTO PILOT ===
 ID: st.cuta
@@ -417,7 +596,8 @@ TEXT: Cuts the trim commanded by the autopilot and by speed trim.
 LOGIC: On the NG it also disables speed trim, because it uses the same path, while the wheel switches keep working. In a runaway both switches go to CUTOUT.
   * NORMAL: Guarded position. Autopilot trim available.
   * CUTOUT: Autopilot and speed trim disconnected.
-SOURCES: tab, fr, ssfc
+COMPUTERS: unit.fcca, unit.fccb
+BREAKERS: cb.fcca, cb.fccb, cb.stabact, cb.stabcon
 
 
 # ------------------------------------------------------------------
@@ -431,13 +611,18 @@ LOGIC: Each engine has two loops, A and B. In NORMAL both must agree before givi
   * A: Loop A only.
   * NORMAL: Both loops.
   * B: Loop B only.
-SOURCES: r1203, scfire, ahfire
+COMPUTERS: unit.fire
+BREAKERS [ENG 1]: cb.fd1
+BREAKERS [ENG 2]: cb.fd2
 
 === ENG OVERHEAT light ===
 ID: fi.ovht
 TEXT: Amber. The engine area is too hot, but below the fire level.
 LOGIC: It stays on until the temperature falls below the trigger. MASTER CAUTION and OVHT/DET also come on. It also unlocks the fire switch of that engine.
-SOURCES: scfire, ahfire
+COMPUTERS: unit.fire
+BREAKERS [ENG 1]: cb.fd1
+BREAKERS [ENG 2]: cb.fd2
+BREAKERS: cb.fma, cb.dimt, cb.dimb
 
 === FAULT/INOP and OVHT/FIRE TEST ===
 ID: fi.test
@@ -446,7 +631,8 @@ LOGIC: It checks two different things. FAULT/INOP tests the circuits that detect
   * FAULT/INOP: FAULT and APU DET INOP lights should come on.
   * CENTER: Rest position.
   * OVHT/FIRE: Overheat lights, fire switches, WHEEL WELL light and bell should come on.
-SOURCES: r1203, scfire, ahfire
+COMPUTERS: unit.fire, unit.ovht
+BREAKERS: cb.fd1, cb.fd2, cb.fda, cb.fdw, cb.fma
 
 === ENGINE FIRE SWITCH ===
 ID: fi.eng
@@ -456,7 +642,12 @@ LOGIC: Pulling it closes the fuel, hydraulic and bleed air valves, trips the gen
   * UP: Pulled. Isolates the engine and arms the bottles.
   * ROTATE LEFT: Discharges the left bottle.
   * ROTATE RIGHT: Discharges the right bottle.
-SOURCES: arff, r1195, scfire, ahfire
+COMPUTERS: unit.fire
+COMPUTERS [ENG 1]: unit.eec1, unit.gcu1
+COMPUTERS [ENG 2]: unit.eec2, unit.gcu2
+BREAKERS [ENG 1]: cb.fd1, cb.spar1, cb.hp1, cb.hyd1, cb.rc1, cb.gcu1
+BREAKERS [ENG 2]: cb.fd2, cb.spar2, cb.hp2, cb.hyd2, cb.rc2, cb.gcu2
+BREAKERS: cb.fma, cb.exl, cb.exr, cb.exal, cb.exar
 
 === APU FIRE SWITCH ===
 ID: fi.apu
@@ -466,31 +657,37 @@ LOGIC: The APU shuts down by itself when fire is detected. Pulling the switch is
   * UP: Pulled. Isolates the APU and arms its bottle.
   * ROTATE LEFT: Discharges the APU bottle.
   * ROTATE RIGHT: Discharges the APU bottle.
-SOURCES: arff, r1195, scfire, ahfire
+COMPUTERS: unit.fire, unit.apuecu
+BREAKERS: cb.fda, cb.fma, cb.exa, cb.apusw, cb.apuc
 
 === WHEEL WELL light ===
 ID: fi.ww
 TEXT: Red. Fire in the main wheel well.
 LOGIC: It uses a single loop and needs AC power. There is no bottle there. The usual action is to extend the gear, to cool it and take the fire out of the well. The bell and FIRE WARN lights also come on.
-SOURCES: scfire, ahfire
+COMPUTERS: unit.ovht
+BREAKERS: cb.fdw, cb.fma, cb.dimt, cb.dimb
 
 === FAULT light ===
 ID: fi.fault
 TEXT: Amber. The overheat and fire detection of an engine is not working.
 LOGIC: With the switch in NORMAL it needs both loops failed. With A or B, only the selected one. MASTER CAUTION does not come on, so it must be checked by looking at it. Fail one loop below and then both, to see the difference.
-SOURCES: scfire, ahfire
+COMPUTERS: unit.fire
+BREAKERS: cb.fd1, cb.fd2, cb.fma, cb.dimt, cb.dimb
 
 === APU DET INOP light ===
 ID: fi.apuinop
 TEXT: Amber. The APU fire detector has failed.
 LOGIC: The APU has only one loop, so one failure removes the detection. MASTER CAUTION and OVHT/DET come on. Do not use the APU without fire detection.
-SOURCES: scfire, ahfire
+COMPUTERS: unit.fire
+BREAKERS: cb.fda, cb.fma, cb.dimt, cb.dimb
 
 === APU BOTTLE DISCHARGED light ===
 ID: fi.apubot
 TEXT: Amber. The APU bottle is empty or has low pressure.
 LOGIC: It works from bottle pressure, so it also detects a leak. After a discharge it takes a few seconds.
-SOURCES: scfire, ahfire
+COMPUTERS: None. A pressure switch on the bottle turns it on.
+BREAKERS: cb.fma, cb.exa, cb.dimt, cb.dimb
+NOTE: The lists do not name a breaker for this light. These are the nearest ones in the system.
 
 === BELL CUTOUT SWITCH ===
 ID: fi.bell
@@ -498,19 +695,24 @@ TEXT: Silences the fire bell and turns off the two FIRE WARN lights.
 LOGIC: It does not turn off the red fire switch, which stays on while there is heat. It also leaves the system ready, so a second fire rings again. On the ground it silences the APU horn in the wheel well.
   * OUT: Released.
   * PUSH: Silences the bell.
-SOURCES: scfire, ahfire
+COMPUTERS: unit.fire, unit.aural
+BREAKERS: cb.fma, cb.aural
 
 === L BOTTLE DISCHARGED light ===
 ID: fi.botL
 TEXT: Amber. The left engine bottle is empty or has low pressure.
 LOGIC: It comes on a few seconds after rotating an engine fire switch to the left. Either engine can use this bottle.
-SOURCES: r1195, scfire, ahfire
+COMPUTERS: None. A pressure switch on the bottle turns it on.
+BREAKERS: cb.fma, cb.exl, cb.exal, cb.dimt, cb.dimb
+NOTE: The lists do not name a breaker for this light. These are the nearest ones in the system.
 
 === R BOTTLE DISCHARGED light ===
 ID: fi.botR
 TEXT: Amber. The right engine bottle is empty or has low pressure.
 LOGIC: It comes on a few seconds after rotating an engine fire switch to the right. Either engine can use this bottle.
-SOURCES: r1195, scfire, ahfire
+COMPUTERS: None. A pressure switch on the bottle turns it on.
+BREAKERS: cb.fma, cb.exr, cb.exar, cb.dimt, cb.dimb
+NOTE: The lists do not name a breaker for this light. These are the nearest ones in the system.
 
 === EXTINGUISHER TEST SWITCH ===
 ID: fi.ext
@@ -519,19 +721,24 @@ LOGIC: A very small current crosses each squib. If the circuit is complete, the 
   * 1: Tests the first set of circuits.
   * CENTER: Rest position.
   * 2: Tests the second set of circuits.
-SOURCES: scfire, ahfire
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.exl, cb.exr, cb.exal, cb.exar, cb.exa
 
 === EXTINGUISHER TEST light ===
 ID: fi.extl
 TEXT: Green. The squib circuit of this bottle is good.
 LOGIC: It comes on only during the test. If it stays off, that bottle may not fire. L and R are the engine bottles and APU is its own.
-SOURCES: scfire, ahfire
+COMPUTERS: None. It works by direct wiring.
+BREAKERS [L]: cb.exl, cb.exal
+BREAKERS [R]: cb.exr, cb.exar
+BREAKERS [APU]: cb.exa
 
 === FIRE SWITCH PLACARD ===
 ID: fi.plac
 TEXT: Reminder of what the fire switches do. It is not a control.
 LOGIC: The small text cannot be read in the image supplied. The usual message is how to unlock the switch with the override button.
-SOURCES: none
+COMPUTERS: None. It is a placard.
+BREAKERS: None.
 
 
 # ------------------------------------------------------------------
@@ -542,13 +749,25 @@ SOURCES: none
 ID: rt.act
 TEXT: Frequency in use on the selected radio.
 LOGIC: It changes only with the transfer switch, never while you turn the knob. This avoids losing contact while preparing the next frequency.
-SOURCES: ahrtp
+COMPUTERS [LEFT]: unit.vhf1
+COMPUTERS [RIGHT]: unit.vhf2
+COMPUTERS [LOWER RIGHT]: unit.vhf3
+BREAKERS [LEFT]: cb.vhf1
+BREAKERS [RIGHT]: cb.vhf2
+BREAKERS [LOWER RIGHT]: cb.vhf3
+NOTE: No separate breaker for this panel was found in the public lists. These are the radio it normally tunes.
 
 === STANDBY window ===
 ID: rt.sby
 TEXT: Frequency prepared for the next change.
 LOGIC: The frequency selector works on this window. DATA appears when the radio is used for data.
-SOURCES: ahrtp
+COMPUTERS [LEFT]: unit.vhf1
+COMPUTERS [RIGHT]: unit.vhf2
+COMPUTERS [LOWER RIGHT]: unit.vhf3
+BREAKERS [LEFT]: cb.vhf1
+BREAKERS [RIGHT]: cb.vhf2
+BREAKERS [LOWER RIGHT]: cb.vhf3
+NOTE: No separate breaker for this panel was found in the public lists. These are the radio it normally tunes.
 
 === FREQUENCY TRANSFER SWITCH ===
 ID: rt.xfr
@@ -556,13 +775,25 @@ TEXT: Swaps ACTIVE and STANDBY.
 LOGIC: The old frequency goes to STANDBY, so one more push brings it back.
   * OUT: Released.
   * PUSH: Swaps the frequencies.
-SOURCES: ahrtp, sscom
+COMPUTERS [LEFT]: unit.vhf1
+COMPUTERS [RIGHT]: unit.vhf2
+COMPUTERS [LOWER RIGHT]: unit.vhf3
+BREAKERS [LEFT]: cb.vhf1
+BREAKERS [RIGHT]: cb.vhf2
+BREAKERS [LOWER RIGHT]: cb.vhf3
+NOTE: No separate breaker for this panel was found in the public lists. These are the radio it normally tunes.
 
 === OFFSIDE TUNING light ===
 ID: rt.off
 TEXT: White. A radio is being tuned from a panel that is not its usual one.
 LOGIC: It comes on in both panels involved: the one tuning the other side’s radio and the usual panel of that radio. It warns that somebody else can change your frequency.
-SOURCES: ahrtp
+COMPUTERS [LEFT]: unit.vhf1
+COMPUTERS [RIGHT]: unit.vhf2
+COMPUTERS [LOWER RIGHT]: unit.vhf3
+BREAKERS [LEFT]: cb.vhf1
+BREAKERS [RIGHT]: cb.vhf2
+BREAKERS [LOWER RIGHT]: cb.vhf3
+NOTE: No separate breaker for this panel was found in the public lists. These are the radio it normally tunes.
 
 === PANEL OFF SWITCH ===
 ID: rt.OFF
@@ -570,7 +801,13 @@ TEXT: Disconnects this panel from the radios. It lights white when OFF.
 LOGIC: It isolates a faulty panel. The radios keep working and can be tuned from another panel.
   * ON: Panel connected.
   * OFF: Panel disconnected.
-SOURCES: ahrtp, sscom
+COMPUTERS [LEFT]: unit.vhf1
+COMPUTERS [RIGHT]: unit.vhf2
+COMPUTERS [LOWER RIGHT]: unit.vhf3
+BREAKERS [LEFT]: cb.vhf1
+BREAKERS [RIGHT]: cb.vhf2
+BREAKERS [LOWER RIGHT]: cb.vhf3
+NOTE: No separate breaker for this panel was found in the public lists. These are the radio it normally tunes.
 
 === HF SENS ===
 ID: rt.sens
@@ -579,7 +816,13 @@ LOGIC: Lower it to reduce noise. If too low, weak calls and SELCAL can be lost. 
   * LOW: Less noise.
   * MID: Medium.
   * MAX: Maximum sensitivity.
-SOURCES: ahrtp, sscom
+COMPUTERS [LEFT]: unit.hf1
+COMPUTERS [RIGHT]: unit.hf2
+COMPUTERS [LOWER RIGHT]: unit.hf1, unit.hf2
+BREAKERS [LEFT]: cb.hf1
+BREAKERS [RIGHT]: cb.hf2
+BREAKERS [LOWER RIGHT]: cb.hf1, cb.hf2
+NOTE: No separate breaker for this panel was found in the public lists.
 
 === RADIO TUNING SWITCH ===
 ID: rt.radio
@@ -587,7 +830,17 @@ TEXT: Selects the radio that this panel tunes. A white light shows the selected 
 LOGIC: It only decides which radio you tune. To talk on it, select it on the audio panel. Any panel can tune any radio, so a failed panel does not lose a radio.
   * OUT: Released.
   * PUSH: Selects this radio.
-SOURCES: ahrtp, sscom
+COMPUTERS [VHF1]: unit.vhf1
+COMPUTERS [VHF2]: unit.vhf2
+COMPUTERS [VHF3]: unit.vhf3
+COMPUTERS [HF1]: unit.hf1
+COMPUTERS [HF2]: unit.hf2
+BREAKERS [VHF1]: cb.vhf1
+BREAKERS [VHF2]: cb.vhf2
+BREAKERS [VHF3]: cb.vhf3
+BREAKERS [HF1]: cb.hf1
+BREAKERS [HF2]: cb.hf2
+NOTE: No separate breaker for this panel was found in the public lists. These are the radio selected by this switch.
 
 === AM SWITCH ===
 ID: rt.AM
@@ -595,7 +848,9 @@ TEXT: Changes the selected HF radio between AM and USB. The light is on in AM.
 LOGIC: It works only with an HF radio selected. USB is the usual aviation mode because it reaches further with less power.
   * OUT: Released.
   * PUSH: Changes AM / USB.
-SOURCES: ahrtp, sscom
+COMPUTERS: unit.hf1, unit.hf2
+BREAKERS: cb.hf1, cb.hf2
+NOTE: No separate breaker for this panel was found in the public lists.
 
 === VHF TEST SWITCH ===
 ID: rt.TEST
@@ -603,13 +858,21 @@ TEXT: Removes the automatic squelch so background noise is heard.
 LOGIC: If you hear noise, the receiver works. It also helps to hear a very weak station.
   * OUT: Released.
   * PUSH: Opens the squelch.
-SOURCES: ahrtp, sscom
+COMPUTERS: unit.vhf1, unit.vhf2, unit.vhf3
+BREAKERS: cb.vhf1, cb.vhf2, cb.vhf3
+NOTE: No separate breaker for this panel was found in the public lists.
 
 === FREQUENCY SELECTOR ===
 ID: rt.knob
 TEXT: Sets the STANDBY frequency. The outer ring changes MHz and the inner one the decimals.
 LOGIC: VHF goes from 118.000 to 136.975 MHz. With 8.33 kHz spacing six digits are shown. In this trainer the inner step is 25 kHz.
-SOURCES: ahrtp
+COMPUTERS [LEFT]: unit.vhf1
+COMPUTERS [RIGHT]: unit.vhf2
+COMPUTERS [LOWER RIGHT]: unit.vhf3
+BREAKERS [LEFT]: cb.vhf1
+BREAKERS [RIGHT]: cb.vhf2
+BREAKERS [LOWER RIGHT]: cb.vhf3
+NOTE: No separate breaker for this panel was found in the public lists. These are the radio it normally tunes.
 
 
 # ------------------------------------------------------------------
@@ -620,7 +883,10 @@ SOURCES: ahrtp
 ID: na.disp
 TEXT: The top line is the active navigation aid and the bottom line is the standby one, each with its mode.
 LOGIC: ILS and VOR use a frequency in MHz. GLS uses a five digit channel, because the correction comes by data link.
-SOURCES: ahnav
+COMPUTERS [LEFT]: unit.mmr1, unit.vor1, unit.dme1
+COMPUTERS [RIGHT]: unit.mmr2, unit.vor2, unit.dme2
+BREAKERS [LEFT]: cb.ncp1, cb.mmr1, cb.vor1, cb.dme1, cb.ns1
+BREAKERS [RIGHT]: cb.ncp2, cb.mmr2, cb.vor2, cb.dme2, cb.ns2
 
 === TRANSFER SWITCH ===
 ID: na.xfr
@@ -628,7 +894,10 @@ TEXT: Swaps the active and standby lines, with their modes.
 LOGIC: Identify the station by ear or by its code after the change, before using it.
   * OUT: Released.
   * PUSH: Swaps the lines.
-SOURCES: ahnav
+COMPUTERS [LEFT]: unit.mmr1, unit.vor1, unit.dme1
+COMPUTERS [RIGHT]: unit.mmr2, unit.vor2, unit.dme2
+BREAKERS [LEFT]: cb.ncp1, cb.mmr1, cb.vor1, cb.dme1, cb.ns1
+BREAKERS [RIGHT]: cb.ncp2, cb.mmr2, cb.vor2, cb.dme2, cb.ns2
 
 === TEST SWITCH ===
 ID: na.test
@@ -636,7 +905,10 @@ TEXT: Runs the self-test of the active receiver.
 LOGIC: In ILS the pointers go one dot up and left, then one dot down and right, then back. In VOR the flag appears and the needle centers with course 000. In GLS the sequence is like ILS but DME is not tested. The result is seen on the pilot displays.
   * OUT: Released.
   * PUSH: Starts the self-test.
-SOURCES: ahnav
+COMPUTERS [LEFT]: unit.mmr1, unit.vor1, unit.dme1
+COMPUTERS [RIGHT]: unit.mmr2, unit.vor2, unit.dme2
+BREAKERS [LEFT]: cb.ncp1, cb.mmr1, cb.vor1, cb.dme1, cb.ns1
+BREAKERS [RIGHT]: cb.ncp2, cb.mmr2, cb.vor2, cb.dme2, cb.ns2
 
 === MODE SWITCH ===
 ID: na.mode
@@ -644,7 +916,10 @@ TEXT: Changes the type of navigation aid on the standby line: VOR, ILS or GLS.
 LOGIC: It works only on standby, so the approach in use is not affected.
   * OUT: Released.
   * PUSH: Next mode.
-SOURCES: ahnav
+COMPUTERS [LEFT]: unit.mmr1, unit.vor1, unit.dme1
+COMPUTERS [RIGHT]: unit.mmr2, unit.vor2, unit.dme2
+BREAKERS [LEFT]: cb.ncp1, cb.mmr1, cb.vor1, cb.dme1, cb.ns1
+BREAKERS [RIGHT]: cb.ncp2, cb.mmr2, cb.vor2, cb.dme2, cb.ns2
 
 === KEYPAD ===
 ID: na.key
@@ -652,7 +927,9 @@ TEXT: Types the standby frequency or channel.
 LOGIC: The decimal point is added automatically. The first key clears the previous value.
   * OUT: Released.
   * PUSH: Types the digit.
-SOURCES: ahnav
+COMPUTERS: None. The keys work inside the navigation control panel.
+BREAKERS [LEFT]: cb.ncp1
+BREAKERS [RIGHT]: cb.ncp2
 
 === CLR key ===
 ID: na.clr
@@ -660,7 +937,9 @@ TEXT: Clears the standby entry.
 LOGIC: The active frequency does not change.
   * OUT: Released.
   * PUSH: Clears standby.
-SOURCES: ahnav
+COMPUTERS: None. The keys work inside the navigation control panel.
+BREAKERS [LEFT]: cb.ncp1
+BREAKERS [RIGHT]: cb.ncp2
 
 
 # ------------------------------------------------------------------
@@ -671,7 +950,9 @@ SOURCES: ahnav
 ID: ca.extl
 TEXT: Green. The circuit that fires the cargo bottle is good.
 LOGIC: It comes on only while TEST is pressed. There is one for each compartment.
-SOURCES: ahcargo, scfire
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.cx1, cb.cx2
+NOTE: The lists do not say which of the two belongs to each compartment.
 
 === DET SELECT ===
 ID: ca.det
@@ -680,13 +961,17 @@ LOGIC: In NORM both loops must detect smoke, which avoids false alarms. If one l
   * A: Loop A only.
   * NORM: Both loops.
   * B: Loop B only.
-SOURCES: ahcargo, scfire, r858
+COMPUTERS [FWD]: unit.ceuf
+COMPUTERS [AFT]: unit.ceua
+BREAKERS [FWD]: cb.cfa, cb.cfb
+BREAKERS [AFT]: cb.caa, cb.cab
 
 === DETECTOR FAULT light ===
 ID: ca.fault
 TEXT: Amber. A selected detection loop has failed.
 LOGIC: Move DET SELECT to the good loop to recover detection and turn it off.
-SOURCES: ahcargo
+COMPUTERS: unit.ceuf, unit.ceua
+BREAKERS: cb.cfa, cb.cfb, cb.caa, cb.cab, cb.dimt, cb.dimb
 
 === CARGO FIRE TEST ===
 ID: ca.test
@@ -694,7 +979,8 @@ TEXT: Tests both compartments and the bottle circuits.
 LOGIC: The FWD and AFT red lights, the green EXT lights and the bell should come on. The rule requires that the crew can check each detector circuit in flight.
   * OUT: Released.
   * PUSH: Runs the test.
-SOURCES: r858, ahcargo, scfire
+COMPUTERS: unit.ceuf, unit.ceua
+BREAKERS: cb.cfa, cb.cfb, cb.caa, cb.cab, cb.cx1, cb.cx2
 
 === CARGO FIRE ARM and warning ===
 ID: ca.arm
@@ -702,7 +988,11 @@ TEXT: The red half warns of smoke in this compartment. Pushing it arms the bottl
 LOGIC: Arming chooses where the agent goes, but does not discharge it. The indication must reach the crew within one minute of the start of the fire.
   * OFF: Not armed.
   * ARMED: Bottle ready for this compartment.
-SOURCES: r858, ahcargo, scfire
+COMPUTERS [FWD]: unit.ceuf
+COMPUTERS [AFT]: unit.ceua
+BREAKERS [FWD]: cb.cfa, cb.cfb
+BREAKERS [AFT]: cb.caa, cb.cab
+BREAKERS: cb.cx1, cb.cx2, cb.dimt, cb.dimb
 
 === CARGO FIRE DISCH ===
 ID: ca.disch
@@ -710,7 +1000,8 @@ TEXT: Guarded switch. Discharges the bottle into the armed compartment. The ambe
 LOGIC: It does nothing if no compartment is armed. The light can take up to 30 seconds. The agent holds the fire down for at least one hour; it does not guarantee that it is out. With two bottles fitted, the second one goes later, by timer. The number of bottles and the time depend on the airplane.
   * OUT: Released.
   * PUSH: Discharges the bottle, if armed.
-SOURCES: ahcargo, scfire
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.cx1, cb.cx2
 
 
 # ------------------------------------------------------------------
@@ -726,13 +1017,17 @@ LOGIC: Each step adds a function. TCAS needs a transponder with altitude, becaus
   * XPNDR: Replies with altitude. TCAS off.
   * TA: Shows traffic and gives traffic advisories.
   * TA/RA: Also gives climb or descend instructions. Normal in flight.
-SOURCES: aim, tcas, ahatc, gables
+COMPUTERS: unit.atc1, unit.atc2, unit.tcas
+BREAKERS: cb.atc1, cb.atc2, cb.atca, cb.tcas
+NOTE: No separate breaker for this panel was found in the public lists.
 
 === ATC CODE display ===
 ID: at.disp
 TEXT: Shows the code and the transponder in use.
 LOGIC: Four digits from 0 to 7, so 4,096 codes. Special codes: 7500 unlawful interference, 7600 radio failure, 7700 emergency.
-SOURCES: aim, ahatc
+COMPUTERS: unit.atc1, unit.atc2
+BREAKERS: cb.atc1, cb.atc2
+NOTE: No separate breaker for this panel was found in the public lists.
 
 === CODE KEYPAD ===
 ID: at.key
@@ -740,7 +1035,9 @@ TEXT: Types the code. The digits go from 0 to 7.
 LOGIC: The new code is used when the four digits are complete. This avoids passing through 7500, 7600 or 7700 while changing it.
   * OUT: Released.
   * PUSH: Types the digit.
-SOURCES: aim, gables
+COMPUTERS: unit.atc1, unit.atc2
+BREAKERS: cb.atc1, cb.atc2
+NOTE: No separate breaker for this panel was found in the public lists.
 
 === CLR key ===
 ID: at.clr
@@ -748,7 +1045,9 @@ TEXT: Clears the code being typed.
 LOGIC: The previous code keeps transmitting until the new one is complete.
   * OUT: Released.
   * PUSH: Clears the entry.
-SOURCES: gables
+COMPUTERS: unit.atc1, unit.atc2
+BREAKERS: cb.atc1, cb.atc2
+NOTE: No separate breaker for this panel was found in the public lists.
 
 === TEST button ===
 ID: at.test
@@ -756,7 +1055,9 @@ TEXT: Starts the self-test of the transponder and TCAS.
 LOGIC: The result is seen and heard on the pilot displays. It can be inhibited in flight.
   * OUT: Released.
   * PUSH: Starts the self-test.
-SOURCES: tcas, gables
+COMPUTERS: unit.atc1, unit.atc2, unit.tcas
+BREAKERS: cb.atc1, cb.atc2, cb.tcas
+NOTE: No separate breaker for this panel was found in the public lists.
 
 === IDENT button ===
 ID: at.ident
@@ -764,13 +1065,17 @@ TEXT: Highlights your airplane on the controller’s screen.
 LOGIC: Press it only when ATC asks for it (“squawk ident”). It works for a few seconds and stops by itself. It has no effect in STBY.
   * OUT: Released.
   * PUSH: Sends the identification.
-SOURCES: aim, gables
+COMPUTERS: unit.atc1, unit.atc2
+BREAKERS: cb.atc1, cb.atc2
+NOTE: No separate breaker for this panel was found in the public lists.
 
 === XPNDR FAIL light ===
 ID: at.fail
 TEXT: Amber. The selected transponder has failed.
 LOGIC: It stays off in STBY. Select the other transponder: if the light goes out, the fault is in the first one.
-SOURCES: ahatc, gables
+COMPUTERS: unit.atc1, unit.atc2
+BREAKERS: cb.atc1, cb.atc2, cb.atca
+NOTE: No separate breaker for this panel was found in the public lists.
 
 === XPNDR 1 / 2 ===
 ID: at.sel
@@ -778,7 +1083,9 @@ TEXT: Selects transponder 1 or 2.
 LOGIC: Only one transmits. If both did, ATC would see two replies from the same airplane.
   * 1: Transponder 1.
   * 2: Transponder 2.
-SOURCES: ahatc, gables
+COMPUTERS: unit.atc1, unit.atc2
+BREAKERS: cb.atc1, cb.atc2, cb.atca
+NOTE: No separate breaker for this panel was found in the public lists.
 
 === ABV / N / BLW ===
 ID: at.vert
@@ -787,7 +1094,9 @@ LOGIC: It changes only what you see. TCAS keeps watching all the traffic and ale
   * ABV: More traffic above.
   * N: Normal band.
   * BLW: More traffic below.
-SOURCES: tcas, gables
+COMPUTERS: unit.tcas
+BREAKERS: cb.tcas
+NOTE: No separate breaker for this panel was found in the public lists.
 
 
 # ------------------------------------------------------------------
@@ -802,7 +1111,9 @@ LOGIC: The radar sees water drops, not clouds. Turbulence is detected only where
   * WX: Weather.
   * WX+T: Weather and turbulence.
   * MAP: Ground returns.
-SOURCES: wxfc
+COMPUTERS: unit.wxr, unit.deu1, unit.deu2
+BREAKERS: cb.wxr
+NOTE: No separate breaker for this panel was found in the public lists.
 
 === GAIN ===
 ID: wx.gain
@@ -811,13 +1122,17 @@ LOGIC: In AUTO the colors are calibrated and mean a real rain intensity. Out of 
   * AUTO: Calibrated.
   * MID: Manual.
   * MAX: Maximum sensitivity.
-SOURCES: wxfc
+COMPUTERS: unit.wxr, unit.deu1, unit.deu2
+BREAKERS: cb.wxr
+NOTE: No separate breaker for this panel was found in the public lists.
 
 === TILT ===
 ID: wx.tilt
 TEXT: Tilts the antenna up or down, in degrees from the horizon.
 LOGIC: The antenna is stabilized by the inertial system, so the angle holds in turns. Too high passes over the storm. Too low fills the screen with ground.
-SOURCES: wxfc
+COMPUTERS: unit.wxr, unit.deu1, unit.deu2
+BREAKERS: cb.wxr
+NOTE: No separate breaker for this panel was found in the public lists.
 
 
 # ------------------------------------------------------------------
@@ -828,7 +1143,8 @@ SOURCES: wxfc
 ID: tr.ind
 TEXT: Shows the rudder trim in units, left or right.
 LOGIC: If the indicator fails, an OFF flag appears. Check that it is at zero before takeoff.
-SOURCES: ahtrim, ssfc
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.rtri
 
 === RUDDER TRIM CONTROL ===
 ID: tr.rud
@@ -837,7 +1153,8 @@ LOGIC: It moves the neutral point of the rudder, so the pedals move too. It is u
   * NOSE LEFT: Trims to the left.
   * CENTER: Rest position.
   * NOSE RIGHT: Trims to the right.
-SOURCES: sib, ahtrim, ssfc
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.rtrc, cb.rtri
 
 === AILERON TRIM SWITCH ===
 ID: tr.ail
@@ -846,7 +1163,8 @@ LOGIC: One switch arms and the other gives direction, so one failure or one acci
   * LEFT WING DOWN: Rolls to the left.
   * CENTER: Rest position.
   * RIGHT WING DOWN: Rolls to the right.
-SOURCES: ahtrim, ssfc
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.atrc
 
 
 # ------------------------------------------------------------------
@@ -859,13 +1177,44 @@ TEXT: Selects the system you talk on. It lights up when selected.
 LOGIC: Only one at a time, so you never talk on two radios. Selecting one also lets you hear it, even with its receiver switch off.
   * OUT: Released.
   * PUSH: Selects this system to transmit.
-SOURCES: ahacp, sscom
+COMPUTERS: unit.reu
+COMPUTERS [VHF-1]: unit.vhf1
+COMPUTERS [VHF-2]: unit.vhf2
+COMPUTERS [VHF-3]: unit.vhf3
+COMPUTERS [HF-1]: unit.hf1
+COMPUTERS [HF-2]: unit.hf2
+COMPUTERS [PA]: unit.pa
+BREAKERS [CAPTAIN]: cb.audc
+BREAKERS [FIRST OFFICER]: cb.audf
+BREAKERS [VHF-1]: cb.vhf1
+BREAKERS [VHF-2]: cb.vhf2
+BREAKERS [VHF-3]: cb.vhf3
+BREAKERS [HF-1]: cb.hf1
+BREAKERS [HF-2]: cb.hf2
+BREAKERS [INT]: cb.intw
+BREAKERS [PA]: cb.pa
+BREAKERS [CABIN]: cb.crew
 
 === CALL light ===
 ID: ac.call
 TEXT: White, with a chime. Somebody is calling on this system.
 LOGIC: It resets when you select that microphone and talk. PA has no call light because nobody calls through it.
-SOURCES: ahacp
+COMPUTERS: unit.reu
+COMPUTERS [VHF-1]: unit.vhf1, unit.selcal
+COMPUTERS [VHF-2]: unit.vhf2, unit.selcal
+COMPUTERS [VHF-3]: unit.vhf3, unit.selcal
+COMPUTERS [HF-1]: unit.hf1, unit.selcal
+COMPUTERS [HF-2]: unit.hf2, unit.selcal
+BREAKERS [CAPTAIN]: cb.audc
+BREAKERS [FIRST OFFICER]: cb.audf
+BREAKERS [VHF-1]: cb.vhf1, cb.selcal
+BREAKERS [VHF-2]: cb.vhf2, cb.selcal
+BREAKERS [VHF-3]: cb.vhf3, cb.selcal
+BREAKERS [HF-1]: cb.hf1, cb.selcal
+BREAKERS [HF-2]: cb.hf2, cb.selcal
+BREAKERS [INT]: cb.intw
+BREAKERS [PA]: cb.pa
+BREAKERS [CABIN]: cb.crew
 
 === RECEIVER SWITCH ===
 ID: ac.rcv
@@ -873,7 +1222,33 @@ TEXT: Turns listening to this system on or off. Turning it sets the volume.
 LOGIC: Several can be on together. It affects only this crew member’s audio.
   * OFF: Not heard.
   * ON: Heard. Light on.
-SOURCES: ahacp, sscom
+COMPUTERS: unit.reu
+COMPUTERS [VHF-1]: unit.vhf1
+COMPUTERS [VHF-2]: unit.vhf2
+COMPUTERS [VHF-3]: unit.vhf3
+COMPUTERS [HF-1]: unit.hf1
+COMPUTERS [HF-2]: unit.hf2
+COMPUTERS [PA]: unit.pa
+COMPUTERS [NAV-1]: unit.vor1, unit.mmr1
+COMPUTERS [NAV-2]: unit.vor2, unit.mmr2
+COMPUTERS [ADF-1]: unit.adf1
+COMPUTERS [ADF-2]: unit.adf2
+COMPUTERS [MKR]: unit.vor1
+BREAKERS [CAPTAIN]: cb.audc
+BREAKERS [FIRST OFFICER]: cb.audf
+BREAKERS [VHF-1]: cb.vhf1
+BREAKERS [VHF-2]: cb.vhf2
+BREAKERS [VHF-3]: cb.vhf3
+BREAKERS [HF-1]: cb.hf1
+BREAKERS [HF-2]: cb.hf2
+BREAKERS [INT]: cb.intw
+BREAKERS [PA]: cb.pa
+BREAKERS [CABIN]: cb.crew
+BREAKERS [NAV-1]: cb.vor1, cb.mmr1
+BREAKERS [NAV-2]: cb.vor2, cb.mmr2
+BREAKERS [ADF-1]: cb.adf1
+BREAKERS [ADF-2]: cb.adf2
+BREAKERS [MKR]: cb.vor1
 
 === SPKR SWITCH ===
 ID: ac.spkr
@@ -881,7 +1256,9 @@ TEXT: Sends the selected audio to the speaker above.
 LOGIC: It has no effect in ALT mode. Warning sounds do not depend on it.
   * OFF: Speaker off.
   * ON: Speaker on.
-SOURCES: ahacp, sscom
+COMPUTERS: unit.reu
+BREAKERS [CAPTAIN]: cb.audc
+BREAKERS [FIRST OFFICER]: cb.audf
 
 === R/T – I/C SWITCH ===
 ID: ac.ptt
@@ -890,7 +1267,10 @@ LOGIC: R/T talks on the system chosen with the mic selector. I/C talks directly 
   * R/T: Talks on the selected system.
   * CENTER: Rest position.
   * I/C: Talks on the interphone.
-SOURCES: ahacp, sscom
+COMPUTERS: unit.reu
+BREAKERS [CAPTAIN]: cb.audc, cb.ipcd, cb.ipcb
+BREAKERS [FIRST OFFICER]: cb.audf, cb.ipfd, cb.ipfb
+BREAKERS: cb.intw
 
 === V – B – R FILTER ===
 ID: ac.filt
@@ -899,7 +1279,9 @@ LOGIC: The Morse identifier and the voice share the same signal. V removes the c
   * V: Voice only.
   * B: Both.
   * R: Station identifier only.
-SOURCES: ahacp, sscom
+COMPUTERS: unit.reu
+BREAKERS [CAPTAIN]: cb.audc
+BREAKERS [FIRST OFFICER]: cb.audf
 
 === ALT – NORM SWITCH ===
 ID: ac.alt
@@ -907,7 +1289,11 @@ TEXT: NORM is normal use. ALT is the emergency mode if the audio system fails.
 LOGIC: ALT connects the headset directly to one radio, VHF 1 for the captain. The other selectors and the speaker stop working, and that pilot no longer hears GPWS or altitude alerts.
   * ALT: Degraded mode.
   * NORM: Normal.
-SOURCES: sscom, ahacp
+COMPUTERS: unit.reu
+COMPUTERS [CAPTAIN]: unit.vhf1
+COMPUTERS [FIRST OFFICER]: unit.vhf2
+BREAKERS [CAPTAIN]: cb.audc, cb.ipcd, cb.ipcb, cb.vhf1
+BREAKERS [FIRST OFFICER]: cb.audf, cb.ipfd, cb.ipfb, cb.vhf2
 
 
 # ------------------------------------------------------------------
@@ -918,13 +1304,17 @@ SOURCES: sscom, ahacp
 ID: ad.act
 TEXT: ADF frequency in use, in kHz.
 LOGIC: The letters show the mode, ADF or ANT.
-SOURCES: ahadf
+COMPUTERS: unit.adf1, unit.adf2
+BREAKERS: cb.adf1, cb.adf2
+NOTE: No separate breaker for this panel was found in the public lists. ADF 2 is optional.
 
 === STANDBY frequency ===
 ID: ad.sby
 TEXT: Prepared ADF frequency, in kHz.
 LOGIC: Range from 190 to 1750 kHz, so it includes NDB beacons and also AM broadcast stations.
-SOURCES: ahadf
+COMPUTERS: unit.adf1, unit.adf2
+BREAKERS: cb.adf1, cb.adf2
+NOTE: No separate breaker for this panel was found in the public lists. ADF 2 is optional.
 
 === TFR SWITCH ===
 ID: ad.xfr
@@ -932,7 +1322,9 @@ TEXT: Swaps the active and standby frequencies.
 LOGIC: Listen to the identifier after the change. The ADF has no failure flag for a wrong station.
   * OUT: Released.
   * PUSH: Swaps the frequencies.
-SOURCES: ahadf
+COMPUTERS: unit.adf1, unit.adf2
+BREAKERS: cb.adf1, cb.adf2
+NOTE: No separate breaker for this panel was found in the public lists. ADF 2 is optional.
 
 === ADF / ANT ===
 ID: ad.mode
@@ -940,7 +1332,9 @@ TEXT: Selects bearing with audio, or audio only.
 LOGIC: ANT uses only the sense antenna and is heard better, but gives no bearing. Use it to identify, then return to ADF.
   * ADF: Bearing on the displays, and audio.
   * ANT: Better audio, no bearing.
-SOURCES: ahadf
+COMPUTERS: unit.adf1, unit.adf2
+BREAKERS: cb.adf1, cb.adf2
+NOTE: No separate breaker for this panel was found in the public lists. ADF 2 is optional.
 
 === TONE ===
 ID: ad.tone
@@ -948,13 +1342,17 @@ TEXT: Adds a tone to beacons that transmit without modulation.
 LOGIC: Those beacons switch the carrier on and off and are silent. The tone makes their code audible.
   * OFF: Normal.
   * ON: Tone added.
-SOURCES: ahadf
+COMPUTERS: unit.adf1, unit.adf2
+BREAKERS: cb.adf1, cb.adf2
+NOTE: No separate breaker for this panel was found in the public lists. ADF 2 is optional.
 
 === FREQUENCY SELECTOR ===
 ID: ad.knob
 TEXT: Three rings: hundreds, tens and units with tenths.
 LOGIC: It changes only the standby frequency.
-SOURCES: ahadf
+COMPUTERS: unit.adf1, unit.adf2
+BREAKERS: cb.adf1, cb.adf2
+NOTE: No separate breaker for this panel was found in the public lists. ADF 2 is optional.
 
 
 # ------------------------------------------------------------------
@@ -967,7 +1365,8 @@ TEXT: Feeds paper while pressed.
 LOGIC: Used to bring a message out or after changing the roll. It prints nothing.
   * OUT: Released.
   * PUSH: Feeds paper.
-SOURCES: none
+COMPUTERS: None. The function is inside the printer.
+BREAKERS: cb.prt
 
 === RESET ===
 ID: pr.reset
@@ -975,7 +1374,8 @@ TEXT: Clears the printer alert.
 LOGIC: It turns off the message light. If the fault is still there, FAIL comes back.
   * OUT: Released.
   * PUSH: Clears the alert.
-SOURCES: none
+COMPUTERS: None. The function is inside the printer.
+BREAKERS: cb.prt
 
 === TEST ===
 ID: pr.test
@@ -983,43 +1383,50 @@ TEXT: Prints a test pattern and turns on the lights.
 LOGIC: It checks the print head and the lights without using another system.
   * OUT: Released.
   * PUSH: Prints a test.
-SOURCES: none
+COMPUTERS: None. The function is inside the printer.
+BREAKERS: cb.prt
 
 === PAPER DOOR FASTENER ===
 ID: pr.knob
 TEXT: Round fastener between the switches and the lights. It seems to hold the door for changing the paper.
 LOGIC: Its label cannot be read in the image, so this is a guess.
-SOURCES: none
+COMPUTERS: None. The function is inside the printer.
+BREAKERS: cb.prt
 
 === MSG light ===
 ID: pr.msg
 TEXT: Blue. A message has been printed or is waiting.
 LOGIC: Blue means information, no fault. RESET turns it off.
-SOURCES: none
+COMPUTERS: None. The function is inside the printer.
+BREAKERS: cb.prt
 
 === PAPER light ===
 ID: pr.paper
 TEXT: Amber. There is little paper left.
 LOGIC: It leaves some margin to finish the current message. Check it with the FULL – EMPTY window.
-SOURCES: none
+COMPUTERS: None. The function is inside the printer.
+BREAKERS: cb.prt
 
 === FAIL light ===
 ID: pr.fail
 TEXT: Amber. The printer has failed.
 LOGIC: Messages can still be read on the CDU. Nothing essential for flight depends on the printer.
-SOURCES: none
+COMPUTERS: None. The function is inside the printer.
+BREAKERS: cb.prt
 
 === PAPER WINDOW ===
 ID: pr.gauge
 TEXT: Shows how much paper is left, from FULL to EMPTY.
 LOGIC: It is a direct view of the roll, so it works without power.
-SOURCES: none
+COMPUTERS: None. The function is inside the printer.
+BREAKERS: cb.prt
 
 === PAPER OUTPUT ===
 ID: pr.out
 TEXT: Printed messages come out here: weather, clearances, loadsheet and maintenance reports.
 LOGIC: The printer only prints. The data comes from other systems such as ACARS or the FMC, depending on the airline.
-SOURCES: none
+COMPUTERS: unit.dfdau, unit.cmu
+BREAKERS: cb.prt, cb.acms, cb.cmuac, cb.cmudc
 
 
 # ------------------------------------------------------------------
@@ -1032,19 +1439,22 @@ TEXT: Guarded switch that bypasses the control column cutout switches.
 LOGIC: Normally, moving the column against the electric trim stops it. That protects from a runaway, but if those switches fail they would leave you without electric trim. OVERRIDE recovers it. It does not bypass the STAB TRIM CUTOUT switches.
   * OVERRIDE: Electric trim works whatever the column position.
   * NORMAL: Guarded position. Column cutout active.
-SOURCES: ssfc, fr
+COMPUTERS: unit.door
+BREAKERS: cb.door
 
 === LOCK FAIL light ===
 ID: do.fail
 TEXT: Amber. The door lock has failed or has no power.
 LOGIC: It comes on with the selector in AUTO and a failed lock, or with the access system switch at OFF. The door may not be locked electrically.
-SOURCES: ahdoor
+COMPUTERS: unit.door
+BREAKERS: cb.door
 
 === AUTO UNLK light ===
 ID: do.unlk
 TEXT: Amber. Somebody has typed the emergency code and the door will unlock.
 LOGIC: It flashes with a chime during a delay, so the pilots can reject it with DENY. If nobody answers, the door unlocks. The delay covers the case of an incapacitated crew. Here it lasts 10 seconds.
-SOURCES: ahdoor
+COMPUTERS: unit.door
+BREAKERS: cb.door
 
 === FLT DK DOOR SELECTOR ===
 ID: do.sel
@@ -1053,7 +1463,8 @@ LOGIC: Push it in to turn it to UNLKD, but not for DENY, so that rejecting is qu
   * UNLKD: Unlocked while held.
   * AUTO: Locked. Allows entry by code after the delay.
   * DENY: Rejects the request.
-SOURCES: r795, ahdoor, sib
+COMPUTERS: unit.door
+BREAKERS: cb.door
 
 
 # ------------------------------------------------------------------
@@ -1067,7 +1478,8 @@ LOGIC: It is reflected light: it shows the levers and also anything on them. Use
   * OFF: Off.
   * MID: Medium.
   * BRIGHT: Maximum.
-SOURCES: ahlight
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.flood, cb.floods
 
 === PANEL ===
 ID: li.panel
@@ -1076,7 +1488,8 @@ LOGIC: The light comes through the lettering, so it can be read at night without
   * OFF: Off.
   * MID: Medium.
   * BRIGHT: Maximum.
-SOURCES: ahlight
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.stand, cb.elex
 
 
 # ------------------------------------------------------------------
@@ -1089,7 +1502,9 @@ TEXT: Shows or removes the entry camera picture on an inboard display.
 LOGIC: It uses the display opposite the engine display, so engine data is never covered. It needs the IFE/PASS SEAT switch ON.
   * OUT: Released.
   * PUSH: Shows or removes the picture.
-SOURCES: ahdoor
+COMPUTERS: unit.cam
+BREAKERS: cb.cam
+NOTE: This system is optional. No NG breaker was found for it in the public lists.
 
 === CAM SEL ===
 ID: vi.cam
@@ -1098,222 +1513,789 @@ LOGIC: The three views let you identify the person and check that nobody is hidd
   * L: The person from behind, at the door.
   * C: The person from the front.
   * R: Forward galley area.
-SOURCES: ahdoor
+COMPUTERS: unit.cam
+BREAKERS: cb.cam
+NOTE: This system is optional. No NG breaker was found for it in the public lists.
 
 
 # ------------------------------------------------------------------
-# SOURCES (OFFICIAL: YES or NO)
+# COMPUTERS: NAME AND POSITION
 # ------------------------------------------------------------------
 
-=== EASA Type Certificate Data Sheet IM.A.120, Boeing 737 (Issue 29) ===
-ID: source.tcds
-OFFICIAL: YES
-COVERS: Which 737 models are certified and their basic data.
-LINK: https://www.easa.europa.eu/en/downloads/7297/en
+=== FMC 1, flight management computer ===
+ID: unit.fmc1
+AT: E5-2 shelf, electronics compartment
 
-=== EASA Type Certificate Data Sheet E.004, CFM56-7B engine (Issue 07) ===
-ID: source.cfm
-OFFICIAL: YES
-COVERS: Engine limits: N1, N2, EGT, oil pressure and oil temperature.
-LINK: https://www.easa.europa.eu/en/downloads/7795/en
+=== FMC 2, flight management computer ===
+ID: unit.fmc2
+AT: E5-2 shelf, electronics compartment
+NOTE: Only if the second FMC is installed.
 
-=== Boeing 737 rescue and fire fighting data (ARFF) ===
-ID: source.arff
-OFFICIAL: YES
-COVERS: Boeing drawing and steps for the fire switches, start levers and thrust levers.
-LINK: https://www.boeing.com/resources/boeingdotcom/commercial/airports/arff/arff737.pdf
+=== CDU, left ===
+ID: unit.cdu1
+AT: P9 forward electronics panel
 
-=== FAA 737 Technical Advisory Board final report ===
-ID: source.tab
-OFFICIAL: YES
-COVERS: How the NG and MAX stabilizer trim cutout switches differ, and speed trim.
-LINK: https://www.faa.gov/sites/faa.gov/files/2022-08/737_Technical_Advisory_Board_Final_Report.pdf
+=== CDU, right ===
+ID: unit.cdu2
+AT: P9 forward electronics panel
 
-=== FAA final rule 2020-25844 on the 737 MAX (Federal Register) ===
-ID: source.fr
-OFFICIAL: YES
-COVERS: Stabilizer trim wheel, trim priorities, column cutout and cutout switches of earlier 737s.
-LINK: https://www.govinfo.gov/content/pkg/FR-2020-11-20/html/2020-25844.htm
+=== CMU, communications management unit (ACARS) ===
+ID: unit.cmu
+AT: E4-1 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
 
-=== FAA bulletin SIB NM-15-03, published by EASA ===
-ID: source.sib
-OFFICIAL: YES
-COVERS: Rudder trim moved by mistake instead of the door selector on a 737-700 in 2011.
-LINK: https://ad.easa.europa.eu/blob/NM1503.pdf/SIB_NM-15-03_1
+=== DEU 1, display electronics unit ===
+ID: unit.deu1
+AT: Electronics compartment
+NOTE: Shelf not confirmed.
 
-=== FAA rules, 14 CFR Part 25 Subpart D ===
-ID: source.p25d
-OFFICIAL: YES
-COVERS: Why takeoff warning, gear horn, trim marks, flap lever and parking brake light exist (25.677 to 25.735).
-LINK: https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-25/subpart-D
+=== DEU 2, display electronics unit ===
+ID: unit.deu2
+AT: Electronics compartment
+NOTE: Shelf not confirmed.
 
-=== FAA rule 14 CFR 25.1203, fire detector system ===
-ID: source.r1203
-OFFICIAL: YES
-COVERS: Fire detectors must be quick and testable in flight.
-LINK: https://www.law.cornell.edu/cfr/text/14/25.1203
+=== EEC 1, electronic engine control ===
+ID: unit.eec1
+AT: Engine 1, right side of the fan case
 
-=== FAA rule 14 CFR 25.1195, fire extinguishing systems ===
-ID: source.r1195
-OFFICIAL: YES
-COVERS: Two discharges per engine, one is enough for the APU.
-LINK: https://www.law.cornell.edu/cfr/text/14/25.1195
+=== EEC 2, electronic engine control ===
+ID: unit.eec2
+AT: Engine 2, right side of the fan case
 
-=== FAA rule 14 CFR 25.858, cargo smoke detection ===
-ID: source.r858
-OFFICIAL: YES
-COVERS: Cargo fire indication to the crew within one minute.
-LINK: https://www.law.cornell.edu/cfr/text/14/25.858
+=== AVM signal conditioner (airborne vibration monitor) ===
+ID: unit.avm
+AT: Electronics compartment
+NOTE: Shelf not confirmed.
 
-=== FAA rule 14 CFR 25.795, security ===
-ID: source.r795
-OFFICIAL: YES
-COVERS: Strength of the flight deck door.
-LINK: https://www.law.cornell.edu/cfr/text/14/25.795
+=== FCC A, flight control computer ===
+ID: unit.fcca
+AT: E1-1 shelf, electronics compartment
 
-=== FAA Aeronautical Information Manual, chapter 4-1 ===
-ID: source.aim
-OFFICIAL: YES
-COVERS: Transponder use, IDENT, altitude reporting and special codes.
-LINK: https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html
+=== FCC B, flight control computer ===
+ID: unit.fccb
+AT: E1-4 shelf, electronics compartment
 
-=== FAA Advisory Circular AC 20-151C, TCAS II ===
-ID: source.tcas
-OFFICIAL: YES
-COVERS: What a TCAS control panel must offer, and when advisories are inhibited.
-LINK: https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_20-151C.pdf
+=== Autothrottle computer ===
+ID: unit.at
+AT: E1 rack, electronics compartment
+NOTE: Shelf not confirmed.
 
-=== AviationHunt: control stand ===
-ID: source.ahstand
-OFFICIAL: NO
-COVERS: Levers, stabilizer trim and parking brake. It mixes in MAX labels.
-LINK: https://www.aviationhunt.com/boeing-737-control-stand/
+=== PSEU, proximity switch electronics unit ===
+ID: unit.pseu
+AT: Forward electronics compartment
+NOTE: Exact position not confirmed.
 
-=== AviationHunt: speed brake lever ===
-ID: source.ahsb
-OFFICIAL: NO
-COVERS: Lever positions and lights.
-LINK: https://www.aviationhunt.com/b737-speed-brake-lever-and-lights/
+=== Aural warning module ===
+ID: unit.aural
+AT: Flight deck, forward pedestal area (P9)
+NOTE: Position not confirmed.
 
-=== AviationHunt: flap lever ===
-ID: source.ahflap
-OFFICIAL: NO
-COVERS: Detents, gates and load relief.
-LINK: https://www.aviationhunt.com/b737-flap-lever-and-position-indicator/
+=== Antiskid / autobrake control unit ===
+ID: unit.aacu
+AT: E1-3 shelf, electronics compartment
 
-=== AviationHunt: overheat and fire panel ===
-ID: source.ahfire
-OFFICIAL: NO
-COVERS: Every switch and light of the fire panel.
-LINK: https://www.aviationhunt.com/b737-overheat-fire-protection-panel/
+=== FSEU, flap/slat electronics unit ===
+ID: unit.fseu
+AT: E1-1 shelf, electronics compartment
 
-=== AviationHunt: cargo fire panel ===
-ID: source.ahcargo
-OFFICIAL: NO
-COVERS: Every switch and light of the cargo fire panel.
-LINK: https://www.aviationhunt.com/b737-cargo-fire-control-panel/
+=== SMYD 1, stall management yaw damper ===
+ID: unit.smyd1
+AT: E3-2 shelf, electronics compartment
 
-=== AviationHunt: radio tuning panel ===
-ID: source.ahrtp
-OFFICIAL: NO
-COVERS: Every switch and light of the radio panel.
-LINK: https://www.aviationhunt.com/b737-radio-tuning-panel/
+=== SMYD 2, stall management yaw damper ===
+ID: unit.smyd2
+AT: E3-2 shelf, electronics compartment
 
-=== AviationHunt: navigation control panel ===
-ID: source.ahnav
-OFFICIAL: NO
-COVERS: Keys and self-test sequence.
-LINK: https://www.aviationhunt.com/b737-navigation-control-panel/
+=== Radio altimeter 1 ===
+ID: unit.ra1
+AT: E2-1 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
 
-=== AviationHunt: transponder panel ===
-ID: source.ahatc
-OFFICIAL: NO
-COVERS: Transponder modes and lights.
-LINK: https://www.aviationhunt.com/b737-transponder-panel/
+=== Radio altimeter 2 ===
+ID: unit.ra2
+AT: E3-1 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
 
-=== AviationHunt: audio control panel ===
-ID: source.ahacp
-OFFICIAL: NO
-COVERS: Microphone and receiver switches.
-LINK: https://www.aviationhunt.com/b737-audio-control-panel/
+=== Engine accessory unit (thrust reverser logic) ===
+ID: unit.eau
+AT: Electronics compartment
+NOTE: Shelf not found in public lists.
 
-=== AviationHunt: aileron and rudder trim panel ===
-ID: source.ahtrim
-OFFICIAL: NO
-COVERS: Trim switches and indicator.
-LINK: https://www.aviationhunt.com/b737-aileron-and-rudder-trim-panel/
+=== Engine and APU fire detection control module ===
+ID: unit.fire
+AT: E2-2 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
 
-=== AviationHunt: ADF control panel ===
-ID: source.ahadf
-OFFICIAL: NO
-COVERS: ADF modes and tuning.
-LINK: https://www.aviationhunt.com/b737-adf-control-panel/
+=== Compartment overheat detection control module (wheel well, wing and body) ===
+ID: unit.ovht
+AT: E1-4 shelf, electronics compartment
 
-=== AviationHunt: door lock and entry video panel ===
-ID: source.ahdoor
-OFFICIAL: NO
-COVERS: Door selector, lights and cameras.
-LINK: https://www.aviationhunt.com/b737-flight-deck-door-lock-and-entry-video-panel/
+=== GCU 1, generator control unit ===
+ID: unit.gcu1
+AT: E2-1 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
 
-=== AviationHunt: cockpit lighting ===
-ID: source.ahlight
-OFFICIAL: NO
-COVERS: Confirms that the flood and panel controls are here, little more.
-LINK: https://www.aviationhunt.com/b737-cockpit-lighting-control/
+=== GCU 2, generator control unit ===
+ID: unit.gcu2
+AT: E4-2 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
 
-=== Smart Cockpit: 737 fire protection summary (PDF) ===
-ID: source.scfire
-OFFICIAL: NO
-COVERS: Loop logic, bottles and power sources.
-LINK: https://www.flaps2approach.com/s/737-Fire-Protection-Systems-Summary-Smart-Cockpit.pdf
+=== APU ECU, electronic control unit ===
+ID: unit.apuecu
+AT: E6-2 shelf, aft cargo compartment, right side
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
 
-=== SlideShare: B737 NG flight controls, by theoryce ===
-ID: source.ssfc
-OFFICIAL: NO
-COVERS: NG trim cutout, trim override, rudder and aileron trim.
-LINK: https://www.slideshare.net/theoryce/b737-ng-flight-controls
+=== Cargo electronic unit, FWD ===
+ID: unit.ceuf
+AT: Forward cargo compartment, left side of the ceiling
 
-=== SlideShare: B737 NG communications, by theoryce ===
-ID: source.sscom
-OFFICIAL: NO
-COVERS: Audio panel, degraded mode and radio tuning.
-LINK: https://www.slideshare.net/slideshow/b737-ng-communications/29381095
+=== Cargo electronic unit, AFT ===
+ID: unit.ceua
+AT: Aft cargo compartment, left side of the ceiling
 
-=== Brainscape cards: weather radar panel ===
-ID: source.wxfc
-OFFICIAL: NO
-COVERS: Radar with TEST, WX, WX/TURB and MAP, like the one in this image.
-LINK: https://www.brainscape.com/flashcards/weather-radar-panel-10222032/packs/18237434
+=== VHF 1 transceiver ===
+ID: unit.vhf1
+AT: E1-3 shelf, electronics compartment
 
-=== Brainscape cards: warning systems ===
-ID: source.wsfc
-OFFICIAL: NO
-COVERS: Takeoff configuration and gear warning conditions.
-LINK: https://www.brainscape.com/flashcards/warning-systems-13709753/packs/21461112
+=== VHF 2 transceiver ===
+ID: unit.vhf2
+AT: E1-5 shelf, electronics compartment
 
-=== SimTuts: 737 CDU and FMC explained ===
-ID: source.simtuts
-OFFICIAL: NO
-COVERS: CDU keys and lights.
-LINK: https://simtuts.com/guides/boeing-737-cdu-fmc-explained
+=== VHF 3 transceiver ===
+ID: unit.vhf3
+AT: E3-3 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
 
-=== B737 Vault: engines ===
-ID: source.vault
-OFFICIAL: NO
-COVERS: Engine start, start levers, reversers and oil.
-LINK: https://arvb.pages.dev/vault/B737-Engines
+=== HF 1 transceiver ===
+ID: unit.hf1
+AT: E6-2 shelf, aft cargo compartment, right side
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
 
-=== Manual page for the Gables G7490 ATC/TCAS panel ===
-ID: source.gables
-OFFICIAL: NO
-COVERS: Transponder panel with keypad. Third-party copy of a manufacturer manual.
-LINK: https://manualedistruzioni.it/gables-engineering/gps/g7490-07/manual/1vb0h
+=== HF 2 transceiver ===
+ID: unit.hf2
+AT: E6-2 shelf, aft cargo compartment, right side
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
 
-=== No public source found ===
-ID: source.none
-OFFICIAL: NO
-COVERS: Written from general knowledge. Check it first in your manual.
-LINK: 
+=== REU, remote electronics unit (audio) ===
+ID: unit.reu
+AT: E4-1 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
+
+=== SELCAL decoder ===
+ID: unit.selcal
+AT: E4-1 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
+
+=== PA amplifier ===
+ID: unit.pa
+AT: E1-3 shelf, electronics compartment
+
+=== MMR 1, multi-mode receiver (ILS, GPS) ===
+ID: unit.mmr1
+AT: E1-2 shelf, electronics compartment
+
+=== MMR 2, multi-mode receiver (ILS, GPS) ===
+ID: unit.mmr2
+AT: E1-4 shelf, electronics compartment
+
+=== VOR / marker beacon receiver 1 ===
+ID: unit.vor1
+AT: E1-2 shelf, electronics compartment
+
+=== VOR / marker beacon receiver 2 ===
+ID: unit.vor2
+AT: E1-4 shelf, electronics compartment
+
+=== DME interrogator 1 ===
+ID: unit.dme1
+AT: E1-2 shelf, electronics compartment
+
+=== DME interrogator 2 ===
+ID: unit.dme2
+AT: E1-5 shelf, electronics compartment
+
+=== ADF receiver 1 ===
+ID: unit.adf1
+AT: E3-1 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
+
+=== ADF receiver 2 ===
+ID: unit.adf2
+AT: E3-1 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
+
+=== ATC transponder 1 ===
+ID: unit.atc1
+AT: E1-2 shelf, electronics compartment
+
+=== ATC transponder 2 ===
+ID: unit.atc2
+AT: E1-5 shelf, electronics compartment
+
+=== TCAS computer ===
+ID: unit.tcas
+AT: E1-1 shelf, electronics compartment
+
+=== Weather radar receiver / transmitter ===
+ID: unit.wxr
+AT: Position not confirmed for the NG
+NOTE: The 737 MAX list puts it on shelf E1-2.
+
+=== DFDAU, flight data acquisition unit (ACMS) ===
+ID: unit.dfdau
+AT: E3-2 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
+
+=== Flight deck door access control unit ===
+ID: unit.door
+AT: Position not found in public lists
+
+=== Entry camera interface unit ===
+ID: unit.cam
+AT: Position not found in public lists
+NOTE: Optional equipment that varies by operator.
+
+
+# ------------------------------------------------------------------
+# CIRCUIT BREAKERS: NAME, PANEL AND GRID
+# ------------------------------------------------------------------
+
+=== FMCS CDU 1 ===
+ID: cb.cdu1
+AT: P18-2 A7
+
+=== FMCS CDU 2 ===
+ID: cb.cdu2
+AT: P6-1 D15
+
+=== FMCS CMPTR 1 ===
+ID: cb.fmc1
+AT: P18-2 A6
+
+=== FMCS CMPTR 2 ===
+ID: cb.fmc2
+AT: P6-1 D16
+
+=== FMCS XFR ===
+ID: cb.fmcx
+AT: P6-1 E15
+
+=== CMU 1 AC ===
+ID: cb.cmuac
+AT: P6-1 E8
+
+=== CMU / ACARS DC ===
+ID: cb.cmudc
+AT: P6-1 E9
+
+=== DISPLAY CTR LWR ===
+ID: cb.ldu
+AT: P6-1 E12
+NOTE: The MAX list gives this position to another system, because the MAX has no lower display.
+
+=== DISPLAY DEU 1 PRI ===
+ID: cb.deu1
+AT: P18-2 D5
+
+=== DISPLAY DEU 1 HOLDUP ===
+ID: cb.deu1h
+AT: P6-1 D10
+
+=== DISPLAY DEU 2 PRI ===
+ID: cb.deu2
+AT: P6-1 D11
+
+=== DISPLAY DEU 2 HOLDUP ===
+ID: cb.deu2h
+AT: P6-1 D9
+
+=== ENGINE 1 ALTN PWR CHAN A ===
+ID: cb.eec1a
+AT: P18-2 A5
+
+=== ENGINE 1 ALTN PWR CHAN B ===
+ID: cb.eec1b
+AT: P18-2 A4
+
+=== ENGINE 2 ALTN PWR CHAN A ===
+ID: cb.eec2a
+AT: P6-2 D8
+
+=== ENGINE 2 ALTN PWR CHAN B ===
+ID: cb.eec2b
+AT: P6-2 D7
+
+=== ENGINE VIBRATION MONITOR ===
+ID: cb.avm
+AT: P6-2 A2
+NOTE: Found in only one public list.
+
+=== STAB TRIM ACTUATOR ===
+ID: cb.stabact
+AT: P6-2 D10
+
+=== STAB TRIM CONT ===
+ID: cb.stabcon
+AT: P6-2 B10
+
+=== AFCS SYS A FCC DC ===
+ID: cb.fcca
+AT: P18-1 D2
+
+=== AFCS SYS B FCC DC ===
+ID: cb.fccb
+AT: P6-2 B3
+
+=== TAKEOFF WARNING CUTOFF ===
+ID: cb.tocut
+AT: P6-3 C18
+NOTE: Found in only one public list.
+
+=== LANDING GEAR AURAL WARN ===
+ID: cb.aural
+AT: P6-3 D18
+
+=== LANDING GEAR LATCH & PRESS WARN ===
+ID: cb.gearw
+AT: P6-3 B17
+
+=== PSEU PRI ===
+ID: cb.pseu1
+AT: P6-3 D1
+
+=== PSEU ALTN ===
+ID: cb.pseu2
+AT: P6-3 D2
+
+=== AUTO SPEED BRAKE ===
+ID: cb.autosb
+AT: P6-2 B9
+
+=== ANTISKID INBD ===
+ID: cb.asin
+AT: P6-3 E16
+
+=== ANTISKID OUTBD ===
+ID: cb.asout
+AT: P6-3 E18
+
+=== RADIO ALTM 1 ===
+ID: cb.ra1
+AT: P18-1 B4
+
+=== RADIO ALTM 2 ===
+ID: cb.ra2
+AT: P6-1 A16
+
+=== AUTOTHROTTLE DC 1 ===
+ID: cb.at1
+AT: P18-1 E1
+
+=== AUTOTHROTTLE DC 2 ===
+ID: cb.at2
+AT: P18-1 E3
+NOTE: Found in only one public list.
+
+=== ENGINE 1 THRUST REVERSER CONT ===
+ID: cb.rc1
+AT: P18-2 B5
+
+=== ENGINE 1 THRUST REVERSER IND ===
+ID: cb.ri1
+AT: P18-2 B4
+NOTE: Found in only one public list.
+
+=== ENGINE 1 THRUST REVERSER INTLK ===
+ID: cb.rl1
+AT: P18-2 B6
+
+=== ENGINE 1 THRUST REVERSER SYNC LOCK ===
+ID: cb.rs1
+AT: P18-2 B7
+
+=== ENGINE 2 THRUST REVERSER CONT ===
+ID: cb.rc2
+AT: P6-2 C7
+
+=== ENGINE 2 THRUST REVERSER IND ===
+ID: cb.ri2
+AT: P6-2 C8
+NOTE: Found in only one public list.
+
+=== ENGINE 2 THRUST REVERSER INTLK ===
+ID: cb.rl2
+AT: P6-2 C6
+
+=== ENGINE 2 THRUST REVERSER SYNC LOCK ===
+ID: cb.rs2
+AT: P6-2 C5
+
+=== ENGINE 1 START LEVER CHAN A ===
+ID: cb.sl1a
+AT: P18-2 B1
+
+=== ENGINE 1 START LEVER CHAN B ===
+ID: cb.sl1b
+AT: P18-2 B2
+
+=== FUEL SPAR VALVE ENG 1 ===
+ID: cb.spar1
+AT: P6-3 B4
+
+=== ENGINE 1 HPSOV CONT ===
+ID: cb.hp1
+AT: P6-3 E5
+
+=== ENGINE 1 HPSOV IND ===
+ID: cb.hpi1
+AT: P6-3 E6
+
+=== ENGINE 1 IGNITION LEFT ===
+ID: cb.igl1
+AT: P18-2 A3
+
+=== ENGINE 1 IGNITION RIGHT ===
+ID: cb.igr1
+AT: P18-2 A1
+
+=== ENGINE 2 START LEVER CHAN A ===
+ID: cb.sl2a
+AT: P6-2 B6
+
+=== ENGINE 2 START LEVER CHAN B ===
+ID: cb.sl2b
+AT: P6-2 B7
+
+=== FUEL SPAR VALVE ENG 2 ===
+ID: cb.spar2
+AT: P6-3 B3
+
+=== ENGINE 2 HPSOV CONT ===
+ID: cb.hp2
+AT: P6-3 E3
+
+=== ENGINE 2 HPSOV IND ===
+ID: cb.hpi2
+AT: P6-3 E4
+
+=== ENGINE 2 IGNITION LEFT ===
+ID: cb.igl2
+AT: P6-2 D6
+
+=== ENGINE 2 IGNITION RIGHT ===
+ID: cb.igr2
+AT: P6-2 D4
+
+=== FUEL SPAR VALVE IND ===
+ID: cb.sparind
+AT: P6-3 B5
+
+=== LANDING GEAR PARKING BRAKE ===
+ID: cb.pb
+AT: P6-3 B16
+
+=== FSEU DC 1 ===
+ID: cb.fseu1
+AT: P6-2 A8
+
+=== FSEU DC 2 ===
+ID: cb.fseu2
+AT: P6-2 A9
+
+=== FLAP LOAD RELIEF ===
+ID: cb.fllr
+AT: P6-2 A6
+
+=== FLAP SHUTOFF VALVES ===
+ID: cb.flso
+AT: P6-2 A7
+
+=== TE FLAP POS/SKEW SNSR & IND LEFT ===
+ID: cb.flpl
+AT: P6-2 A12
+
+=== TE FLAP POS/SKEW SNSR & IND RIGHT ===
+ID: cb.flpr
+AT: P6-2 A11
+
+=== AUTOSLAT DC 1 ===
+ID: cb.slat1
+AT: P6-2 C14
+
+=== AUTOSLAT DC 2 ===
+ID: cb.slat2
+AT: P6-2 B14
+
+=== FIRE DETECTION ENG 1 ===
+ID: cb.fd1
+AT: P6-2 A24
+
+=== FIRE DETECTION ENG 2 ===
+ID: cb.fd2
+AT: P6-2 A22
+
+=== FIRE DETECTION APU ===
+ID: cb.fda
+AT: P6-2 A23
+
+=== FIRE DETECTION OVHT WW WING BODY ===
+ID: cb.fdw
+AT: P6-2 A19
+
+=== FIRE DETECTION MA WARN & CONT ===
+ID: cb.fma
+AT: P6-2 A21
+
+=== FIRE EXTINGUISHERS LEFT ===
+ID: cb.exl
+AT: P6-2 B22
+
+=== FIRE EXTINGUISHERS RIGHT ===
+ID: cb.exr
+AT: P6-2 B20
+
+=== FIRE EXTINGUISHERS ALTN L ===
+ID: cb.exal
+AT: P6-2 B24
+
+=== FIRE EXTINGUISHERS ALTN R ===
+ID: cb.exar
+AT: P6-2 B23
+
+=== FIRE EXTINGUISHERS APU ===
+ID: cb.exa
+AT: P6-2 B21
+NOTE: One list also shows C23, which is the captain interphone.
+
+=== APU FIRE SW POWER ===
+ID: cb.apusw
+AT: P6-2 B19
+
+=== AUX POWER UNIT CONT ===
+ID: cb.apuc
+AT: P6-4 A14
+
+=== HYDRAULIC SHUTOFF VALVE ENG 1 ===
+ID: cb.hyd1
+AT: P6-2 C19
+
+=== HYDRAULIC SHUTOFF VALVE ENG 2 ===
+ID: cb.hyd2
+AT: P6-2 C18
+
+=== GENERATOR CONT UNIT 1 ===
+ID: cb.gcu1
+AT: P6-4 F10
+
+=== GENERATOR CONT UNIT 2 ===
+ID: cb.gcu2
+AT: P6-4 F11
+
+=== CARGO FIRE FWD DET A ===
+ID: cb.cfa
+AT: P18-3 C17
+
+=== CARGO FIRE FWD DET B ===
+ID: cb.cfb
+AT: P18-3 C16
+
+=== CARGO FIRE AFT DET A ===
+ID: cb.caa
+AT: P18-3 C19
+
+=== CARGO FIRE AFT DET B ===
+ID: cb.cab
+AT: P18-3 C18
+
+=== CARGO FIRE EXT 1 ===
+ID: cb.cx1
+AT: P18-3 B17
+
+=== CARGO FIRE EXT 2 ===
+ID: cb.cx2
+AT: P18-3 B16
+
+=== IND MASTER DIM, DIM/TEST CONT ===
+ID: cb.dimt
+AT: P6-3 D11
+
+=== IND MASTER DIM BAT ===
+ID: cb.dimb
+AT: P6-3 D12
+
+=== COMMUNICATIONS VHF 1 ===
+ID: cb.vhf1
+AT: P18-2 D11
+
+=== COMMUNICATIONS VHF 2 ===
+ID: cb.vhf2
+AT: P6-1 C3
+
+=== COMMUNICATIONS VHF 3 ===
+ID: cb.vhf3
+AT: P18-2 D12
+
+=== COMMUNICATIONS HF 1 ===
+ID: cb.hf1
+AT: P18-2 E11
+
+=== COMMUNICATIONS HF 2 ===
+ID: cb.hf2
+AT: P6-1 D2
+
+=== COMMUNICATIONS SELCAL ===
+ID: cb.selcal
+AT: P18-2 D15
+
+=== COMMUNICATIONS PA AMPL BAT ===
+ID: cb.pa
+AT: P6-1 D4
+
+=== AUDIO CAPT ===
+ID: cb.audc
+AT: P6-2 D23
+
+=== AUDIO F/O ===
+ID: cb.audf
+AT: P6-2 D22
+
+=== INTPH AND WARN ===
+ID: cb.intw
+AT: P6-2 D21
+
+=== INTERPHONE POWER CAPT DC 2 ===
+ID: cb.ipcd
+AT: P6-2 C23
+
+=== INTERPHONE POWER CAPT BAT ===
+ID: cb.ipcb
+AT: P6-2 C24
+
+=== INTERPHONE POWER F/O DC 2 ===
+ID: cb.ipfd
+AT: P6-2 C21
+
+=== INTERPHONE POWER F/O BAT ===
+ID: cb.ipfb
+AT: P6-2 C22
+
+=== PASSENGER CABIN CREW CALL ===
+ID: cb.crew
+AT: P18-3 A9
+
+=== NAV CONT PNL 1 ===
+ID: cb.ncp1
+AT: P18-1 A3
+
+=== NAV CONT PNL 2 ===
+ID: cb.ncp2
+AT: P6-1 A15
+
+=== MMR 1 ===
+ID: cb.mmr1
+AT: P18-1 A2
+
+=== MMR 2 ===
+ID: cb.mmr2
+AT: P6-1 A13
+
+=== VOR/MKR BCN 1 ===
+ID: cb.vor1
+AT: P18-1 A1
+
+=== VOR 2 ===
+ID: cb.vor2
+AT: P6-1 A12
+
+=== DME 1 ===
+ID: cb.dme1
+AT: P18-1 B3
+
+=== DME 2 ===
+ID: cb.dme2
+AT: P6-1 A14
+
+=== NAV SNSR DC-1 ===
+ID: cb.ns1
+AT: P18-1 B1
+
+=== NAV SNSR DC-2 ===
+ID: cb.ns2
+AT: P6-1 A10
+
+=== ADF 1 ===
+ID: cb.adf1
+AT: P18-1 A4
+
+=== ADF 2 ===
+ID: cb.adf2
+AT: P6-1 A17
+
+=== ATC 1 ===
+ID: cb.atc1
+AT: P18-1 B5
+
+=== ATC 2 ===
+ID: cb.atc2
+AT: P6-1 D14
+
+=== ATC ANT SWITCH ===
+ID: cb.atca
+AT: P6-1 E14
+
+=== TCAS ===
+ID: cb.tcas
+AT: P18-1 B6
+
+=== WEATHER RADAR RT ===
+ID: cb.wxr
+AT: P6-1 D13
+
+=== TRIM IND RUD ===
+ID: cb.rtri
+AT: P6-2 D16
+
+=== TRIM CONT RUD ===
+ID: cb.rtrc
+AT: P6-2 D19
+
+=== TRIM CONT AIL ===
+ID: cb.atrc
+AT: P6-2 D18
+
+=== PRINTER ===
+ID: cb.prt
+AT: P6-1 E5
+
+=== ACMS ===
+ID: cb.acms
+AT: P6-1 E4
+NOTE: Found in only one public list.
+
+=== DOOR LOCK ===
+ID: cb.door
+AT: P6-3 E1
+
+=== SURVEILLANCE CAMERA ===
+ID: cb.cam
+AT: P6-5 B1
+NOTE: Found only in the 737 MAX list. The NG position may be different.
+
+=== PANEL FLOOD CONT ===
+ID: cb.flood
+AT: P6-3 A11
+
+=== PANEL FLOOD STBY ===
+ID: cb.floods
+AT: P6-3 A12
+
+=== CONTROL CABIN LIGHTING CONT STAND ===
+ID: cb.stand
+AT: P6-3 A8
+
+=== PANEL & INSTR ELEX PANEL ===
+ID: cb.elex
+AT: P6-3 C10
 
 </script>
 <!-- ===== FIN DE LOS TEXTOS. De aqui para abajo no hace falta tocar nada. ===== -->
@@ -1375,31 +2357,30 @@ input{width:100%;font:inherit;padding:11px 12px;color:var(--ink);background:#171
 .al div{padding:8px 12px;border-radius:4px;background:#160b05;border:2px solid #ff3b2e;font-size:14px;line-height:1.35;color:#ffe3dc}.al b{display:block;font:700 17px Bahnschrift,"Roboto Condensed","Arial Narrow",sans-serif;color:#ff6a5a}.al .amber{border-color:#ff9a2a;color:#ffecd0}.al .amber b{color:#ffc04a}
 .pop h3{margin:14px 0 0;font-size:16px;color:var(--glow);font-weight:600}.pop h3+p{margin-top:2px}
 .tag.red{color:#ffd0c8;border-color:#ff3b2e;background:#3a0b06}.tag.white{color:#fff;border-color:#dfe3e8;background:#3b4148}
-.src{list-style:none;margin:6px 0 0;padding:0;font-size:14px;line-height:1.4}.src li{padding:7px 0;border-top:1px solid #ffffff1c}.src a{color:#cfe0ff}.src i{font-style:normal;font-weight:700;padding:1px 7px;border-radius:2px;margin-right:6px;font-size:13px;white-space:nowrap}
-.src .of{background:#1d5c33;color:#dcffe4}.src .no{background:#5a4320;color:#ffe6b8}.src span{display:block;color:var(--soft);margin-top:2px}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px}.acts button:only-child{grid-column:1/-1}
 .acts output{grid-column:1/-1;font-size:20px;text-align:center;padding:4px;color:var(--ink);background:#12161c;border-radius:3px}
 @media(min-width:761px){.view{margin-left:172px}.go{top:76px;transform:none}}
-.menu.wide{width:min(560px,calc(100vw - 24px))}
 @media(max-width:760px){.go{top:auto;bottom:0;left:0;right:0;transform:none;display:flex;overflow-x:auto;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:#0e1118e6;scrollbar-width:none}.go button{flex:none;white-space:nowrap}.zoom{bottom:66px;left:auto;right:8px;flex-direction:column}.al{top:116px;bottom:auto;right:8px;width:min(330px,calc(100vw - 70px));left:8px}.al div{padding:5px 10px;font-size:13px}.view{margin-bottom:56px}.pop{z-index:7}}
 @media(min-width:761px){.toast{top:auto;bottom:20px}}
 @media(max-width:760px){.al{display:flex;flex-wrap:wrap;gap:4px;top:104px;width:auto;right:8px;font-size:0}.al div{font-size:0;padding:3px 8px}.al b{font-size:14px}.toast{top:142px}}
+
+.units,.cbs{list-style:none;margin:4px 0 0;padding:0;line-height:1.4}.units li,.cbs li{padding:6px 0;border-top:1px solid #ffffff1c}.units small,.cbs small{display:block;font-size:14px;color:var(--soft)}
+.cbs li{display:grid;grid-template-columns:52px 1fr}.cbs li.pn{display:block;border:0;padding:10px 0 4px;font-size:14px;color:var(--soft)}.cbs b{font:700 17px Consolas,"Roboto Mono",Menlo,monospace;color:var(--glow)}.cbs small{grid-column:2}
+.pop .chk{font-size:14px;color:var(--soft)}
 </style>
 <header>
   <h1>B737 pedestal</h1>
   <p class="warn"><b>NOT UPDATED DATA</b><span>Reference only</span></p>
   <nav>
     <button id="bState" aria-expanded="false" aria-controls="menu">Airplane state</button>
-    <button id="bSrc" aria-expanded="false" aria-controls="srcs">Sources</button>
     <button id="bFind" aria-expanded="false" aria-controls="find">Find</button>
   </nav>
 </header>
 <main class="view" id="view"><div class="stage" id="stage"></div></main>
 <div class="zoom"><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Fit</button><button id="zin" aria-label="Zoom in">+</button></div>
 <section class="plate menu" id="menu" aria-label="Airplane state" hidden></section>
-<section class="plate menu" id="find" aria-label="Find a switch or light" hidden><input id="q" type="search" placeholder="Switch or light, e.g. fire switch" aria-label="Find a switch or light"><div id="list"></div></section>
+<section class="plate menu" id="find" aria-label="Find a switch or light" hidden><input id="q" type="search" placeholder="Name, computer or breaker, e.g. P6-2 A24" aria-label="Find by name, computer or circuit breaker"><div id="list"></div></section>
 <section class="plate pop" id="pop" role="dialog" aria-labelledby="pt" hidden></section>
-<section class="plate menu wide" id="srcs" aria-label="Sources" hidden></section>
 <div class="go" id="go"></div><div class="al" id="al" role="status"></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -1448,236 +2429,152 @@ const IMG_ORIG=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAkACQAAD/4QB0RXhpZgAA
 "CSz0uKW9aJvuymMhVRvVdzAsOhAIPBNfpJ40trK/wBS0jRLiPMdzY6hGxXjaWEG0r6bcDb6YGK+iT0PG5T8hNS8O2K6c7tqttNvUjy42bfzuxjA4PA5zxkYryi20C20XW9PeCWSVpjKDv2gABGPAUKOSxJOMknmvYvH1zCvjK600Sb7i3e5gmC8J5lrIFZwv8PmeYCQONwJ6kk+d6h/yGdJ/wB6b/0Wask9B0WXTxZTQX00KYubaby5hLslSNZQy5iViPvD068Vfis/A1oJJdOs9NtLtk2pcxm7EqMVYM2RCM7twOOOmOQa4uikFzrdLisbPVbO+uNZt3jt5o5GAW4JKowJAzF1wK5KiigQUUUUAFFFFABRRRQBh6P/AMfWq/8AX1/7TStysPR/+PrVf+vr/wBppW5TY2FFFFIQUUUUAFFFFABRRRQBla7/AMgTUP8Ar3l/9ANf0HeCf+RM0D/sH2v/AKKWv58dd/5Amof9e8v/AKAa/oO8E/8AImaB/wBg+1/9FLQXE6eiiigYUUUUAf/U/fyiiigDwn9pz/kgPjj/ALBz/wDoQr8G9M8TONTs9DliEizLs81AQEcRmRVbJ5JRSeOnGeGBr95P2nP+SBeOP+wc/wD6EtfgbpE1lFqkFtH5NtfzxExmSDczDGWwyynGcZ6LnHTiqWxEj84fiNomrWPjC+srm0kWW3W3jcBSQGWBAcEZB57jiv01+BMOm6H8MtHtPEWlyTXUiNMCJjHiOX5owVA687jz3xx1rdNtqbHLXEBP/XBv/jlallonibUYZ57OSGRLbb5h8rGN2cdZRnoelIpyuaeqT6XcTiXSrZ7SMjmN38zB9Q2AfwxU0/8AyL1l/wBfV1/6BBUcfgjxzLBFcxiAxzxiWM7VyyEZBA87PpxjOSB1IB5sjWjGIjeRFFJYL5LYBbAJA83qcDP0FBJm6j4T8MavfjVdT0u2ubwR+V5zxKZPL5+XdjJHJ4qs/gbwdLcw3c+i2k01u4ljaSFZNrrjDDcDzwPyrZ8rVv8An5h/78N/8cq1Y6Z4g1K8hsLKaGSedgiL5JGWPQZMoH51zSwVFu7gr+iNViaiVlJ/edX4V8UX/hLXIdcsPmdNyuhOA6OMMp/mPQ4NfpBeftR/AuLQUv73xVBbPHGN8EqyC4yo5AiClifpkH1r82f+Fe/EIRmUwxBAjS7ii42ICxbPndMAkevbNcbfaNqMdzJb3zWxmgZkYGAthlOCM+YR1rosZ3KcmvJ4h8TeK/G0SuLPUb+4mtFkGwiB5Cyk55Bfgt6AAdiTzVhr8us+I7aFowkdu0hjYAjerIwzyc4ypAOBnGRxg11clvew2ziSeAQhTuX7OxBHpgSc59MVxWjS6cfEUNvZRpHJC7iUJGE5MZxkiR88dBxgVQj0+ilHXmv0Ok/YK6eV44x6503P/tzUgkfnhRX6Fv8AsFSjHl+OAeec6bjj/wACaH/YKl2kx+OQW7A6bgfmLk0rj5WfnpRX6FL+wVNj5/HCg+2m5/8Abmn/APDBLZP/ABXXH/YM/wDuqi4crPzyor9Dj+wScceOef8AsGf/AHTUn/DBUWf+R4bH/YNH/wAk0XDlZ+dtFffmtfsNHSNHvtW/4TbzfsUEs+z+zdu7y0LYz9pOM461+e1vex3H3TmmJo4i416fRrvUjDGsxe5+WPkMx8tc/N0UADOSMda7yzuUvbSC8iBCTosihuCAwyM+/NeX6uth9u1GfUcrDHcAFvKSRfmVOoYgnJx8oBzxwSa7mG01OaJJYdW3RuoZSIUwVIyCKbA36KxPsGsf9BQ/9+Uo+wax/wBBQ/8AflKANuinxeFtTl8n/iool84JgmJMKWUswbnjbgA+5qdfB+pkEv4mt1CybCRGhyNobcPXrj8DQFirRVk+EdT+1/ZU8TW7fKGLCNcYJx1IwTntnPfpVXUvDOrafGJF8QRXGWC4jjQnld2R6gdM+tAWForE+wax/wBBQ/8AflKPsGsf9BQ/9",
 "+UoA5Pxb4oe1guLCGIOkqvFIcHKBsxhj0Ay3AHJI56A4/pA8E/8iZoH/YPtf/RS1/NX4mXTrWZpNRnM88gZVdYY1ywUrjdnOQON2Djp14r+lTwT/wAiZoOP+fC1/wDRS0MqJ09FFFIYUUUUAf/V/fyiiigDwn9pz/kgPjj/ALBz/wDoQr8JtJ8MWcNzBrLyySS7RIqnaFVimzPADHCkgZJABPev3Z/ac/5ID44/7Bz/APoQr8S7D/jxt/8Armn8hT6ESLVbunqNNvE/tSW4sl2rMvk8SE9UI5GCVJ2k+uehqjpnkfbY3udvlxhpCG4DFFLBf+BEY/Gvvb9nb4XeGz4Uh+IPiK1j1TWtVd5IDOA6W0auUVlU5HmMVLbjyBgDHOU2CVz4pvdVtktilre6kspQAJNIAhBBXqDnGCeMcgkVy9zbXFpKYLlDG4AOD3DDII9QQcgjgiv1W+Ldp8O9Q+FGu+IfFaR3Fhp9vM0dxGAZUmTKL5Tf3i+F44PvX5Y6Xcw6x4JtdXup1iv4pUjFqwPmeVKhcnPTajKR9W+lA2ihWja27xfZ7643w2ry7PMThiBjfs9SAefqPWs6vqD4C/DnQfiD40v7nxCoutG8OpEiW6thJ5XZliDEc7Dsd2x1OAeCaBJHio1bS4UH2a41SOFR5asJgMLjBHHGCP4fw5xzy959tuMaldu832gn947F2JXjDMe4GOvbFfslYaR4Zulk8MfYrb7MsQP2IRII1hYkD5ANoGc9BX5O69ceD7r4i+OPD/h+5FnoFlJMbJmBdXlgGQqegaRZI1J7YoG0eeTwpcQvBJna4wcHBHuD2NcTaeH7XRNbsHjkefzjKCHIUABGbgRhOSWJJ6knmu7rD1D/AJDOk/703/os00JGvcy2drD51yYYEPAMk0q/rnFfqDefF2KaffY+I4LeHZjay+Y2/n5t3mAY6cY7HnkY/MqKcREN5aOQCMSIki/98urCuY10Xt7nyxGn+7DEv8kFY1afNYaZ+pR+K+oFcDxbaA46iA9f+/3T/OasP8WZyJPK8U2oLY27oSQvHPSYZyfyH51+PDaNqmT8/wD46n/xNN/sXU/7/wD46n/xNZfVvMfN5n7OWPxhsIoSuoa7FcSlid0f7pcdhtLt/Orv/C5dC/6C6/8Afz/69fit/Ymp/wB//wAdT/4mj+xNT/v/APjqf/E0fVfMdz9qf+Fy6F/0Fl/7+f8A16P+Fy6F/wBBdf8Av5/9evxW/sPUv73/AI6n/wATR/Yepf3v/HU/+Jo+qruFz9i/FPxh0OXwxq8S6shL2dwoBk45jb3r8evBl6t5CsvySoeMrJIf6iohoWoE/MwIPUFEOf8Ax2uq0bShaD7gQkj7oCjj0CgCtaVLlE2Zv/CPW+t32oSSTSQCK64EeDg+UoyC4Yg4JGQc13MEEVtBHbQLsjiUIqjsqjAH5VjaN/x9ar/19f8AtJK3q2ZDCiikbO04IB9T0/GkBrzaJqFvZi+lRREQrcOpbDjIO3OccjPHGR6ismuHs/F8l745ufBP9nND9kLqbr5zvZMjPLbMLj94Ag2YcBiU3P3KjcwXOMnH50DaO38O6dr168mmWumtcQKximkWHf5ZbIGXPCnJ47njrgVjaoup3t7KmoWq2dxbxl2QoYiUB7A9evGOtfoFquh2Xhvwt4f0bTxiKHywT/fZSg3H1J/zxXxR8VdcMOtPocv3DaR3MZ7h1kKsD6gjt680Dsea0UUUEnCeJvC9lcwXuqNLIpSF38sbdpKAuOcbsbvmIzjNf0aeCf8AkTNA/wCwfa/+ilr+fHXf+QJqH/XvL/6Aa/oO8E/8iZoH/YPtf/RS0FROnooooKCiiigD/9b9/KKKKAPCf2nP+SA+OP8AsHP/AOhCvwd0zxP/AMTKz0OSIP5qhPNTO1HEZkVWz1JRSeOnGRhga/oQ+L/g3UPiF8M/EXgrSpore71i1aCOSYsI1YkHLFQxxx2Br8y7X/gn38XbK4F1bax4b",
 "EwXaHY3jMAeuP3eBnvgDNUiWj5ps9Nvr9ZWs4WlWFdzkdFABOT+ANfWvwk+LA8H+GL7Q/FT/wBlx6TBPbpdTgiCNmlHVxn549zYUZJwMAmmRfsQfHqBJI4fEvh+NJRhwrXoDD0IEfPXvVeb9hb443BY3Gv+HJC5JYt9sJJPUnMdKwK6PFvjb+0GvxVsLT4f/D2we38HaXNG6tMQJr6SHOx5QP8AVxlv3h3fMT23fKfJ7O3+yWkNqXMhhRU3HgsVGMnHrX2An7CfxvjUKmveHFA7D7Z/8bp3/DC/xy/6D/hz/wAnP/jdMHqfJUMMlxKkEK7nkIVR6k17v8HvE2sfDvxMbPULOZbbUmhMoRC7obeThiq5O0bmVhjqfbFegx/sN/HaGRZofEXh5JEIZWU3gII5BBEfBFOm/Yd+PFw5e48R+HpWOeWa8Y8kk8mPuSSfc0rAkyn8Uv2s9J0q11nQPhmq33iTXGk+13ykGCyi2lI4otuTNIic5QYyTyWFfGOg2Mtna/vxtdsAA8sFUcbiOpJJY+mcZOMn7Qj/AGEPjZESY9c8NqT1x9s/+N1L/wAML/HL/oP+HP8Ayc/+N0wd2fIFzOLaB52GQgz6frXmU3iS61XU4UtUWFrcuY5OzKykFhkHIG0gHHPUZGK/Qp/2E/jdKjRya94bZHBBB+2EEHqD+7rnZf8AgnT8VJc/8Tnw9EDu3eW14N2Rj5iYycAdMYoQrHxloN9f6/ayXFtqTp5TlDmFMHgEMpwNysDkHHP0rbOnaueuqH/vylfYum/sBfGXSYXhs9d8OjzG3uzNeszNgDJJjz0AA9AMCtH/AIYX+OX/AEH/AA5/5Of/ABugLHxR/Zmq/wDQTP8A35Sj+zNV/wCgmf8Avylfa/8Awwv8cv8AoP8Ahz/yc/8AjdH/AAwv8cv+g/4c/wDJz/43QFj4o/szVf8AoJn/AL8pR/Zmq/8AQTP/AH5Svtf/AIYX+OX/AEH/AA5/5Of/ABuj/hhf45f9B/w5/wCTn/xugLHxR/Zmq/8AQTP/AH5Sj+zNV/6CZ/78pX2v/wAML/HL/oP+HP8Ayc/+N0f8ML/HL/oP+HP/ACc/+N0BY+KP7M1X/oJn/vylZGs3Go6JbG4k1ItwSB5SAHBAxkAnJJwAByeK+7v+GF/jl/0H/Dn/AJOf/G6zdS/YA+MurRol3r3h7MZyrI96jDPXBVAaAsfAmn+KJ7KC5ufLE8s0wyjHDvIUXI+UYUADk4wME16ZaXMd7aQ3kOQk6LIuRg4YZGRX07F/wTp+KUURibV/Dsqk5Ika8K4AC7cCIZGByDnNdGP2FvjiAANf8OAD/r8/+N0MLHyPSEAjB5Br66/4YX+OX/Qf8Of+Tn/xuj/hhf45f9B/w5/5Of8AxulYLHyT5j7WXCAuNrOIoxK64A2vMF8xlwAMMxGABjAAplfXP/DC/wAcv+g/4c/8nP8A43R/wwv8cv8AoP8Ahz/yc/8AjdFgszEsfjhot54CtNL8U6jHYavpSuiSS5RZUUKYn3n5d/GCCckjOOa+Pfix4y03xf8AErTU8KXQvrKC2CXEsats3hywUMQAw6EkZHv1r7VuP2DPjVdp5dxrvht1PY/bP/jdVbX/AIJ//GGybfbaz4bQ+o+1/wDxuixR8sDpRX1z/wAML/HL/oP+HP8Ayc/+N0f8ML/HL/oP+HP/ACc/+N0WJsfAPizxT9lguNPiiDrKjxuecoGzGGPQDL8AZJPUcA4/o+8E/wDImaB/2D7X/wBFLX5SX/8AwT1+LepNJLc6x4b82RSu8fbAwJG3cP3eNwHAJB/Kv1r8PadLpGgabpM7K8tlbQwMy52lo0CkjODjI4oZSRr0UUUhhRRRQB//1/38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/2Q=="].join("");
-// B737 NG pedestal: explanation, logic and sources of every item. Own words. Training aid only, not approved data.
 'use strict';
-const PANELS = {}, DEFS = {}, SOURCES = {};
-const Q = (id, official, title, covers, url) => SOURCES[id] = { id, official, title, covers, url };
-/* official */
-Q('tcds', 1, 'EASA Type Certificate Data Sheet IM.A.120, Boeing 737 (Issue 29)', 'Which 737 models are certified and their basic data.', 'https://www.easa.europa.eu/en/downloads/7297/en');
-Q('cfm', 1, 'EASA Type Certificate Data Sheet E.004, CFM56-7B engine (Issue 07)', 'Engine limits: N1, N2, EGT, oil pressure and oil temperature.', 'https://www.easa.europa.eu/en/downloads/7795/en');
-Q('arff', 1, 'Boeing 737 rescue and fire fighting data (ARFF)', 'Boeing drawing and steps for the fire switches, start levers and thrust levers.', 'https://www.boeing.com/resources/boeingdotcom/commercial/airports/arff/arff737.pdf');
-Q('tab', 1, 'FAA 737 Technical Advisory Board final report', 'How the NG and MAX stabilizer trim cutout switches differ, and speed trim.', 'https://www.faa.gov/sites/faa.gov/files/2022-08/737_Technical_Advisory_Board_Final_Report.pdf');
-Q('fr', 1, 'FAA final rule 2020-25844 on the 737 MAX (Federal Register)', 'Stabilizer trim wheel, trim priorities, column cutout and cutout switches of earlier 737s.', 'https://www.govinfo.gov/content/pkg/FR-2020-11-20/html/2020-25844.htm');
-Q('sib', 1, 'FAA bulletin SIB NM-15-03, published by EASA', 'Rudder trim moved by mistake instead of the door selector on a 737-700 in 2011.', 'https://ad.easa.europa.eu/blob/NM1503.pdf/SIB_NM-15-03_1');
-Q('p25d', 1, 'FAA rules, 14 CFR Part 25 Subpart D', 'Why takeoff warning, gear horn, trim marks, flap lever and parking brake light exist (25.677 to 25.735).', 'https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-25/subpart-D');
-Q('r1203', 1, 'FAA rule 14 CFR 25.1203, fire detector system', 'Fire detectors must be quick and testable in flight.', 'https://www.law.cornell.edu/cfr/text/14/25.1203');
-Q('r1195', 1, 'FAA rule 14 CFR 25.1195, fire extinguishing systems', 'Two discharges per engine, one is enough for the APU.', 'https://www.law.cornell.edu/cfr/text/14/25.1195');
-Q('r858', 1, 'FAA rule 14 CFR 25.858, cargo smoke detection', 'Cargo fire indication to the crew within one minute.', 'https://www.law.cornell.edu/cfr/text/14/25.858');
-Q('r795', 1, 'FAA rule 14 CFR 25.795, security', 'Strength of the flight deck door.', 'https://www.law.cornell.edu/cfr/text/14/25.795');
-Q('aim', 1, 'FAA Aeronautical Information Manual, chapter 4-1', 'Transponder use, IDENT, altitude reporting and special codes.', 'https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html');
-Q('tcas', 1, 'FAA Advisory Circular AC 20-151C, TCAS II', 'What a TCAS control panel must offer, and when advisories are inhibited.', 'https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_20-151C.pdf');
-/* not official */
-const AH = 'https://www.aviationhunt.com/';
-Q('ahstand', 0, 'AviationHunt: control stand', 'Levers, stabilizer trim and parking brake. It mixes in MAX labels.', AH + 'boeing-737-control-stand/');
-Q('ahsb', 0, 'AviationHunt: speed brake lever', 'Lever positions and lights.', AH + 'b737-speed-brake-lever-and-lights/');
-Q('ahflap', 0, 'AviationHunt: flap lever', 'Detents, gates and load relief.', AH + 'b737-flap-lever-and-position-indicator/');
-Q('ahfire', 0, 'AviationHunt: overheat and fire panel', 'Every switch and light of the fire panel.', AH + 'b737-overheat-fire-protection-panel/');
-Q('ahcargo', 0, 'AviationHunt: cargo fire panel', 'Every switch and light of the cargo fire panel.', AH + 'b737-cargo-fire-control-panel/');
-Q('ahrtp', 0, 'AviationHunt: radio tuning panel', 'Every switch and light of the radio panel.', AH + 'b737-radio-tuning-panel/');
-Q('ahnav', 0, 'AviationHunt: navigation control panel', 'Keys and self-test sequence.', AH + 'b737-navigation-control-panel/');
-Q('ahatc', 0, 'AviationHunt: transponder panel', 'Transponder modes and lights.', AH + 'b737-transponder-panel/');
-Q('ahacp', 0, 'AviationHunt: audio control panel', 'Microphone and receiver switches.', AH + 'b737-audio-control-panel/');
-Q('ahtrim', 0, 'AviationHunt: aileron and rudder trim panel', 'Trim switches and indicator.', AH + 'b737-aileron-and-rudder-trim-panel/');
-Q('ahadf', 0, 'AviationHunt: ADF control panel', 'ADF modes and tuning.', AH + 'b737-adf-control-panel/');
-Q('ahdoor', 0, 'AviationHunt: door lock and entry video panel', 'Door selector, lights and cameras.', AH + 'b737-flight-deck-door-lock-and-entry-video-panel/');
-Q('ahlight', 0, 'AviationHunt: cockpit lighting', 'Confirms that the flood and panel controls are here, little more.', AH + 'b737-cockpit-lighting-control/');
-Q('scfire', 0, 'Smart Cockpit: 737 fire protection summary (PDF)', 'Loop logic, bottles and power sources.', 'https://www.flaps2approach.com/s/737-Fire-Protection-Systems-Summary-Smart-Cockpit.pdf');
-Q('ssfc', 0, 'SlideShare: B737 NG flight controls, by theoryce', 'NG trim cutout, trim override, rudder and aileron trim.', 'https://www.slideshare.net/theoryce/b737-ng-flight-controls');
-Q('sscom', 0, 'SlideShare: B737 NG communications, by theoryce', 'Audio panel, degraded mode and radio tuning.', 'https://www.slideshare.net/slideshow/b737-ng-communications/29381095');
-Q('wxfc', 0, 'Brainscape cards: weather radar panel', 'Radar with TEST, WX, WX/TURB and MAP, like the one in this image.', 'https://www.brainscape.com/flashcards/weather-radar-panel-10222032/packs/18237434');
-Q('wsfc', 0, 'Brainscape cards: warning systems', 'Takeoff configuration and gear warning conditions.', 'https://www.brainscape.com/flashcards/warning-systems-13709753/packs/21461112');
-Q('simtuts', 0, 'SimTuts: 737 CDU and FMC explained', 'CDU keys and lights.', 'https://simtuts.com/guides/boeing-737-cdu-fmc-explained');
-Q('vault', 0, 'B737 Vault: engines', 'Engine start, start levers, reversers and oil.', 'https://arvb.pages.dev/vault/B737-Engines');
-Q('gables', 0, 'Manual page for the Gables G7490 ATC/TCAS panel', 'Transponder panel with keypad. Third-party copy of a manufacturer manual.', 'https://manualedistruzioni.it/gables-engineering/gps/g7490-07/manual/1vb0h');
-Q('none', 0, 'No public source found', 'Written from general knowledge. Check it first in your manual.', '');
-
-let P0; const panel = (id, name) => { P0 = id; PANELS[id] = name; };
-const D = (id, name, desc, logic, src, o = {}) => DEFS[id] = { id, panel: P0, name, desc, logic, src: src.split(' '), pos: null, ...o };
-const push = (t = 'Momentary action while pressed.') => [['OUT', 'Released.'], ['PUSH', t]];
-
-/* ---------- CDU ---------- */
-panel('cdu', 'CDU (left and right)');
-D('cdu.screen', 'CDU SCREEN', 'Shows the pages of the flight management computer (FMC). The top line is the page title, the middle has six lines on each side, and the bottom line is the scratchpad.', 'Whatever you type goes to the scratchpad first. A line select key then moves it to a field. The FMC checks the format before accepting it. The data shown here is only an example.', 'simtuts');
-D('cdu.lsk', 'LINE SELECT KEY', 'Works on the line beside it.', 'If the scratchpad has text, it moves to that field. If the scratchpad is empty, the field is copied down to it. On lines marked with < or > the key opens another page.', 'simtuts', { pos: push('Moves data between the scratchpad and the line.') });
-for (const [k, n, d, l] of [
-  ['INIT', 'INIT REF', 'Opens initialization and reference pages: IDENT, POS INIT, PERF INIT, TAKEOFF REF and APPROACH REF.', 'The FMC opens the page that fits the flight phase, so one key covers preflight, takeoff and approach.'],
-  ['RTE', 'RTE', 'Opens the route page: origin, destination, airways and waypoints.', 'A new route does nothing until it is activated and then confirmed with EXEC.'],
-  ['CLB', 'CLB', 'Opens the climb page: target speed and altitude restrictions.', 'VNAV uses it to compute the climb. ECON speed depends on the cost index.'],
-  ['CRZ', 'CRZ', 'Opens the cruise page: cruise altitude, speed, optimum and maximum altitude.', 'Changing the cruise level here changes the VNAV path and the top of descent.'],
-  ['DES', 'DES', 'Opens the descent page: target speed, path and restrictions.', 'The FMC computes the path backwards from the runway to find the top of descent.'],
-  ['MENU', 'MENU', 'Opens the menu of systems that can use the CDU.', 'The CDU is a shared terminal: the FMC is one of the systems behind it, and others such as ACARS may be too.'],
-  ['LEGS', 'LEGS', 'Lists the waypoints in order, with course, distance, speed and altitude.', 'LNAV and VNAV fly this list. Check here for route discontinuities, because LNAV does not cross them.'],
-  ['DEP', 'DEP ARR', 'Selects runway, departure (SID), arrival (STAR) and approach.', 'It inserts the procedure from the navigation database into LEGS. EXEC confirms it.'],
-  ['HOLD', 'HOLD', 'Creates or shows a holding pattern.', 'The hold is added to LEGS at the chosen waypoint. LNAV stays in it until you select the exit.'],
-  ['PROG', 'PROG', 'Shows flight progress: distance, time and fuel at the next points and at destination.', 'It is read-only prediction, computed from present position, wind and fuel.'],
-  ['N1', 'N1 LIMIT', 'Shows and selects the thrust limit: takeoff, derates, climb, cruise and go-around.', 'The FMC normally changes the limit with the flight phase. The autothrottle does not exceed the active limit.'],
-  ['FIX', 'FIX', 'Draws radials and distance rings around a chosen fix on the map.', 'It is a visual aid only. It does not change the route.'],
-  ['PREV', 'PREV PAGE', 'Shows the previous page when there are several.', 'The page number is at the top right, for example 2/3.'],
-  ['NEXT', 'NEXT PAGE', 'Shows the next page when there are several.', 'The page number is at the top right, for example 1/3.']]) D('cdu.' + k, n + ' key', d, l, 'simtuts', { pos: push('Opens the page.') });
-D('cdu.EXEC', 'EXEC key', 'Confirms a change and makes it active.', 'The light bar above it comes on when there is a pending change. With the light off, the key does nothing. This forces a check before LNAV or VNAV follow the new data.', 'simtuts', { pos: push('Activates the pending change.') });
-D('cdu.execl', 'EXEC light', 'White. A change is waiting to be confirmed.', 'It turns on with a pending modification and goes out when you press EXEC or erase the change.', 'simtuts', { color: 'white' });
-D('cdu.BRT', 'BRT / DIM', 'Adjusts the brightness of this CDU screen.', 'Tap the right side for brighter and the left side for dimmer. Each CDU has its own setting.', 'none', { pos: [['DIM', 'Dimmer.'], ['NORM', 'Medium.'], ['BRT', 'Brighter.']] });
-D('cdu.letter', 'LETTER KEY', 'Types this letter in the scratchpad.', 'Nothing changes in the FMC until the text is moved to a line and, if needed, confirmed with EXEC.', 'simtuts', { pos: push('Types the letter.') });
-D('cdu.digit', 'NUMBER KEY', 'Types this character in the scratchpad.', 'The +/- key types a minus first, and a plus if pressed again.', 'simtuts', { pos: push('Types the character.') });
-D('cdu.SP', 'SP key', 'Types a space.', 'Used mainly in free text messages. Most FMC fields do not take spaces.', 'none', { pos: push('Types a space.') });
-D('cdu.DEL', 'DEL key', 'Writes DELETE in the scratchpad.', 'Press a line select key next to delete that field. Some fields cannot be deleted.', 'simtuts', { pos: push('Writes DELETE.') });
-D('cdu.SLASH', '/ key', 'Types a slash.', 'It separates paired values, such as speed/altitude (250/6000) or place/bearing/distance.', 'none', { pos: push('Types a slash.') });
-D('cdu.CLR', 'CLR key', 'Clears the last character of the scratchpad, or a message.', 'A short press removes one character. On the real unit, holding it clears the whole line.', 'simtuts', { pos: push('Clears one character.') });
-D('cdu.CALL', 'CALL light', 'White. Another system connected to the CDU wants attention.', 'Press MENU to see which system is calling.', 'none', { color: 'white', sims: [['cducall', 'System calling']] });
-D('cdu.FAIL', 'FAIL light', 'Amber. The selected FMC has failed.', 'With two FMCs, the FMC transfer switch on the overhead panel can move both sides to the good one.', 'simtuts', { color: 'amber', sims: [['fmcfail', 'FMC failure']] });
-D('cdu.MSG', 'MSG light', 'White. The FMC has a message in the scratchpad.', 'It goes out when the message is cleared with CLR or its cause is corrected.', 'simtuts', { color: 'white', sims: [['fmcmsg', 'FMC message']] });
-D('cdu.OFST', 'OFST light', 'White. LNAV is flying a path parallel to the route.', 'It comes on when a lateral offset is active and goes out when the airplane returns to the route.', 'simtuts', { color: 'white', sims: [['offset', 'Lateral offset']] });
-
-/* ---------- lower DU ---------- */
-panel('du', 'Lower display unit');
-D('du.n2', 'N2', 'Speed of the high pressure rotor (core), in percent.', 'It is the first value to rise during start. The start lever goes to IDLE at about 25% N2 and the starter cuts out at about 56%. The certified maximum is 105% (15,183 rpm). Move the thrust levers to see it change.', 'cfm vault');
-D('du.ff', 'FF, fuel flow', 'Fuel going to each engine, here in thousands of kilograms per hour.', 'It starts when the start lever goes to IDLE, because that lever opens the fuel valves. It drops to zero at CUTOFF or when the fire switch is pulled.', 'vault');
-D('du.oilp', 'OIL PRESS', 'Engine oil pressure.', 'Certified minimum is 90 kPa (about 13 psi). In the amber band with takeoff thrust set, do not take off. Below the red line the LOW OIL PRESSURE alert also appears.', 'cfm vault');
-D('du.oilt', 'OIL TEMP', 'Engine oil temperature in °C.', 'Certified continuous maximum is 140 °C above idle. Up to 155 °C is allowed for 45 minutes. It must be rising before takeoff.', 'cfm vault');
-D('du.oilq', 'OIL QTY %', 'Usable oil quantity in each tank.', 'It falls after start, because part of the oil is moving through the engine. A steady fall afterwards means consumption or a leak.', 'none');
-D('du.vib', 'VIB', 'Engine vibration level.', 'It has no certified limit in the engine data sheet. A rise together with a change in N1, N2 or EGT suggests damage or ice on the fan blades.', 'none');
-
-/* ---------- control stand ---------- */
-panel('stand', 'Control stand');
-D('st.wheel', 'STABILIZER TRIM WHEEL', 'Moves the horizontal stabilizer by hand through cables. Both wheels are joined. Tap the top for airplane nose down and the bottom for nose up.', 'It turns by itself whenever the stabilizer moves electrically, so the crew can see and hear it. Holding it overrides electric trim. It is the last step of the runaway stabilizer procedure and it works without electrical power. About 15 turns move the stabilizer one degree. Fold the handle in when not in use.', 'fr ahstand');
-D('st.ind', 'STAB TRIM INDICATOR and GREEN BAND', 'The pointer shows the stabilizer position in units. The green band is the takeoff range.', 'If the pointer is outside the green band when thrust is advanced on the ground, the takeoff warning horn sounds. The rule requires a position indicator with the safe takeoff range marked. The exact setting depends on weight, balance and flaps, so the band drawn here is an example.', 'p25d ahstand wsfc');
-D('st.sb', 'SPEED BRAKE LEVER', 'Controls the spoilers. In flight they add drag. On the ground they also remove lift so the brakes work better.', 'ARMED prepares automatic extension: at touchdown an actuator moves the lever to UP. Here, arm it and use Airplane state > Land now. The lever must be DOWN for takeoff, otherwise the takeoff warning horn sounds. In flight, do not go past FLIGHT DETENT.', 'ahsb ssfc p25d', { pos: [['DOWN', 'Detent. All spoilers stowed.'], ['ARMED', 'Automatic extension ready for landing.'], ['FLIGHT DETENT', 'Maximum flight spoiler position for use in flight.'], ['UP', 'All flight and ground spoilers fully up. Ground use only.']] });
-D('st.thr', 'FORWARD THRUST LEVER', 'Sets engine thrust. The autothrottle moves it too.', 'It cannot be advanced while its reverse lever is raised. Advancing it on the ground also checks the takeoff configuration: flaps, trim, speed brake and parking brake. If any is wrong, the horn sounds.', 'ahstand wsfc arff', { pos: [['TAKEOFF', 'High thrust.'], ['CLIMB', 'Intermediate thrust.'], ['IDLE', 'Rear stop. Needed to use reverse.']], d: 2 });
-D('st.at', 'A/T DISENGAGE SWITCH', 'Disconnects the autothrottle. There is one on the outside of each thrust lever.', 'The first push releases the A/T ARM switch and flashes the A/T disengage lights. The second push turns the lights off. The levers stay where they are.', 'ahstand', { pos: push('Disconnects, or cancels the warning.') });
-D('st.toga', 'TO/GA SWITCH', 'Takeoff / go-around. Commands takeoff or go-around thrust and flight director guidance.', 'On the ground it starts takeoff mode if the autothrottle is armed. Near landing it starts the go-around. The guard against wrong use is that the mode must be armed first.', 'ahstand', { pos: push('Requests takeoff or go-around.') });
-D('st.rev', 'REVERSE THRUST LEVER', 'Opens the thrust reverser and sets reverse thrust.', 'Two interlocks: the forward lever must be at IDLE, and the reverser works only with the airplane on the ground or below 10 ft. The lever stays blocked at reverse idle until the reverser is more than 60% open. While it is raised, the forward lever is locked.', 'ahstand vault', { pos: [['DOWN', 'Reverser stowed.'], ['IDLE REVERSE', 'Reverser opens, engine at idle.'], ['FULL REVERSE', 'Maximum reverse thrust.']] });
-D('st.start', 'ENGINE START LEVER', 'Opens or closes the fuel to its engine and controls ignition.', 'IDLE opens the spar valve and the engine fuel valve and gives ignition through the EEC. CUTOFF closes both. In a normal start it goes to IDLE at about 25% N2. It lights up red with an engine fire. In this trainer the start is simplified: IDLE starts the engine.', 'arff ahstand vault', { pos: [['IDLE', 'Fuel valves open and ignition available.'], ['CUTOFF', 'Fuel valves closed, engine off.']], d: 1 });
-D('st.pb', 'PARKING BRAKE LEVER', 'Sets the brakes with the airplane parked.', 'Press both brake pedals fully, pull the lever, then release the pedals. Pressing the pedals again releases it. It holds the pressure that is there, so it needs hydraulic or accumulator pressure. If set at takeoff thrust, the warning horn sounds.', 'p25d ahstand wsfc', { pos: [['RELEASED', 'Lever forward.'], ['SET', 'Lever aft, brakes held.']] });
-D('st.pbl', 'PARKING BRAKE light', 'Red. The parking brake is set.', 'It works from the battery, so it is visible with the airplane otherwise unpowered. The rule requires an indication in the cockpit whenever the brake is not fully released. It shows the lever and valve position, not the brake pressure.', 'p25d ahstand', { color: 'red' });
-D('st.flap', 'FLAP LEVER', 'Selects the trailing edge flaps. The leading edge flaps and slats follow automatically.', 'The lever sets a hydraulic valve and the flaps stop when they reach the selected position. Takeoff uses 1 to 25, and anything else sounds the takeoff horn. With load relief fitted, the flaps go back one step by themselves if speed is too high. Do not extend flaps above 20,000 ft.', 'ahflap ssfc wsfc p25d', { pos: ['UP', '1', '2', '5', '10', '15', '25', '30', '40'].map(x => [x, { UP: 'Flaps and slats retracted.', 1: 'First step. Gate for go-around with one engine.', 15: 'Gate for normal go-around.', 30: 'Normal landing setting.', 40: 'Landing setting for short runways.' }[x] || (+x < 15 ? 'Takeoff or approach setting.' : 'Takeoff setting, or transition to landing.')]) });
-D('st.gate', 'FLAP GATE', 'Mechanical stop on the lever track, at flaps 1 and flaps 15.', 'You must lift the lever to pass it. It stops the crew from retracting too far in a go-around: 15 for a normal one and 1 with one engine inoperative.', 'ahflap ssfc');
-D('st.horn', 'GEAR HORN CUTOUT', 'Silences the landing gear warning horn.', 'It works only with flaps from UP to 10. With more flap the airplane is clearly landing, so the horn cannot be silenced until the gear is down. The horn sounds with gear up, thrust at idle and below 800 ft, or with landing flap. Try it with Airplane state > Approach, gear up.', 'ahstand wsfc p25d', { pos: push('Silences the horn if the logic allows it.') });
-D('st.cutm', 'STAB TRIM CUTOUT, MAIN ELECT', 'Cuts the electric trim commanded from the control wheel switches.', 'It isolates one of the two electric inputs, so on the NG you can stop the pilot trim circuit and keep the autopilot one. In a runaway both switches go to CUTOUT and the crew trims with the wheel. On the MAX these switches are labelled PRI and B/U, are wired in series and both do the same.', 'tab fr ssfc', { pos: [['NORMAL', 'Guarded position. Wheel switch trim available.'], ['CUTOUT', 'Wheel switch trim disconnected.']] });
-D('st.cuta', 'STAB TRIM CUTOUT, AUTO PILOT', 'Cuts the trim commanded by the autopilot and by speed trim.', 'On the NG it also disables speed trim, because it uses the same path, while the wheel switches keep working. In a runaway both switches go to CUTOUT.', 'tab fr ssfc', { pos: [['NORMAL', 'Guarded position. Autopilot trim available.'], ['CUTOUT', 'Autopilot and speed trim disconnected.']] });
-
-/* ---------- fire ---------- */
-panel('fire', 'Overheat and fire protection');
-D('fi.det', 'OVHT DET SWITCH', 'Selects which detection loops watch this engine.', 'Each engine has two loops, A and B. In NORMAL both must agree before giving a warning, which avoids false alarms. If one fails, the system drops it and works with the other. A or B uses only that loop.', 'r1203 scfire ahfire', { pos: [['A', 'Loop A only.'], ['NORMAL', 'Both loops.'], ['B', 'Loop B only.']], d: 1 });
-D('fi.ovht', 'ENG OVERHEAT light', 'Amber. The engine area is too hot, but below the fire level.', 'It stays on until the temperature falls below the trigger. MASTER CAUTION and OVHT/DET also come on. It also unlocks the fire switch of that engine.', 'scfire ahfire', { color: 'amber' });
-D('fi.test', 'FAULT/INOP and OVHT/FIRE TEST', 'Tests fire detection. It returns to center when released.', 'It checks two different things. FAULT/INOP tests the circuits that detect a failed loop. OVHT/FIRE simulates heat in the engine, APU and wheel well loops. The wheel well part needs AC power. The rule requires that the crew can test detection in flight.', 'r1203 scfire ahfire', { pos: [['FAULT/INOP', 'FAULT and APU DET INOP lights should come on.'], ['CENTER', 'Rest position.'], ['OVHT/FIRE', 'Overheat lights, fire switches, WHEEL WELL light and bell should come on.']], d: 1, spring: 1 });
-const fpos = [['IN', 'Normal, locked position.'], ['UP', 'Pulled. Isolates the engine and arms the bottles.'], ['ROTATE LEFT', 'Discharges the left bottle.'], ['ROTATE RIGHT', 'Discharges the right bottle.']];
-D('fi.eng', 'ENGINE FIRE SWITCH', 'Lights up red with an engine fire. Pull it to isolate the engine, then rotate it to discharge a bottle.', 'Pulling it closes the fuel, hydraulic and bleed air valves, trips the generator, disables the reverser and arms one squib in each bottle. It is locked in normal use. A fire or overheat signal unlocks it, or the override button under it. The two bottles are shared, so the same engine can receive both. The rule requires two discharges for each engine.', 'arff r1195 scfire ahfire', { pos: fpos });
-D('fi.apu', 'APU FIRE SWITCH', 'Lights up red with an APU fire. Pull it to isolate the APU, then rotate it to discharge its bottle.', 'The APU shuts down by itself when fire is detected. Pulling the switch is the backup: it closes fuel, bleed air and inlet door, trips the generator and arms the squib. There is only one bottle, so both directions do the same. The rule accepts a single discharge for an APU.', 'arff r1195 scfire ahfire', { pos: [fpos[0], ['UP', 'Pulled. Isolates the APU and arms its bottle.'], ['ROTATE LEFT', 'Discharges the APU bottle.'], ['ROTATE RIGHT', 'Discharges the APU bottle.']] });
-D('fi.ww', 'WHEEL WELL light', 'Red. Fire in the main wheel well.', 'It uses a single loop and needs AC power. There is no bottle there. The usual action is to extend the gear, to cool it and take the fire out of the well. The bell and FIRE WARN lights also come on.', 'scfire ahfire', { color: 'red', sims: [['ww', 'Wheel well fire']] });
-D('fi.fault', 'FAULT light', 'Amber. The overheat and fire detection of an engine is not working.', 'With the switch in NORMAL it needs both loops failed. With A or B, only the selected one. MASTER CAUTION does not come on, so it must be checked by looking at it. Fail one loop below and then both, to see the difference.', 'scfire ahfire', { color: 'amber', sims: [['l1A', 'Engine 1 loop A failed'], ['l1B', 'Engine 1 loop B failed'], ['l2A', 'Engine 2 loop A failed'], ['l2B', 'Engine 2 loop B failed']] });
-D('fi.apuinop', 'APU DET INOP light', 'Amber. The APU fire detector has failed.', 'The APU has only one loop, so one failure removes the detection. MASTER CAUTION and OVHT/DET come on. Do not use the APU without fire detection.', 'scfire ahfire', { color: 'amber', sims: [['apuloop', 'APU loop failure']] });
-D('fi.apubot', 'APU BOTTLE DISCHARGED light', 'Amber. The APU bottle is empty or has low pressure.', 'It works from bottle pressure, so it also detects a leak. After a discharge it takes a few seconds.', 'scfire ahfire', { color: 'amber', sims: [['apubot', 'APU bottle leak']] });
-D('fi.bell', 'BELL CUTOUT SWITCH', 'Silences the fire bell and turns off the two FIRE WARN lights.', 'It does not turn off the red fire switch, which stays on while there is heat. It also leaves the system ready, so a second fire rings again. On the ground it silences the APU horn in the wheel well.', 'scfire ahfire', { pos: push('Silences the bell.') });
-D('fi.botL', 'L BOTTLE DISCHARGED light', 'Amber. The left engine bottle is empty or has low pressure.', 'It comes on a few seconds after rotating an engine fire switch to the left. Either engine can use this bottle.', 'r1195 scfire ahfire', { color: 'amber', sims: [['botL', 'Left bottle leak']] });
-D('fi.botR', 'R BOTTLE DISCHARGED light', 'Amber. The right engine bottle is empty or has low pressure.', 'It comes on a few seconds after rotating an engine fire switch to the right. Either engine can use this bottle.', 'r1195 scfire ahfire', { color: 'amber', sims: [['botR', 'Right bottle leak']] });
-D('fi.ext', 'EXTINGUISHER TEST SWITCH', 'Checks the electrical circuits that fire the bottles, without firing them.', 'A very small current crosses each squib. If the circuit is complete, the green lights come on. Positions 1 and 2 check different squib circuits, so both must be tested.', 'scfire ahfire', { pos: [['1', 'Tests the first set of circuits.'], ['CENTER', 'Rest position.'], ['2', 'Tests the second set of circuits.']], d: 1, spring: 1 });
-D('fi.extl', 'EXTINGUISHER TEST light', 'Green. The squib circuit of this bottle is good.', 'It comes on only during the test. If it stays off, that bottle may not fire. L and R are the engine bottles and APU is its own.', 'scfire ahfire', { color: 'green', sims: [['squib', 'Open squib circuits']] });
-D('fi.plac', 'FIRE SWITCH PLACARD', 'Reminder of what the fire switches do. It is not a control.', 'The small text cannot be read in the image supplied. The usual message is how to unlock the switch with the override button.', 'none');
-
-/* ---------- radios ---------- */
-panel('rtp', 'Radio tuning panels');
-D('rt.act', 'ACTIVE window', 'Frequency in use on the selected radio.', 'It changes only with the transfer switch, never while you turn the knob. This avoids losing contact while preparing the next frequency.', 'ahrtp');
-D('rt.sby', 'STANDBY window', 'Frequency prepared for the next change.', 'The frequency selector works on this window. DATA appears when the radio is used for data.', 'ahrtp');
-D('rt.xfr', 'FREQUENCY TRANSFER SWITCH', 'Swaps ACTIVE and STANDBY.', 'The old frequency goes to STANDBY, so one more push brings it back.', 'ahrtp sscom', { pos: push('Swaps the frequencies.') });
-D('rt.off', 'OFFSIDE TUNING light', 'White. A radio is being tuned from a panel that is not its usual one.', 'It comes on in both panels involved: the one tuning the other side’s radio and the usual panel of that radio. It warns that somebody else can change your frequency.', 'ahrtp', { color: 'white' });
-D('rt.OFF', 'PANEL OFF SWITCH', 'Disconnects this panel from the radios. It lights white when OFF.', 'It isolates a faulty panel. The radios keep working and can be tuned from another panel.', 'ahrtp sscom', { pos: [['ON', 'Panel connected.'], ['OFF', 'Panel disconnected.']] });
-D('rt.sens', 'HF SENS', 'Adjusts the sensitivity of the HF receiver of this side.', 'Lower it to reduce noise. If too low, weak calls and SELCAL can be lost. It works only for the HF radio of its own side.', 'ahrtp sscom', { pos: [['LOW', 'Less noise.'], ['MID', 'Medium.'], ['MAX', 'Maximum sensitivity.']], d: 2 });
-D('rt.radio', 'RADIO TUNING SWITCH', 'Selects the radio that this panel tunes. A white light shows the selected one.', 'It only decides which radio you tune. To talk on it, select it on the audio panel. Any panel can tune any radio, so a failed panel does not lose a radio.', 'ahrtp sscom', { pos: push('Selects this radio.') });
-D('rt.AM', 'AM SWITCH', 'Changes the selected HF radio between AM and USB. The light is on in AM.', 'It works only with an HF radio selected. USB is the usual aviation mode because it reaches further with less power.', 'ahrtp sscom', { pos: push('Changes AM / USB.') });
-D('rt.TEST', 'VHF TEST SWITCH', 'Removes the automatic squelch so background noise is heard.', 'If you hear noise, the receiver works. It also helps to hear a very weak station.', 'ahrtp sscom', { pos: push('Opens the squelch.') });
-D('rt.knob', 'FREQUENCY SELECTOR', 'Sets the STANDBY frequency. The outer ring changes MHz and the inner one the decimals.', 'VHF goes from 118.000 to 136.975 MHz. With 8.33 kHz spacing six digits are shown. In this trainer the inner step is 25 kHz.', 'ahrtp');
-
-/* ---------- NAV ---------- */
-panel('nav', 'Navigation radios');
-D('na.disp', 'NAV DISPLAY', 'The top line is the active navigation aid and the bottom line is the standby one, each with its mode.', 'ILS and VOR use a frequency in MHz. GLS uses a five digit channel, because the correction comes by data link.', 'ahnav');
-D('na.xfr', 'TRANSFER SWITCH', 'Swaps the active and standby lines, with their modes.', 'Identify the station by ear or by its code after the change, before using it.', 'ahnav', { pos: push('Swaps the lines.') });
-D('na.test', 'TEST SWITCH', 'Runs the self-test of the active receiver.', 'In ILS the pointers go one dot up and left, then one dot down and right, then back. In VOR the flag appears and the needle centers with course 000. In GLS the sequence is like ILS but DME is not tested. The result is seen on the pilot displays.', 'ahnav', { pos: push('Starts the self-test.') });
-D('na.mode', 'MODE SWITCH', 'Changes the type of navigation aid on the standby line: VOR, ILS or GLS.', 'It works only on standby, so the approach in use is not affected.', 'ahnav', { pos: push('Next mode.') });
-D('na.key', 'KEYPAD', 'Types the standby frequency or channel.', 'The decimal point is added automatically. The first key clears the previous value.', 'ahnav', { pos: push('Types the digit.') });
-D('na.clr', 'CLR key', 'Clears the standby entry.', 'The active frequency does not change.', 'ahnav', { pos: push('Clears standby.') });
-
-/* ---------- cargo ---------- */
-panel('cargo', 'Cargo fire');
-D('ca.extl', 'EXT TEST light', 'Green. The circuit that fires the cargo bottle is good.', 'It comes on only while TEST is pressed. There is one for each compartment.', 'ahcargo scfire', { color: 'green' });
-D('ca.det', 'DET SELECT', 'Selects the smoke detection loops of this compartment.', 'In NORM both loops must detect smoke, which avoids false alarms. If one loop loses power, the other is enough. A or B uses only that loop.', 'ahcargo scfire r858', { pos: [['A', 'Loop A only.'], ['NORM', 'Both loops.'], ['B', 'Loop B only.']], d: 1 });
-D('ca.fault', 'DETECTOR FAULT light', 'Amber. A selected detection loop has failed.', 'Move DET SELECT to the good loop to recover detection and turn it off.', 'ahcargo', { color: 'amber', sims: [['cA', 'Cargo loop A failed'], ['cB', 'Cargo loop B failed']] });
-D('ca.test', 'CARGO FIRE TEST', 'Tests both compartments and the bottle circuits.', 'The FWD and AFT red lights, the green EXT lights and the bell should come on. The rule requires that the crew can check each detector circuit in flight.', 'r858 ahcargo scfire', { pos: push('Runs the test.') });
-D('ca.arm', 'CARGO FIRE ARM and warning', 'The red half warns of smoke in this compartment. Pushing it arms the bottle for this compartment and ARMED comes on.', 'Arming chooses where the agent goes, but does not discharge it. The indication must reach the crew within one minute of the start of the fire.', 'r858 ahcargo scfire', { pos: [['OFF', 'Not armed.'], ['ARMED', 'Bottle ready for this compartment.']], color: 'red' });
-D('ca.disch', 'CARGO FIRE DISCH', 'Guarded switch. Discharges the bottle into the armed compartment. The amber DISCH light shows that it is empty.', 'It does nothing if no compartment is armed. The light can take up to 30 seconds. The agent holds the fire down for at least one hour; it does not guarantee that it is out. With two bottles fitted, the second one goes later, by timer. The number of bottles and the time depend on the airplane.', 'ahcargo scfire', { pos: push('Discharges the bottle, if armed.'), color: 'amber', sims: [['cbot', 'Cargo bottle leak']] });
-
-/* ---------- ATC ---------- */
-panel('atc', 'Transponder and TCAS');
-D('at.mode', 'MODE SELECTOR', 'Selects what the transponder and TCAS do.', 'Each step adds a function. TCAS needs a transponder with altitude, because it uses it to talk to the other airplanes. Use an altitude mode during taxi and TA/RA from the runway. Near the ground TCAS removes resolution advisories by itself: all of them below 1,100 ft climbing and 900 ft descending. These labels cannot be read in the image, so the standard ones are used.', 'aim tcas ahatc gables', { pos: [['STBY', 'Does not transmit.'], ['ALT OFF', 'Replies without altitude.'], ['XPNDR', 'Replies with altitude. TCAS off.'], ['TA', 'Shows traffic and gives traffic advisories.'], ['TA/RA', 'Also gives climb or descend instructions. Normal in flight.']] });
-D('at.disp', 'ATC CODE display', 'Shows the code and the transponder in use.', 'Four digits from 0 to 7, so 4,096 codes. Special codes: 7500 unlawful interference, 7600 radio failure, 7700 emergency.', 'aim ahatc');
-D('at.key', 'CODE KEYPAD', 'Types the code. The digits go from 0 to 7.', 'The new code is used when the four digits are complete. This avoids passing through 7500, 7600 or 7700 while changing it.', 'aim gables', { pos: push('Types the digit.') });
-D('at.clr', 'CLR key', 'Clears the code being typed.', 'The previous code keeps transmitting until the new one is complete.', 'gables', { pos: push('Clears the entry.') });
-D('at.test', 'TEST button', 'Starts the self-test of the transponder and TCAS.', 'The result is seen and heard on the pilot displays. It can be inhibited in flight.', 'tcas gables', { pos: push('Starts the self-test.') });
-D('at.ident', 'IDENT button', 'Highlights your airplane on the controller’s screen.', 'Press it only when ATC asks for it (“squawk ident”). It works for a few seconds and stops by itself. It has no effect in STBY.', 'aim gables', { pos: push('Sends the identification.') });
-D('at.fail', 'XPNDR FAIL light', 'Amber. The selected transponder has failed.', 'It stays off in STBY. Select the other transponder: if the light goes out, the fault is in the first one.', 'ahatc gables', { color: 'amber', sims: [['xp1', 'Transponder 1 failure'], ['xp2', 'Transponder 2 failure']] });
-D('at.sel', 'XPNDR 1 / 2', 'Selects transponder 1 or 2.', 'Only one transmits. If both did, ATC would see two replies from the same airplane.', 'ahatc gables', { pos: [['1', 'Transponder 1.'], ['2', 'Transponder 2.']] });
-D('at.vert', 'ABV / N / BLW', 'Selects the height band in which traffic is shown.', 'It changes only what you see. TCAS keeps watching all the traffic and alerts just the same. ABV is used in climb and BLW in descent. These labels cannot be read in the image, so the usual ones are used.', 'tcas gables', { pos: [['ABV', 'More traffic above.'], ['N', 'Normal band.'], ['BLW', 'More traffic below.']], d: 1 });
-
-/* ---------- WXR ---------- */
-panel('wxr', 'Weather radar');
-D('wx.mode', 'MODE SELECTOR', 'Selects what the radar shows.', 'The radar sees water drops, not clouds. Turbulence is detected only where there is rain, up to 40 miles. It never detects clear air turbulence.', 'wxfc', { pos: [['TEST', 'Test pattern, about 15 seconds.'], ['WX', 'Weather.'], ['WX+T', 'Weather and turbulence.'], ['MAP', 'Ground returns.']], d: 1 });
-D('wx.gain', 'GAIN', 'Adjusts the sensitivity of the receiver.', 'In AUTO the colors are calibrated and mean a real rain intensity. Out of AUTO they do not, so return to AUTO after looking.', 'wxfc', { pos: [['AUTO', 'Calibrated.'], ['MID', 'Manual.'], ['MAX', 'Maximum sensitivity.']] });
-D('wx.tilt', 'TILT', 'Tilts the antenna up or down, in degrees from the horizon.', 'The antenna is stabilized by the inertial system, so the angle holds in turns. Too high passes over the storm. Too low fills the screen with ground.', 'wxfc');
-
-/* ---------- trim ---------- */
-panel('trim', 'Rudder and aileron trim');
-D('tr.ind', 'RUDDER TRIM INDICATOR', 'Shows the rudder trim in units, left or right.', 'If the indicator fails, an OFF flag appears. Check that it is at zero before takeoff.', 'ahtrim ssfc');
-D('tr.rud', 'RUDDER TRIM CONTROL', 'Trims the rudder electrically. It returns to center when released.', 'It moves the neutral point of the rudder, so the pedals move too. It is used mainly with one engine out. In 2011 a 737-700 upset in cruise because this control was moved by mistake instead of the door selector. The FAA then recommended placing it in the center column, as far aft as possible.', 'sib ahtrim ssfc', { pos: [['NOSE LEFT', 'Trims to the left.'], ['CENTER', 'Rest position.'], ['NOSE RIGHT', 'Trims to the right.']], d: 1, spring: 1 });
-D('tr.ail', 'AILERON TRIM SWITCH', 'Trims the ailerons. There are two switches and both must move together in the same direction.', 'One switch arms and the other gives direction, so one failure or one accidental touch does not move the ailerons. The result is read on top of the control column, not here. Do not use it with the autopilot on: the wheel would jump when disconnecting it.', 'ahtrim ssfc', { pos: [['LEFT WING DOWN', 'Rolls to the left.'], ['CENTER', 'Rest position.'], ['RIGHT WING DOWN', 'Rolls to the right.']], d: 1, spring: 1 });
-
-/* ---------- ACP ---------- */
-panel('acp', 'Audio control panels');
-D('ac.mic', 'MIC SELECTOR', 'Selects the system you talk on. It lights up when selected.', 'Only one at a time, so you never talk on two radios. Selecting one also lets you hear it, even with its receiver switch off.', 'ahacp sscom', { pos: push('Selects this system to transmit.') });
-D('ac.call', 'CALL light', 'White, with a chime. Somebody is calling on this system.', 'It resets when you select that microphone and talk. PA has no call light because nobody calls through it.', 'ahacp', { color: 'white' });
-D('ac.rcv', 'RECEIVER SWITCH', 'Turns listening to this system on or off. Turning it sets the volume.', 'Several can be on together. It affects only this crew member’s audio.', 'ahacp sscom', { pos: [['OFF', 'Not heard.'], ['ON', 'Heard. Light on.']] });
-D('ac.spkr', 'SPKR SWITCH', 'Sends the selected audio to the speaker above.', 'It has no effect in ALT mode. Warning sounds do not depend on it.', 'ahacp sscom', { pos: [['OFF', 'Speaker off.'], ['ON', 'Speaker on.']] });
-D('ac.ptt', 'R/T – I/C SWITCH', 'Push-to-talk on the panel.', 'R/T talks on the system chosen with the mic selector. I/C talks directly on the flight interphone, whatever is selected.', 'ahacp sscom', { pos: [['R/T', 'Talks on the selected system.'], ['CENTER', 'Rest position.'], ['I/C', 'Talks on the interphone.']], d: 1, spring: 1 });
-D('ac.filt', 'V – B – R FILTER', 'Filters the audio of NAV and ADF receivers.', 'The Morse identifier and the voice share the same signal. V removes the code so you hear the voice better, and R removes the voice.', 'ahacp sscom', { pos: [['V', 'Voice only.'], ['B', 'Both.'], ['R', 'Station identifier only.']], d: 1 });
-D('ac.alt', 'ALT – NORM SWITCH', 'NORM is normal use. ALT is the emergency mode if the audio system fails.', 'ALT connects the headset directly to one radio, VHF 1 for the captain. The other selectors and the speaker stop working, and that pilot no longer hears GPWS or altitude alerts.', 'sscom ahacp', { pos: [['ALT', 'Degraded mode.'], ['NORM', 'Normal.']], d: 1 });
-
-/* ---------- ADF ---------- */
-panel('adf', 'ADF');
-D('ad.act', 'ACTIVE frequency', 'ADF frequency in use, in kHz.', 'The letters show the mode, ADF or ANT.', 'ahadf');
-D('ad.sby', 'STANDBY frequency', 'Prepared ADF frequency, in kHz.', 'Range from 190 to 1750 kHz, so it includes NDB beacons and also AM broadcast stations.', 'ahadf');
-D('ad.xfr', 'TFR SWITCH', 'Swaps the active and standby frequencies.', 'Listen to the identifier after the change. The ADF has no failure flag for a wrong station.', 'ahadf', { pos: push('Swaps the frequencies.') });
-D('ad.mode', 'ADF / ANT', 'Selects bearing with audio, or audio only.', 'ANT uses only the sense antenna and is heard better, but gives no bearing. Use it to identify, then return to ADF.', 'ahadf', { pos: [['ADF', 'Bearing on the displays, and audio.'], ['ANT', 'Better audio, no bearing.']] });
-D('ad.tone', 'TONE', 'Adds a tone to beacons that transmit without modulation.', 'Those beacons switch the carrier on and off and are silent. The tone makes their code audible.', 'ahadf', { pos: [['OFF', 'Normal.'], ['ON', 'Tone added.']] });
-D('ad.knob', 'FREQUENCY SELECTOR', 'Three rings: hundreds, tens and units with tenths.', 'It changes only the standby frequency.', 'ahadf');
-
-/* ---------- printer ---------- */
-panel('prn', 'Data printer');
-D('pr.slew', 'SLEW', 'Feeds paper while pressed.', 'Used to bring a message out or after changing the roll. It prints nothing.', 'none', { pos: push('Feeds paper.') });
-D('pr.reset', 'RESET', 'Clears the printer alert.', 'It turns off the message light. If the fault is still there, FAIL comes back.', 'none', { pos: push('Clears the alert.') });
-D('pr.test', 'TEST', 'Prints a test pattern and turns on the lights.', 'It checks the print head and the lights without using another system.', 'none', { pos: push('Prints a test.') });
-D('pr.knob', 'PAPER DOOR FASTENER', 'Round fastener between the switches and the lights. It seems to hold the door for changing the paper.', 'Its label cannot be read in the image, so this is a guess.', 'none');
-D('pr.msg', 'MSG light', 'Blue. A message has been printed or is waiting.', 'Blue means information, no fault. RESET turns it off.', 'none', { color: 'blue', sims: [['pmsg', 'Message received']] });
-D('pr.paper', 'PAPER light', 'Amber. There is little paper left.', 'It leaves some margin to finish the current message. Check it with the FULL – EMPTY window.', 'none', { color: 'amber', sims: [['ppaper', 'Low paper']] });
-D('pr.fail', 'FAIL light', 'Amber. The printer has failed.', 'Messages can still be read on the CDU. Nothing essential for flight depends on the printer.', 'none', { color: 'amber', sims: [['pfail', 'Printer failure']] });
-D('pr.gauge', 'PAPER WINDOW', 'Shows how much paper is left, from FULL to EMPTY.', 'It is a direct view of the roll, so it works without power.', 'none');
-D('pr.out', 'PAPER OUTPUT', 'Printed messages come out here: weather, clearances, loadsheet and maintenance reports.', 'The printer only prints. The data comes from other systems such as ACARS or the FMC, depending on the airline.', 'none');
-
-/* ---------- door ---------- */
-panel('door', 'Stab trim override and door');
-D('do.ovr', 'STAB TRIM OVERRIDE', 'Guarded switch that bypasses the control column cutout switches.', 'Normally, moving the column against the electric trim stops it. That protects from a runaway, but if those switches fail they would leave you without electric trim. OVERRIDE recovers it. It does not bypass the STAB TRIM CUTOUT switches.', 'ssfc fr', { pos: [['OVERRIDE', 'Electric trim works whatever the column position.'], ['NORMAL', 'Guarded position. Column cutout active.']], d: 1 });
-D('do.fail', 'LOCK FAIL light', 'Amber. The door lock has failed or has no power.', 'It comes on with the selector in AUTO and a failed lock, or with the access system switch at OFF. The door may not be locked electrically.', 'ahdoor', { color: 'amber', sims: [['lock', 'Lock failure']] });
-D('do.unlk', 'AUTO UNLK light', 'Amber. Somebody has typed the emergency code and the door will unlock.', 'It flashes with a chime during a delay, so the pilots can reject it with DENY. If nobody answers, the door unlocks. The delay covers the case of an incapacitated crew. Here it lasts 10 seconds.', 'ahdoor', { color: 'amber', sims: [['code', 'Emergency code typed']] });
-D('do.sel', 'FLT DK DOOR SELECTOR', 'Controls the flight deck door lock. It is spring-loaded to AUTO.', 'Push it in to turn it to UNLKD, but not for DENY, so that rejecting is quicker. DENY also blocks the keypad for a time. With no electrical power the door unlocks, to allow escape. The door itself must resist impacts and bullets.', 'r795 ahdoor sib', { pos: [['UNLKD', 'Unlocked while held.'], ['AUTO', 'Locked. Allows entry by code after the delay.'], ['DENY', 'Rejects the request.']], d: 1, spring: 1 });
-
-/* ---------- lights ---------- */
-panel('light', 'Pedestal lighting');
-D('li.flood', 'FLOOD', 'Adjusts the lamp that lights the pedestal from above.', 'It is reflected light: it shows the levers and also anything on them. Useful if the panel lighting fails.', 'ahlight', { pos: [['OFF', 'Off.'], ['MID', 'Medium.'], ['BRIGHT', 'Maximum.']] });
-D('li.panel', 'PANEL', 'Adjusts the lighting inside the labels.', 'The light comes through the lettering, so it can be read at night without glare. It does not change the warning lights.', 'ahlight', { pos: [['OFF', 'Off.'], ['MID', 'Medium.'], ['BRIGHT', 'Maximum.']] });
-
-/* ---------- video ---------- */
-panel('video', 'Flight deck entry video');
-D('vi.dspl', 'DSPL', 'Shows or removes the entry camera picture on an inboard display.', 'It uses the display opposite the engine display, so engine data is never covered. It needs the IFE/PASS SEAT switch ON.', 'ahdoor', { pos: push('Shows or removes the picture.') });
-D('vi.cam', 'CAM SEL', 'Selects the camera.', 'The three views let you identify the person and check that nobody is hidden before unlocking the door.', 'ahdoor', { pos: [['L', 'The person from behind, at the door.'], ['C', 'The person from the front.'], ['R', 'Forward galley area.']], d: 1 });
-if (typeof module !== 'undefined') module.exports = { PANELS, DEFS, SOURCES };
-
+const PANELS={"cdu":"CDU (left and right)","du":"Lower display unit","stand":"Control stand","fire":"Overheat and fire protection","rtp":"Radio tuning panels","nav":"Navigation radios","cargo":"Cargo fire","atc":"Transponder and TCAS","wxr":"Weather radar","trim":"Rudder and aileron trim","acp":"Audio control panels","adf":"ADF","prn":"Data printer","door":"Stab trim override and door","light":"Pedestal lighting","video":"Flight deck entry video"},
+DEFS={"cdu.screen":{"id":"cdu.screen","panel":"cdu","name":"CDU SCREEN","desc":"Shows the pages of the flight management computer (FMC). The top line is the page title, the middle has six lines on each side, and the bottom line is the scratchpad.","logic":"Whatever you type goes to the scratchpad first. A line select key then moves it to a field. The FMC checks the format before accepting it. The data shown here is only an example.","pos":null},
+"cdu.lsk":{"id":"cdu.lsk","panel":"cdu","name":"LINE SELECT KEY","desc":"Works on the line beside it.","logic":"If the scratchpad has text, it moves to that field. If the scratchpad is empty, the field is copied down to it. On lines marked with < or > the key opens another page.","pos":[["OUT","Released."],["PUSH","Moves data between the scratchpad and the line."]]},
+"cdu.INIT":{"id":"cdu.INIT","panel":"cdu","name":"INIT REF key","desc":"Opens initialization and reference pages: IDENT, POS INIT, PERF INIT, TAKEOFF REF and APPROACH REF.","logic":"The FMC opens the page that fits the flight phase, so one key covers preflight, takeoff and approach.","pos":[["OUT","Released."],["PUSH","Opens the page."]]},
+"cdu.RTE":{"id":"cdu.RTE","panel":"cdu","name":"RTE key","desc":"Opens the route page: origin, destination, airways and waypoints.","logic":"A new route does nothing until it is activated and then confirmed with EXEC.","pos":[["OUT","Released."],["PUSH","Opens the page."]]},
+"cdu.CLB":{"id":"cdu.CLB","panel":"cdu","name":"CLB key","desc":"Opens the climb page: target speed and altitude restrictions.","logic":"VNAV uses it to compute the climb. ECON speed depends on the cost index.","pos":[["OUT","Released."],["PUSH","Opens the page."]]},
+"cdu.CRZ":{"id":"cdu.CRZ","panel":"cdu","name":"CRZ key","desc":"Opens the cruise page: cruise altitude, speed, optimum and maximum altitude.","logic":"Changing the cruise level here changes the VNAV path and the top of descent.","pos":[["OUT","Released."],["PUSH","Opens the page."]]},
+"cdu.DES":{"id":"cdu.DES","panel":"cdu","name":"DES key","desc":"Opens the descent page: target speed, path and restrictions.","logic":"The FMC computes the path backwards from the runway to find the top of descent.","pos":[["OUT","Released."],["PUSH","Opens the page."]]},
+"cdu.MENU":{"id":"cdu.MENU","panel":"cdu","name":"MENU key","desc":"Opens the menu of systems that can use the CDU.","logic":"The CDU is a shared terminal: the FMC is one of the systems behind it, and others such as ACARS may be too.","pos":[["OUT","Released."],["PUSH","Opens the page."]]},
+"cdu.LEGS":{"id":"cdu.LEGS","panel":"cdu","name":"LEGS key","desc":"Lists the waypoints in order, with course, distance, speed and altitude.","logic":"LNAV and VNAV fly this list. Check here for route discontinuities, because LNAV does not cross them.","pos":[["OUT","Released."],["PUSH","Opens the page."]]},
+"cdu.DEP":{"id":"cdu.DEP","panel":"cdu","name":"DEP ARR key","desc":"Selects runway, departure (SID), arrival (STAR) and approach.","logic":"It inserts the procedure from the navigation database into LEGS. EXEC confirms it.","pos":[["OUT","Released."],["PUSH","Opens the page."]]},
+"cdu.HOLD":{"id":"cdu.HOLD","panel":"cdu","name":"HOLD key","desc":"Creates or shows a holding pattern.","logic":"The hold is added to LEGS at the chosen waypoint. LNAV stays in it until you select the exit.","pos":[["OUT","Released."],["PUSH","Opens the page."]]},
+"cdu.PROG":{"id":"cdu.PROG","panel":"cdu","name":"PROG key","desc":"Shows flight progress: distance, time and fuel at the next points and at destination.","logic":"It is read-only prediction, computed from present position, wind and fuel.","pos":[["OUT","Released."],["PUSH","Opens the page."]]},
+"cdu.N1":{"id":"cdu.N1","panel":"cdu","name":"N1 LIMIT key","desc":"Shows and selects the thrust limit: takeoff, derates, climb, cruise and go-around.","logic":"The FMC normally changes the limit with the flight phase. The autothrottle does not exceed the active limit.","pos":[["OUT","Released."],["PUSH","Opens the page."]]},
+"cdu.FIX":{"id":"cdu.FIX","panel":"cdu","name":"FIX key","desc":"Draws radials and distance rings around a chosen fix on the map.","logic":"It is a visual aid only. It does not change the route.","pos":[["OUT","Released."],["PUSH","Opens the page."]]},
+"cdu.PREV":{"id":"cdu.PREV","panel":"cdu","name":"PREV PAGE key","desc":"Shows the previous page when there are several.","logic":"The page number is at the top right, for example 2/3.","pos":[["OUT","Released."],["PUSH","Opens the page."]]},
+"cdu.NEXT":{"id":"cdu.NEXT","panel":"cdu","name":"NEXT PAGE key","desc":"Shows the next page when there are several.","logic":"The page number is at the top right, for example 1/3.","pos":[["OUT","Released."],["PUSH","Opens the page."]]},
+"cdu.EXEC":{"id":"cdu.EXEC","panel":"cdu","name":"EXEC key","desc":"Confirms a change and makes it active.","logic":"The light bar above it comes on when there is a pending change. With the light off, the key does nothing. This forces a check before LNAV or VNAV follow the new data.","pos":[["OUT","Released."],["PUSH","Activates the pending change."]]},
+"cdu.execl":{"id":"cdu.execl","panel":"cdu","name":"EXEC light","desc":"White. A change is waiting to be confirmed.","logic":"It turns on with a pending modification and goes out when you press EXEC or erase the change.","pos":null,"color":"white"},
+"cdu.BRT":{"id":"cdu.BRT","panel":"cdu","name":"BRT / DIM","desc":"Adjusts the brightness of this CDU screen.","logic":"Tap the right side for brighter and the left side for dimmer. Each CDU has its own setting.","pos":[["DIM","Dimmer."],["NORM","Medium."],["BRT","Brighter."]]},
+"cdu.letter":{"id":"cdu.letter","panel":"cdu","name":"LETTER KEY","desc":"Types this letter in the scratchpad.","logic":"Nothing changes in the FMC until the text is moved to a line and, if needed, confirmed with EXEC.","pos":[["OUT","Released."],["PUSH","Types the letter."]]},
+"cdu.digit":{"id":"cdu.digit","panel":"cdu","name":"NUMBER KEY","desc":"Types this character in the scratchpad.","logic":"The +/- key types a minus first, and a plus if pressed again.","pos":[["OUT","Released."],["PUSH","Types the character."]]},
+"cdu.SP":{"id":"cdu.SP","panel":"cdu","name":"SP key","desc":"Types a space.","logic":"Used mainly in free text messages. Most FMC fields do not take spaces.","pos":[["OUT","Released."],["PUSH","Types a space."]]},
+"cdu.DEL":{"id":"cdu.DEL","panel":"cdu","name":"DEL key","desc":"Writes DELETE in the scratchpad.","logic":"Press a line select key next to delete that field. Some fields cannot be deleted.","pos":[["OUT","Released."],["PUSH","Writes DELETE."]]},
+"cdu.SLASH":{"id":"cdu.SLASH","panel":"cdu","name":"/ key","desc":"Types a slash.","logic":"It separates paired values, such as speed/altitude (250/6000) or place/bearing/distance.","pos":[["OUT","Released."],["PUSH","Types a slash."]]},
+"cdu.CLR":{"id":"cdu.CLR","panel":"cdu","name":"CLR key","desc":"Clears the last character of the scratchpad, or a message.","logic":"A short press removes one character. On the real unit, holding it clears the whole line.","pos":[["OUT","Released."],["PUSH","Clears one character."]]},
+"cdu.CALL":{"id":"cdu.CALL","panel":"cdu","name":"CALL light","desc":"White. Another system connected to the CDU wants attention.","logic":"Press MENU to see which system is calling.","pos":null,"color":"white","sims":[["cducall","System calling"]]},
+"cdu.FAIL":{"id":"cdu.FAIL","panel":"cdu","name":"FAIL light","desc":"Amber. The selected FMC has failed.","logic":"With two FMCs, the FMC transfer switch on the overhead panel can move both sides to the good one.","pos":null,"color":"amber","sims":[["fmcfail","FMC failure"]]},
+"cdu.MSG":{"id":"cdu.MSG","panel":"cdu","name":"MSG light","desc":"White. The FMC has a message in the scratchpad.","logic":"It goes out when the message is cleared with CLR or its cause is corrected.","pos":null,"color":"white","sims":[["fmcmsg","FMC message"]]},
+"cdu.OFST":{"id":"cdu.OFST","panel":"cdu","name":"OFST light","desc":"White. LNAV is flying a path parallel to the route.","logic":"It comes on when a lateral offset is active and goes out when the airplane returns to the route.","pos":null,"color":"white","sims":[["offset","Lateral offset"]]},
+"du.n2":{"id":"du.n2","panel":"du","name":"N2","desc":"Speed of the high pressure rotor (core), in percent.","logic":"It is the first value to rise during start. The start lever goes to IDLE at about 25% N2 and the starter cuts out at about 56%. The certified maximum is 105% (15,183 rpm). Move the thrust levers to see it change.","pos":null},
+"du.ff":{"id":"du.ff","panel":"du","name":"FF, fuel flow","desc":"Fuel going to each engine, here in thousands of kilograms per hour.","logic":"It starts when the start lever goes to IDLE, because that lever opens the fuel valves. It drops to zero at CUTOFF or when the fire switch is pulled.","pos":null},
+"du.oilp":{"id":"du.oilp","panel":"du","name":"OIL PRESS","desc":"Engine oil pressure.","logic":"Certified minimum is 90 kPa (about 13 psi). In the amber band with takeoff thrust set, do not take off. Below the red line the LOW OIL PRESSURE alert also appears.","pos":null},
+"du.oilt":{"id":"du.oilt","panel":"du","name":"OIL TEMP","desc":"Engine oil temperature in °C.","logic":"Certified continuous maximum is 140 °C above idle. Up to 155 °C is allowed for 45 minutes. It must be rising before takeoff.","pos":null},
+"du.oilq":{"id":"du.oilq","panel":"du","name":"OIL QTY %","desc":"Usable oil quantity in each tank.","logic":"It falls after start, because part of the oil is moving through the engine. A steady fall afterwards means consumption or a leak.","pos":null},
+"du.vib":{"id":"du.vib","panel":"du","name":"VIB","desc":"Engine vibration level.","logic":"It has no certified limit in the engine data sheet. A rise together with a change in N1, N2 or EGT suggests damage or ice on the fan blades.","pos":null},
+"st.wheel":{"id":"st.wheel","panel":"stand","name":"STABILIZER TRIM WHEEL","desc":"Moves the horizontal stabilizer by hand through cables. Both wheels are joined. Tap the top for airplane nose down and the bottom for nose up.","logic":"It turns by itself whenever the stabilizer moves electrically, so the crew can see and hear it. Holding it overrides electric trim. It is the last step of the runaway stabilizer procedure and it works without electrical power. About 15 turns move the stabilizer one degree. Fold the handle in when not in use.","pos":null},
+"st.ind":{"id":"st.ind","panel":"stand","name":"STAB TRIM INDICATOR and GREEN BAND","desc":"The pointer shows the stabilizer position in units. The green band is the takeoff range.","logic":"If the pointer is outside the green band when thrust is advanced on the ground, the takeoff warning horn sounds. The rule requires a position indicator with the safe takeoff range marked. The exact setting depends on weight, balance and flaps, so the band drawn here is an example.","pos":null},
+"st.sb":{"id":"st.sb","panel":"stand","name":"SPEED BRAKE LEVER","desc":"Controls the spoilers. In flight they add drag. On the ground they also remove lift so the brakes work better.","logic":"ARMED prepares automatic extension: at touchdown an actuator moves the lever to UP. Here, arm it and use Airplane state > Land now. The lever must be DOWN for takeoff, otherwise the takeoff warning horn sounds. In flight, do not go past FLIGHT DETENT.","pos":[["DOWN","Detent. All spoilers stowed."],["ARMED","Automatic extension ready for landing."],["FLIGHT DETENT","Maximum flight spoiler position for use in flight."],["UP","All flight and ground spoilers fully up. Ground use only."]]},
+"st.thr":{"id":"st.thr","panel":"stand","name":"FORWARD THRUST LEVER","desc":"Sets engine thrust. The autothrottle moves it too.","logic":"It cannot be advanced while its reverse lever is raised. Advancing it on the ground also checks the takeoff configuration: flaps, trim, speed brake and parking brake. If any is wrong, the horn sounds.","pos":[["TAKEOFF","High thrust."],["CLIMB","Intermediate thrust."],["IDLE","Rear stop. Needed to use reverse."]],"d":2},
+"st.at":{"id":"st.at","panel":"stand","name":"A/T DISENGAGE SWITCH","desc":"Disconnects the autothrottle. There is one on the outside of each thrust lever.","logic":"The first push releases the A/T ARM switch and flashes the A/T disengage lights. The second push turns the lights off. The levers stay where they are.","pos":[["OUT","Released."],["PUSH","Disconnects, or cancels the warning."]]},
+"st.toga":{"id":"st.toga","panel":"stand","name":"TO/GA SWITCH","desc":"Takeoff / go-around. Commands takeoff or go-around thrust and flight director guidance.","logic":"On the ground it starts takeoff mode if the autothrottle is armed. Near landing it starts the go-around. The guard against wrong use is that the mode must be armed first.","pos":[["OUT","Released."],["PUSH","Requests takeoff or go-around."]]},
+"st.rev":{"id":"st.rev","panel":"stand","name":"REVERSE THRUST LEVER","desc":"Opens the thrust reverser and sets reverse thrust.","logic":"Two interlocks: the forward lever must be at IDLE, and the reverser works only with the airplane on the ground or below 10 ft. The lever stays blocked at reverse idle until the reverser is more than 60% open. While it is raised, the forward lever is locked.","pos":[["DOWN","Reverser stowed."],["IDLE REVERSE","Reverser opens, engine at idle."],["FULL REVERSE","Maximum reverse thrust."]]},
+"st.start":{"id":"st.start","panel":"stand","name":"ENGINE START LEVER","desc":"Opens or closes the fuel to its engine and controls ignition.","logic":"IDLE opens the spar valve and the engine fuel valve and gives ignition through the EEC. CUTOFF closes both. In a normal start it goes to IDLE at about 25% N2. It lights up red with an engine fire. In this trainer the start is simplified: IDLE starts the engine.","pos":[["IDLE","Fuel valves open and ignition available."],["CUTOFF","Fuel valves closed, engine off."]],"d":1},
+"st.pb":{"id":"st.pb","panel":"stand","name":"PARKING BRAKE LEVER","desc":"Sets the brakes with the airplane parked.","logic":"Press both brake pedals fully, pull the lever, then release the pedals. Pressing the pedals again releases it. It holds the pressure that is there, so it needs hydraulic or accumulator pressure. If set at takeoff thrust, the warning horn sounds.","pos":[["RELEASED","Lever forward."],["SET","Lever aft, brakes held."]]},
+"st.pbl":{"id":"st.pbl","panel":"stand","name":"PARKING BRAKE light","desc":"Red. The parking brake is set.","logic":"It works from the battery, so it is visible with the airplane otherwise unpowered. The rule requires an indication in the cockpit whenever the brake is not fully released. It shows the lever and valve position, not the brake pressure.","pos":null,"color":"red"},
+"st.flap":{"id":"st.flap","panel":"stand","name":"FLAP LEVER","desc":"Selects the trailing edge flaps. The leading edge flaps and slats follow automatically.","logic":"The lever sets a hydraulic valve and the flaps stop when they reach the selected position. Takeoff uses 1 to 25, and anything else sounds the takeoff horn. With load relief fitted, the flaps go back one step by themselves if speed is too high. Do not extend flaps above 20,000 ft.","pos":[["UP","Flaps and slats retracted."],["1","First step. Gate for go-around with one engine."],["2","Takeoff or approach setting."],["5","Takeoff or approach setting."],["10","Takeoff or approach setting."],["15","Gate for normal go-around."],["25","Takeoff setting, or transition to landing."],["30","Normal landing setting."],["40","Landing setting for short runways."]]},
+"st.gate":{"id":"st.gate","panel":"stand","name":"FLAP GATE","desc":"Mechanical stop on the lever track, at flaps 1 and flaps 15.","logic":"You must lift the lever to pass it. It stops the crew from retracting too far in a go-around: 15 for a normal one and 1 with one engine inoperative.","pos":null},
+"st.horn":{"id":"st.horn","panel":"stand","name":"GEAR HORN CUTOUT","desc":"Silences the landing gear warning horn.","logic":"It works only with flaps from UP to 10. With more flap the airplane is clearly landing, so the horn cannot be silenced until the gear is down. The horn sounds with gear up, thrust at idle and below 800 ft, or with landing flap. Try it with Airplane state > Approach, gear up.","pos":[["OUT","Released."],["PUSH","Silences the horn if the logic allows it."]]},
+"st.cutm":{"id":"st.cutm","panel":"stand","name":"STAB TRIM CUTOUT, MAIN ELECT","desc":"Cuts the electric trim commanded from the control wheel switches.","logic":"It isolates one of the two electric inputs, so on the NG you can stop the pilot trim circuit and keep the autopilot one. In a runaway both switches go to CUTOUT and the crew trims with the wheel. On the MAX these switches are labelled PRI and B/U, are wired in series and both do the same.","pos":[["NORMAL","Guarded position. Wheel switch trim available."],["CUTOUT","Wheel switch trim disconnected."]]},
+"st.cuta":{"id":"st.cuta","panel":"stand","name":"STAB TRIM CUTOUT, AUTO PILOT","desc":"Cuts the trim commanded by the autopilot and by speed trim.","logic":"On the NG it also disables speed trim, because it uses the same path, while the wheel switches keep working. In a runaway both switches go to CUTOUT.","pos":[["NORMAL","Guarded position. Autopilot trim available."],["CUTOUT","Autopilot and speed trim disconnected."]]},
+"fi.det":{"id":"fi.det","panel":"fire","name":"OVHT DET SWITCH","desc":"Selects which detection loops watch this engine.","logic":"Each engine has two loops, A and B. In NORMAL both must agree before giving a warning, which avoids false alarms. If one fails, the system drops it and works with the other. A or B uses only that loop.","pos":[["A","Loop A only."],["NORMAL","Both loops."],["B","Loop B only."]],"d":1},
+"fi.ovht":{"id":"fi.ovht","panel":"fire","name":"ENG OVERHEAT light","desc":"Amber. The engine area is too hot, but below the fire level.","logic":"It stays on until the temperature falls below the trigger. MASTER CAUTION and OVHT/DET also come on. It also unlocks the fire switch of that engine.","pos":null,"color":"amber"},
+"fi.test":{"id":"fi.test","panel":"fire","name":"FAULT/INOP and OVHT/FIRE TEST","desc":"Tests fire detection. It returns to center when released.","logic":"It checks two different things. FAULT/INOP tests the circuits that detect a failed loop. OVHT/FIRE simulates heat in the engine, APU and wheel well loops. The wheel well part needs AC power. The rule requires that the crew can test detection in flight.","pos":[["FAULT/INOP","FAULT and APU DET INOP lights should come on."],["CENTER","Rest position."],["OVHT/FIRE","Overheat lights, fire switches, WHEEL WELL light and bell should come on."]],"d":1,"spring":1},
+"fi.eng":{"id":"fi.eng","panel":"fire","name":"ENGINE FIRE SWITCH","desc":"Lights up red with an engine fire. Pull it to isolate the engine, then rotate it to discharge a bottle.","logic":"Pulling it closes the fuel, hydraulic and bleed air valves, trips the generator, disables the reverser and arms one squib in each bottle. It is locked in normal use. A fire or overheat signal unlocks it, or the override button under it. The two bottles are shared, so the same engine can receive both. The rule requires two discharges for each engine.","pos":[["IN","Normal, locked position."],["UP","Pulled. Isolates the engine and arms the bottles."],["ROTATE LEFT","Discharges the left bottle."],["ROTATE RIGHT","Discharges the right bottle."]]},
+"fi.apu":{"id":"fi.apu","panel":"fire","name":"APU FIRE SWITCH","desc":"Lights up red with an APU fire. Pull it to isolate the APU, then rotate it to discharge its bottle.","logic":"The APU shuts down by itself when fire is detected. Pulling the switch is the backup: it closes fuel, bleed air and inlet door, trips the generator and arms the squib. There is only one bottle, so both directions do the same. The rule accepts a single discharge for an APU.","pos":[["IN","Normal, locked position."],["UP","Pulled. Isolates the APU and arms its bottle."],["ROTATE LEFT","Discharges the APU bottle."],["ROTATE RIGHT","Discharges the APU bottle."]]},
+"fi.ww":{"id":"fi.ww","panel":"fire","name":"WHEEL WELL light","desc":"Red. Fire in the main wheel well.","logic":"It uses a single loop and needs AC power. There is no bottle there. The usual action is to extend the gear, to cool it and take the fire out of the well. The bell and FIRE WARN lights also come on.","pos":null,"color":"red","sims":[["ww","Wheel well fire"]]},
+"fi.fault":{"id":"fi.fault","panel":"fire","name":"FAULT light","desc":"Amber. The overheat and fire detection of an engine is not working.","logic":"With the switch in NORMAL it needs both loops failed. With A or B, only the selected one. MASTER CAUTION does not come on, so it must be checked by looking at it. Fail one loop below and then both, to see the difference.","pos":null,"color":"amber","sims":[["l1A","Engine 1 loop A failed"],["l1B","Engine 1 loop B failed"],["l2A","Engine 2 loop A failed"],["l2B","Engine 2 loop B failed"]]},
+"fi.apuinop":{"id":"fi.apuinop","panel":"fire","name":"APU DET INOP light","desc":"Amber. The APU fire detector has failed.","logic":"The APU has only one loop, so one failure removes the detection. MASTER CAUTION and OVHT/DET come on. Do not use the APU without fire detection.","pos":null,"color":"amber","sims":[["apuloop","APU loop failure"]]},
+"fi.apubot":{"id":"fi.apubot","panel":"fire","name":"APU BOTTLE DISCHARGED light","desc":"Amber. The APU bottle is empty or has low pressure.","logic":"It works from bottle pressure, so it also detects a leak. After a discharge it takes a few seconds.","pos":null,"color":"amber","sims":[["apubot","APU bottle leak"]]},
+"fi.bell":{"id":"fi.bell","panel":"fire","name":"BELL CUTOUT SWITCH","desc":"Silences the fire bell and turns off the two FIRE WARN lights.","logic":"It does not turn off the red fire switch, which stays on while there is heat. It also leaves the system ready, so a second fire rings again. On the ground it silences the APU horn in the wheel well.","pos":[["OUT","Released."],["PUSH","Silences the bell."]]},
+"fi.botL":{"id":"fi.botL","panel":"fire","name":"L BOTTLE DISCHARGED light","desc":"Amber. The left engine bottle is empty or has low pressure.","logic":"It comes on a few seconds after rotating an engine fire switch to the left. Either engine can use this bottle.","pos":null,"color":"amber","sims":[["botL","Left bottle leak"]]},
+"fi.botR":{"id":"fi.botR","panel":"fire","name":"R BOTTLE DISCHARGED light","desc":"Amber. The right engine bottle is empty or has low pressure.","logic":"It comes on a few seconds after rotating an engine fire switch to the right. Either engine can use this bottle.","pos":null,"color":"amber","sims":[["botR","Right bottle leak"]]},
+"fi.ext":{"id":"fi.ext","panel":"fire","name":"EXTINGUISHER TEST SWITCH","desc":"Checks the electrical circuits that fire the bottles, without firing them.","logic":"A very small current crosses each squib. If the circuit is complete, the green lights come on. Positions 1 and 2 check different squib circuits, so both must be tested.","pos":[["1","Tests the first set of circuits."],["CENTER","Rest position."],["2","Tests the second set of circuits."]],"d":1,"spring":1},
+"fi.extl":{"id":"fi.extl","panel":"fire","name":"EXTINGUISHER TEST light","desc":"Green. The squib circuit of this bottle is good.","logic":"It comes on only during the test. If it stays off, that bottle may not fire. L and R are the engine bottles and APU is its own.","pos":null,"color":"green","sims":[["squib","Open squib circuits"]]},
+"fi.plac":{"id":"fi.plac","panel":"fire","name":"FIRE SWITCH PLACARD","desc":"Reminder of what the fire switches do. It is not a control.","logic":"The small text cannot be read in the image supplied. The usual message is how to unlock the switch with the override button.","pos":null},
+"rt.act":{"id":"rt.act","panel":"rtp","name":"ACTIVE window","desc":"Frequency in use on the selected radio.","logic":"It changes only with the transfer switch, never while you turn the knob. This avoids losing contact while preparing the next frequency.","pos":null},
+"rt.sby":{"id":"rt.sby","panel":"rtp","name":"STANDBY window","desc":"Frequency prepared for the next change.","logic":"The frequency selector works on this window. DATA appears when the radio is used for data.","pos":null},
+"rt.xfr":{"id":"rt.xfr","panel":"rtp","name":"FREQUENCY TRANSFER SWITCH","desc":"Swaps ACTIVE and STANDBY.","logic":"The old frequency goes to STANDBY, so one more push brings it back.","pos":[["OUT","Released."],["PUSH","Swaps the frequencies."]]},
+"rt.off":{"id":"rt.off","panel":"rtp","name":"OFFSIDE TUNING light","desc":"White. A radio is being tuned from a panel that is not its usual one.","logic":"It comes on in both panels involved: the one tuning the other side’s radio and the usual panel of that radio. It warns that somebody else can change your frequency.","pos":null,"color":"white"},
+"rt.OFF":{"id":"rt.OFF","panel":"rtp","name":"PANEL OFF SWITCH","desc":"Disconnects this panel from the radios. It lights white when OFF.","logic":"It isolates a faulty panel. The radios keep working and can be tuned from another panel.","pos":[["ON","Panel connected."],["OFF","Panel disconnected."]]},
+"rt.sens":{"id":"rt.sens","panel":"rtp","name":"HF SENS","desc":"Adjusts the sensitivity of the HF receiver of this side.","logic":"Lower it to reduce noise. If too low, weak calls and SELCAL can be lost. It works only for the HF radio of its own side.","pos":[["LOW","Less noise."],["MID","Medium."],["MAX","Maximum sensitivity."]],"d":2},
+"rt.radio":{"id":"rt.radio","panel":"rtp","name":"RADIO TUNING SWITCH","desc":"Selects the radio that this panel tunes. A white light shows the selected one.","logic":"It only decides which radio you tune. To talk on it, select it on the audio panel. Any panel can tune any radio, so a failed panel does not lose a radio.","pos":[["OUT","Released."],["PUSH","Selects this radio."]]},
+"rt.AM":{"id":"rt.AM","panel":"rtp","name":"AM SWITCH","desc":"Changes the selected HF radio between AM and USB. The light is on in AM.","logic":"It works only with an HF radio selected. USB is the usual aviation mode because it reaches further with less power.","pos":[["OUT","Released."],["PUSH","Changes AM / USB."]]},
+"rt.TEST":{"id":"rt.TEST","panel":"rtp","name":"VHF TEST SWITCH","desc":"Removes the automatic squelch so background noise is heard.","logic":"If you hear noise, the receiver works. It also helps to hear a very weak station.","pos":[["OUT","Released."],["PUSH","Opens the squelch."]]},
+"rt.knob":{"id":"rt.knob","panel":"rtp","name":"FREQUENCY SELECTOR","desc":"Sets the STANDBY frequency. The outer ring changes MHz and the inner one the decimals.","logic":"VHF goes from 118.000 to 136.975 MHz. With 8.33 kHz spacing six digits are shown. In this trainer the inner step is 25 kHz.","pos":null},
+"na.disp":{"id":"na.disp","panel":"nav","name":"NAV DISPLAY","desc":"The top line is the active navigation aid and the bottom line is the standby one, each with its mode.","logic":"ILS and VOR use a frequency in MHz. GLS uses a five digit channel, because the correction comes by data link.","pos":null},
+"na.xfr":{"id":"na.xfr","panel":"nav","name":"TRANSFER SWITCH","desc":"Swaps the active and standby lines, with their modes.","logic":"Identify the station by ear or by its code after the change, before using it.","pos":[["OUT","Released."],["PUSH","Swaps the lines."]]},
+"na.test":{"id":"na.test","panel":"nav","name":"TEST SWITCH","desc":"Runs the self-test of the active receiver.","logic":"In ILS the pointers go one dot up and left, then one dot down and right, then back. In VOR the flag appears and the needle centers with course 000. In GLS the sequence is like ILS but DME is not tested. The result is seen on the pilot displays.","pos":[["OUT","Released."],["PUSH","Starts the self-test."]]},
+"na.mode":{"id":"na.mode","panel":"nav","name":"MODE SWITCH","desc":"Changes the type of navigation aid on the standby line: VOR, ILS or GLS.","logic":"It works only on standby, so the approach in use is not affected.","pos":[["OUT","Released."],["PUSH","Next mode."]]},
+"na.key":{"id":"na.key","panel":"nav","name":"KEYPAD","desc":"Types the standby frequency or channel.","logic":"The decimal point is added automatically. The first key clears the previous value.","pos":[["OUT","Released."],["PUSH","Types the digit."]]},
+"na.clr":{"id":"na.clr","panel":"nav","name":"CLR key","desc":"Clears the standby entry.","logic":"The active frequency does not change.","pos":[["OUT","Released."],["PUSH","Clears standby."]]},
+"ca.extl":{"id":"ca.extl","panel":"cargo","name":"EXT TEST light","desc":"Green. The circuit that fires the cargo bottle is good.","logic":"It comes on only while TEST is pressed. There is one for each compartment.","pos":null,"color":"green"},
+"ca.det":{"id":"ca.det","panel":"cargo","name":"DET SELECT","desc":"Selects the smoke detection loops of this compartment.","logic":"In NORM both loops must detect smoke, which avoids false alarms. If one loop loses power, the other is enough. A or B uses only that loop.","pos":[["A","Loop A only."],["NORM","Both loops."],["B","Loop B only."]],"d":1},
+"ca.fault":{"id":"ca.fault","panel":"cargo","name":"DETECTOR FAULT light","desc":"Amber. A selected detection loop has failed.","logic":"Move DET SELECT to the good loop to recover detection and turn it off.","pos":null,"color":"amber","sims":[["cA","Cargo loop A failed"],["cB","Cargo loop B failed"]]},
+"ca.test":{"id":"ca.test","panel":"cargo","name":"CARGO FIRE TEST","desc":"Tests both compartments and the bottle circuits.","logic":"The FWD and AFT red lights, the green EXT lights and the bell should come on. The rule requires that the crew can check each detector circuit in flight.","pos":[["OUT","Released."],["PUSH","Runs the test."]]},
+"ca.arm":{"id":"ca.arm","panel":"cargo","name":"CARGO FIRE ARM and warning","desc":"The red half warns of smoke in this compartment. Pushing it arms the bottle for this compartment and ARMED comes on.","logic":"Arming chooses where the agent goes, but does not discharge it. The indication must reach the crew within one minute of the start of the fire.","pos":[["OFF","Not armed."],["ARMED","Bottle ready for this compartment."]],"color":"red"},
+"ca.disch":{"id":"ca.disch","panel":"cargo","name":"CARGO FIRE DISCH","desc":"Guarded switch. Discharges the bottle into the armed compartment. The amber DISCH light shows that it is empty.","logic":"It does nothing if no compartment is armed. The light can take up to 30 seconds. The agent holds the fire down for at least one hour; it does not guarantee that it is out. With two bottles fitted, the second one goes later, by timer. The number of bottles and the time depend on the airplane.","pos":[["OUT","Released."],["PUSH","Discharges the bottle, if armed."]],"color":"amber","sims":[["cbot","Cargo bottle leak"]]},
+"at.mode":{"id":"at.mode","panel":"atc","name":"MODE SELECTOR","desc":"Selects what the transponder and TCAS do.","logic":"Each step adds a function. TCAS needs a transponder with altitude, because it uses it to talk to the other airplanes. Use an altitude mode during taxi and TA/RA from the runway. Near the ground TCAS removes resolution advisories by itself: all of them below 1,100 ft climbing and 900 ft descending. These labels cannot be read in the image, so the standard ones are used.","pos":[["STBY","Does not transmit."],["ALT OFF","Replies without altitude."],["XPNDR","Replies with altitude. TCAS off."],["TA","Shows traffic and gives traffic advisories."],["TA/RA","Also gives climb or descend instructions. Normal in flight."]]},
+"at.disp":{"id":"at.disp","panel":"atc","name":"ATC CODE display","desc":"Shows the code and the transponder in use.","logic":"Four digits from 0 to 7, so 4,096 codes. Special codes: 7500 unlawful interference, 7600 radio failure, 7700 emergency.","pos":null},
+"at.key":{"id":"at.key","panel":"atc","name":"CODE KEYPAD","desc":"Types the code. The digits go from 0 to 7.","logic":"The new code is used when the four digits are complete. This avoids passing through 7500, 7600 or 7700 while changing it.","pos":[["OUT","Released."],["PUSH","Types the digit."]]},
+"at.clr":{"id":"at.clr","panel":"atc","name":"CLR key","desc":"Clears the code being typed.","logic":"The previous code keeps transmitting until the new one is complete.","pos":[["OUT","Released."],["PUSH","Clears the entry."]]},
+"at.test":{"id":"at.test","panel":"atc","name":"TEST button","desc":"Starts the self-test of the transponder and TCAS.","logic":"The result is seen and heard on the pilot displays. It can be inhibited in flight.","pos":[["OUT","Released."],["PUSH","Starts the self-test."]]},
+"at.ident":{"id":"at.ident","panel":"atc","name":"IDENT button","desc":"Highlights your airplane on the controller’s screen.","logic":"Press it only when ATC asks for it (“squawk ident”). It works for a few seconds and stops by itself. It has no effect in STBY.","pos":[["OUT","Released."],["PUSH","Sends the identification."]]},
+"at.fail":{"id":"at.fail","panel":"atc","name":"XPNDR FAIL light","desc":"Amber. The selected transponder has failed.","logic":"It stays off in STBY. Select the other transponder: if the light goes out, the fault is in the first one.","pos":null,"color":"amber","sims":[["xp1","Transponder 1 failure"],["xp2","Transponder 2 failure"]]},
+"at.sel":{"id":"at.sel","panel":"atc","name":"XPNDR 1 / 2","desc":"Selects transponder 1 or 2.","logic":"Only one transmits. If both did, ATC would see two replies from the same airplane.","pos":[["1","Transponder 1."],["2","Transponder 2."]]},
+"at.vert":{"id":"at.vert","panel":"atc","name":"ABV / N / BLW","desc":"Selects the height band in which traffic is shown.","logic":"It changes only what you see. TCAS keeps watching all the traffic and alerts just the same. ABV is used in climb and BLW in descent. These labels cannot be read in the image, so the usual ones are used.","pos":[["ABV","More traffic above."],["N","Normal band."],["BLW","More traffic below."]],"d":1},
+"wx.mode":{"id":"wx.mode","panel":"wxr","name":"MODE SELECTOR","desc":"Selects what the radar shows.","logic":"The radar sees water drops, not clouds. Turbulence is detected only where there is rain, up to 40 miles. It never detects clear air turbulence.","pos":[["TEST","Test pattern, about 15 seconds."],["WX","Weather."],["WX+T","Weather and turbulence."],["MAP","Ground returns."]],"d":1},
+"wx.gain":{"id":"wx.gain","panel":"wxr","name":"GAIN","desc":"Adjusts the sensitivity of the receiver.","logic":"In AUTO the colors are calibrated and mean a real rain intensity. Out of AUTO they do not, so return to AUTO after looking.","pos":[["AUTO","Calibrated."],["MID","Manual."],["MAX","Maximum sensitivity."]]},
+"wx.tilt":{"id":"wx.tilt","panel":"wxr","name":"TILT","desc":"Tilts the antenna up or down, in degrees from the horizon.","logic":"The antenna is stabilized by the inertial system, so the angle holds in turns. Too high passes over the storm. Too low fills the screen with ground.","pos":null},
+"tr.ind":{"id":"tr.ind","panel":"trim","name":"RUDDER TRIM INDICATOR","desc":"Shows the rudder trim in units, left or right.","logic":"If the indicator fails, an OFF flag appears. Check that it is at zero before takeoff.","pos":null},
+"tr.rud":{"id":"tr.rud","panel":"trim","name":"RUDDER TRIM CONTROL","desc":"Trims the rudder electrically. It returns to center when released.","logic":"It moves the neutral point of the rudder, so the pedals move too. It is used mainly with one engine out. In 2011 a 737-700 upset in cruise because this control was moved by mistake instead of the door selector. The FAA then recommended placing it in the center column, as far aft as possible.","pos":[["NOSE LEFT","Trims to the left."],["CENTER","Rest position."],["NOSE RIGHT","Trims to the right."]],"d":1,"spring":1},
+"tr.ail":{"id":"tr.ail","panel":"trim","name":"AILERON TRIM SWITCH","desc":"Trims the ailerons. There are two switches and both must move together in the same direction.","logic":"One switch arms and the other gives direction, so one failure or one accidental touch does not move the ailerons. The result is read on top of the control column, not here. Do not use it with the autopilot on: the wheel would jump when disconnecting it.","pos":[["LEFT WING DOWN","Rolls to the left."],["CENTER","Rest position."],["RIGHT WING DOWN","Rolls to the right."]],"d":1,"spring":1},
+"ac.mic":{"id":"ac.mic","panel":"acp","name":"MIC SELECTOR","desc":"Selects the system you talk on. It lights up when selected.","logic":"Only one at a time, so you never talk on two radios. Selecting one also lets you hear it, even with its receiver switch off.","pos":[["OUT","Released."],["PUSH","Selects this system to transmit."]]},
+"ac.call":{"id":"ac.call","panel":"acp","name":"CALL light","desc":"White, with a chime. Somebody is calling on this system.","logic":"It resets when you select that microphone and talk. PA has no call light because nobody calls through it.","pos":null,"color":"white"},
+"ac.rcv":{"id":"ac.rcv","panel":"acp","name":"RECEIVER SWITCH","desc":"Turns listening to this system on or off. Turning it sets the volume.","logic":"Several can be on together. It affects only this crew member’s audio.","pos":[["OFF","Not heard."],["ON","Heard. Light on."]]},
+"ac.spkr":{"id":"ac.spkr","panel":"acp","name":"SPKR SWITCH","desc":"Sends the selected audio to the speaker above.","logic":"It has no effect in ALT mode. Warning sounds do not depend on it.","pos":[["OFF","Speaker off."],["ON","Speaker on."]]},
+"ac.ptt":{"id":"ac.ptt","panel":"acp","name":"R/T – I/C SWITCH","desc":"Push-to-talk on the panel.","logic":"R/T talks on the system chosen with the mic selector. I/C talks directly on the flight interphone, whatever is selected.","pos":[["R/T","Talks on the selected system."],["CENTER","Rest position."],["I/C","Talks on the interphone."]],"d":1,"spring":1},
+"ac.filt":{"id":"ac.filt","panel":"acp","name":"V – B – R FILTER","desc":"Filters the audio of NAV and ADF receivers.","logic":"The Morse identifier and the voice share the same signal. V removes the code so you hear the voice better, and R removes the voice.","pos":[["V","Voice only."],["B","Both."],["R","Station identifier only."]],"d":1},
+"ac.alt":{"id":"ac.alt","panel":"acp","name":"ALT – NORM SWITCH","desc":"NORM is normal use. ALT is the emergency mode if the audio system fails.","logic":"ALT connects the headset directly to one radio, VHF 1 for the captain. The other selectors and the speaker stop working, and that pilot no longer hears GPWS or altitude alerts.","pos":[["ALT","Degraded mode."],["NORM","Normal."]],"d":1},
+"ad.act":{"id":"ad.act","panel":"adf","name":"ACTIVE frequency","desc":"ADF frequency in use, in kHz.","logic":"The letters show the mode, ADF or ANT.","pos":null},
+"ad.sby":{"id":"ad.sby","panel":"adf","name":"STANDBY frequency","desc":"Prepared ADF frequency, in kHz.","logic":"Range from 190 to 1750 kHz, so it includes NDB beacons and also AM broadcast stations.","pos":null},
+"ad.xfr":{"id":"ad.xfr","panel":"adf","name":"TFR SWITCH","desc":"Swaps the active and standby frequencies.","logic":"Listen to the identifier after the change. The ADF has no failure flag for a wrong station.","pos":[["OUT","Released."],["PUSH","Swaps the frequencies."]]},
+"ad.mode":{"id":"ad.mode","panel":"adf","name":"ADF / ANT","desc":"Selects bearing with audio, or audio only.","logic":"ANT uses only the sense antenna and is heard better, but gives no bearing. Use it to identify, then return to ADF.","pos":[["ADF","Bearing on the displays, and audio."],["ANT","Better audio, no bearing."]]},
+"ad.tone":{"id":"ad.tone","panel":"adf","name":"TONE","desc":"Adds a tone to beacons that transmit without modulation.","logic":"Those beacons switch the carrier on and off and are silent. The tone makes their code audible.","pos":[["OFF","Normal."],["ON","Tone added."]]},
+"ad.knob":{"id":"ad.knob","panel":"adf","name":"FREQUENCY SELECTOR","desc":"Three rings: hundreds, tens and units with tenths.","logic":"It changes only the standby frequency.","pos":null},
+"pr.slew":{"id":"pr.slew","panel":"prn","name":"SLEW","desc":"Feeds paper while pressed.","logic":"Used to bring a message out or after changing the roll. It prints nothing.","pos":[["OUT","Released."],["PUSH","Feeds paper."]]},
+"pr.reset":{"id":"pr.reset","panel":"prn","name":"RESET","desc":"Clears the printer alert.","logic":"It turns off the message light. If the fault is still there, FAIL comes back.","pos":[["OUT","Released."],["PUSH","Clears the alert."]]},
+"pr.test":{"id":"pr.test","panel":"prn","name":"TEST","desc":"Prints a test pattern and turns on the lights.","logic":"It checks the print head and the lights without using another system.","pos":[["OUT","Released."],["PUSH","Prints a test."]]},
+"pr.knob":{"id":"pr.knob","panel":"prn","name":"PAPER DOOR FASTENER","desc":"Round fastener between the switches and the lights. It seems to hold the door for changing the paper.","logic":"Its label cannot be read in the image, so this is a guess.","pos":null},
+"pr.msg":{"id":"pr.msg","panel":"prn","name":"MSG light","desc":"Blue. A message has been printed or is waiting.","logic":"Blue means information, no fault. RESET turns it off.","pos":null,"color":"blue","sims":[["pmsg","Message received"]]},
+"pr.paper":{"id":"pr.paper","panel":"prn","name":"PAPER light","desc":"Amber. There is little paper left.","logic":"It leaves some margin to finish the current message. Check it with the FULL – EMPTY window.","pos":null,"color":"amber","sims":[["ppaper","Low paper"]]},
+"pr.fail":{"id":"pr.fail","panel":"prn","name":"FAIL light","desc":"Amber. The printer has failed.","logic":"Messages can still be read on the CDU. Nothing essential for flight depends on the printer.","pos":null,"color":"amber","sims":[["pfail","Printer failure"]]},
+"pr.gauge":{"id":"pr.gauge","panel":"prn","name":"PAPER WINDOW","desc":"Shows how much paper is left, from FULL to EMPTY.","logic":"It is a direct view of the roll, so it works without power.","pos":null},
+"pr.out":{"id":"pr.out","panel":"prn","name":"PAPER OUTPUT","desc":"Printed messages come out here: weather, clearances, loadsheet and maintenance reports.","logic":"The printer only prints. The data comes from other systems such as ACARS or the FMC, depending on the airline.","pos":null},
+"do.ovr":{"id":"do.ovr","panel":"door","name":"STAB TRIM OVERRIDE","desc":"Guarded switch that bypasses the control column cutout switches.","logic":"Normally, moving the column against the electric trim stops it. That protects from a runaway, but if those switches fail they would leave you without electric trim. OVERRIDE recovers it. It does not bypass the STAB TRIM CUTOUT switches.","pos":[["OVERRIDE","Electric trim works whatever the column position."],["NORMAL","Guarded position. Column cutout active."]],"d":1},
+"do.fail":{"id":"do.fail","panel":"door","name":"LOCK FAIL light","desc":"Amber. The door lock has failed or has no power.","logic":"It comes on with the selector in AUTO and a failed lock, or with the access system switch at OFF. The door may not be locked electrically.","pos":null,"color":"amber","sims":[["lock","Lock failure"]]},
+"do.unlk":{"id":"do.unlk","panel":"door","name":"AUTO UNLK light","desc":"Amber. Somebody has typed the emergency code and the door will unlock.","logic":"It flashes with a chime during a delay, so the pilots can reject it with DENY. If nobody answers, the door unlocks. The delay covers the case of an incapacitated crew. Here it lasts 10 seconds.","pos":null,"color":"amber","sims":[["code","Emergency code typed"]]},
+"do.sel":{"id":"do.sel","panel":"door","name":"FLT DK DOOR SELECTOR","desc":"Controls the flight deck door lock. It is spring-loaded to AUTO.","logic":"Push it in to turn it to UNLKD, but not for DENY, so that rejecting is quicker. DENY also blocks the keypad for a time. With no electrical power the door unlocks, to allow escape. The door itself must resist impacts and bullets.","pos":[["UNLKD","Unlocked while held."],["AUTO","Locked. Allows entry by code after the delay."],["DENY","Rejects the request."]],"d":1,"spring":1},
+"li.flood":{"id":"li.flood","panel":"light","name":"FLOOD","desc":"Adjusts the lamp that lights the pedestal from above.","logic":"It is reflected light: it shows the levers and also anything on them. Useful if the panel lighting fails.","pos":[["OFF","Off."],["MID","Medium."],["BRIGHT","Maximum."]]},
+"li.panel":{"id":"li.panel","panel":"light","name":"PANEL","desc":"Adjusts the lighting inside the labels.","logic":"The light comes through the lettering, so it can be read at night without glare. It does not change the warning lights.","pos":[["OFF","Off."],["MID","Medium."],["BRIGHT","Maximum."]]},
+"vi.dspl":{"id":"vi.dspl","panel":"video","name":"DSPL","desc":"Shows or removes the entry camera picture on an inboard display.","logic":"It uses the display opposite the engine display, so engine data is never covered. It needs the IFE/PASS SEAT switch ON.","pos":[["OUT","Released."],["PUSH","Shows or removes the picture."]]},
+"vi.cam":{"id":"vi.cam","panel":"video","name":"CAM SEL","desc":"Selects the camera.","logic":"The three views let you identify the person and check that nobody is hidden before unlocking the door.","pos":[["L","The person from behind, at the door."],["C","The person from the front."],["R","Forward galley area."]],"d":1}},
+PARTS={};
+function groupsOf(id, d, name) {
+  const g = ['all'], p = d.split('.')[0]; let m;
+  if (p === 'cdu') g.push((m = id.match(/^(?:scr|brt|exec|call|fail|msg|ofst|lsk|k)([LR])/))[1] === 'L' ? 'LEFT' : 'RIGHT');
+  else if (/^(st|fi)$/.test(p) && (m = id.match(/^(?:thr|at|toga|rev|start|det|ovht|fire)([12])$/))) g.push('ENG ' + m[1]);
+  else if (d === 'fi.extl') g.push({ L: 'L', R: 'R', A: 'APU' }[id.slice(-1)]);
+  else if (d === 'rt.radio') g.push(id.slice(1).split('_')[0]);
+  else if (p === 'rt' || p === 'na') g.push(['', 'LEFT', 'RIGHT', 'LOWER RIGHT'][+id.match(/([123])$/)[1]]);
+  else if (p === 'ca' && (m = id.match(/^c(?:ext|det|arm)([FA])$/))) g.push(m[1] === 'F' ? 'FWD' : 'AFT');
+  else if (p === 'ac') { g.push(/1$/.test(id) ? 'CAPTAIN' : 'FIRST OFFICER'); if ((m = id.match(/^(?:mic|acl|rcv)(\d+)_/))) g.push(['VHF-1', 'VHF-2', 'VHF-3', 'HF-1', 'HF-2', 'INT', 'CABIN', 'PA', 'NAV-1', 'NAV-2', 'ADF-1', 'ADF-2', 'MKR', ''][m[1]]); }
+  return g;
+}
 /* ---------- state ---------- */
 const st = {}, ITEMS = {}, RADIOS = ['VHF1', 'VHF2', 'VHF3', 'HF1', 'HF2'];
 const COPY = o => JSON.parse(JSON.stringify(o));
@@ -2125,20 +3022,22 @@ for (const it of Object.values(ITEMS)) it.n0 = it.n;
 const $ = id => document.getElementById(id);
 (function readTexts() {
   for (const b of $('texts').textContent.replace(/\r/g, '').split(/^===/m).slice(1)) {
-    const lines = b.split('\n'), name = lines.shift().replace(/=+\s*$/, '').trim(), pos = [], out = { TEXT: [], LOGIC: [], SOURCES: [], OFFICIAL: [], COVERS: [], LINK: [] };
+    const lines = b.split('\n'), name = lines.shift().replace(/=+\s*$/, '').trim(), pos = [], out = { TEXT: [], LOGIC: [], AT: [], NOTE: [] }, refs = { COMPUTERS: {}, BREAKERS: {} };
     let id = '', cur = [], m;
     for (const l of lines) {
       if (/^\s*#/.test(l)) continue;
       if ((m = l.match(/^\s*ID:\s*(\S+)/))) { id = m[1]; cur = []; }
-      else if ((m = l.match(/^\s*(TEXT|LOGIC|SOURCES|OFFICIAL|COVERS|LINK):\s?(.*)/))) (cur = out[m[1]]).push(m[2]);
+      else if ((m = l.match(/^\s*(TEXT|LOGIC|AT|NOTE):\s?(.*)/))) (cur = out[m[1]]).push(m[2]);
+      else if ((m = l.match(/^\s*(COMPUTERS|BREAKERS)\s*(?:\[([^\]]*)\])?:\s?(.*)/))) (cur = refs[m[1]][(m[2] || 'all').trim()] = []).push(m[3]);
       else if ((m = l.match(/^\s*\*\s*([^:]*):\s?(.*)/))) pos.push([m[1].trim(), cur = [m[2]]]);
       else cur.push(l.trim());
     }
     const s = k => out[k].join('\n').trim();
-    if (id.startsWith('source.')) { const q = SOURCES[id.slice(7)] ||= {}; Object.assign(q, { title: name, official: /^yes/i.test(s('OFFICIAL')), covers: s('COVERS'), url: s('LINK') }); continue; }
+    if (/^(unit|cb)\./.test(id)) { PARTS[id] = { name, at: s('AT'), note: s('NOTE') }; continue; }
     const it = DEFS[id]; if (!it) { console.warn('Unknown ID in texts:', id, name); continue; }
     if (name && name !== it.name) { for (const q of Object.values(ITEMS)) if (q.d === id && q.n) q.n = q.n.startsWith(it.name) ? name + q.n.slice(it.name.length) : q.n; it.name = name; }
-    if (s('TEXT')) it.desc = s('TEXT'); if (s('LOGIC')) it.logic = s('LOGIC'); if (s('SOURCES')) it.src = s('SOURCES').split(/[\s,]+/).filter(k => SOURCES[k] || $('texts').textContent.includes('source.' + k));
+    if (s('TEXT')) it.desc = s('TEXT'); if (s('LOGIC')) it.logic = s('LOGIC');
+    it.note = s('NOTE'); it.refs = refs;
     if (it.pos) it.show = it.pos.map((q, i) => pos[i] ? [pos[i][0] || q[0], pos[i][1].join('\n').trim()] : q);
   }
   for (const d of Object.values(DEFS)) d.show ||= d.pos;
@@ -2219,7 +3118,23 @@ function place() {
   pop.style.left = Math.max(12, Math.min(innerWidth - w - 12, left)) + 'px'; pop.style.top = Math.max(12, Math.min(innerHeight - h - 12, b.top + b.height / 2 - 80)) + 'px';
 }
 function close() { cur = null; pop.hidden = ring.hidden = true; stage.style.marginBottom = ''; }
-function srcList(keys) { const u = node('ul', 'src'); for (const k of keys) { const s = SOURCES[k]; if (!s) continue; const li = node('li'); li.append(node('i', s.official ? 'of' : 'no', s.official ? 'OFFICIAL' : 'NOT OFFICIAL')); if (s.url) { const a = node('a', '', s.title); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; li.append(a); } else li.append(s.title); li.append(node('span', '', s.covers)); u.append(li); } return u; }
+/* related computers and breakers: a list of ids (unit.x, cb.x) or a plain sentence, for this item only */
+function refsOf(id, kind) {
+  const all = def(id).refs?.[kind] || {}, on = groupsOf(id, ITEMS[id].d), ids = [], say = [];
+  for (const g of Object.keys(all).sort((a, b) => (a === 'all') - (b === 'all'))) if (on.includes(g)) { const t = all[g].join(' ').trim(), k = t.split(/[\s,]+/).filter(Boolean); if (k.length && k.every(i => /^(unit|cb)\./.test(i))) for (const i of k) { if (!PARTS[i]) console.warn('Unknown ID in', ITEMS[id].d, i); else if (!ids.includes(i)) ids.push(i); } else if (t) say.push(t); }
+  return { ids, say };
+}
+const BEHIND = { P6: 'behind the first officer', P18: 'behind the captain' };
+function refList(id, kind, title) {
+  const { ids, say } = refsOf(id, kind), cb = kind === 'BREAKERS', o = [node('h3', '', title)]; if (!ids.length) return [...o, node('p', '', say.join(' ') || 'Not identified in the public lists.')];
+  const u = node('ul', cb ? 'cbs' : 'units'); let panel = '';
+  for (const q of ids.map(i => PARTS[i]).sort((a, b) => cb ? a.at.split(' ')[0].localeCompare(b.at.split(' ')[0], 'en', { numeric: true }) : 0)) {
+    const [p, ...g] = q.at.split(' '), li = node('li');
+    if (cb) { if (p !== panel) { const w = BEHIND[p.split('-')[0]]; u.append(node('li', 'pn', p + (w ? ', ' + w : ''))); panel = p; } li.append(node('b', '', g.join(' ')), node('span', '', q.name)); } else li.append(node('span', '', q.name), node('small', '', q.at));
+    if (q.note) li.append(node('small', 'nt', q.note)); u.append(li);
+  }
+  if (say.length) o.push(node('p', '', say.join(' '))); return [...o, u];
+}
 function draw() {
   if (!cur) return; const id = cur, it = ITEMS[id], d = def(id), f = pop.contains(document.activeElement) ? [...pop.querySelectorAll('button')].indexOf(document.activeElement) : -1, top = pop.scrollTop;
   const h = node('h2', '', nameOf(id)); h.id = 'pt'; const x = node('button', 'x', '✕'); x.setAttribute('aria-label', 'Close'); x.onclick = close;
@@ -2229,7 +3144,9 @@ function draw() {
   if (it.val || it.acts) { const g = node('div', 'acts'); if (it.val) g.append(node('output', '', it.val())); for (const [t, fn] of it.acts || []) { const b = node('button', '', t); b.onclick = fn; g.append(b); } pop.append(g); }
   if (d.show) { const g = node('div', 'pos'); d.show.forEach(([n, t], i) => { const b = node('button'); b.append(node('i'), node('b', '', n), node('span', '', t)); b.setAttribute('aria-pressed', idx(id) === i); b.onclick = () => setPos(id, i); g.append(b); }); pop.append(g); }
   for (const [k, t] of it.sims || d.sims || []) { const b = node('button', 'act', (st.sim[k] ? 'Clear: ' : 'Simulate: ') + t); b.setAttribute('aria-pressed', !!st.sim[k]); b.onclick = () => simulate(k); pop.append(b); }
-  pop.append(node('h3', '', 'Sources'), srcList(d.src)); pop.scrollTop = top; if (f > -1) pop.querySelectorAll('button')[f]?.focus({ preventScroll: true });
+  pop.append(...refList(id, 'COMPUTERS', 'Related computers'), ...refList(id, 'BREAKERS', 'Circuit breakers')); if (d.note) pop.append(node('p', '', d.note));
+  if (refsOf(id, 'BREAKERS').ids.length) pop.append(node('p', 'chk', 'Positions change between airplanes. Confirm them in the WDM or AMM for your airplane.'));
+  pop.scrollTop = top; if (f > -1) pop.querySelectorAll('button')[f]?.focus({ preventScroll: true });
 }
 let tt; const hint = note = m => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 4200); };
 addEventListener('keydown', e => { if (e.key === 'Escape') { close(); menus(); } });
@@ -2251,12 +3168,11 @@ const live = [];
   add('Failures', FAIL.map(([k, t]) => [t, () => simulate(k), () => st.sim[k]]));
   add('Picture', [['Show original image', () => stage.classList.toggle('orig'), () => stage.classList.contains('orig')]]);
   m.append(node('p', '', 'Tap a switch to move it. Tap the left or right side of a knob to turn it, or the top or bottom of a lever. For training only: always use the current approved documentation.')); }
-function menus(id) { for (const [b, m] of [['bState', 'menu'], ['bFind', 'find'], ['bSrc', 'srcs']]) { const on = m === id && $(m).hidden; $(m).hidden = !on; $(b).setAttribute('aria-expanded', on); } }
-$('bState').onclick = () => { close(); menus('menu'); }; $('bFind').onclick = () => { close(); menus('find'); if (!$('find').hidden) { search(); $('q').focus(); } }; $('bSrc').onclick = () => { close(); menus('srcs'); };
-{ const s = $('srcs'), k = Object.keys(SOURCES); s.append(node('h2', '', 'Official sources'), node('p', '', 'Published by the FAA, EASA or Boeing. They give the rules, limits and some system facts. None of them describes this panel button by button: that is in the Boeing FCOM and AMM, which are not public.'), srcList(k.filter(i => SOURCES[i].official)), node('h2', '', 'Not official'), node('p', '', 'Open websites and study notes. Most of the operating detail comes from here, so check it against your manual.'), srcList(k.filter(i => !SOURCES[i].official))); }
+function menus(id) { for (const [b, m] of [['bState', 'menu'], ['bFind', 'find']]) { const on = m === id && $(m).hidden; $(m).hidden = !on; $(b).setAttribute('aria-expanded', on); } }
+$('bState').onclick = () => { close(); menus('menu'); }; $('bFind').onclick = () => { close(); menus('find'); if (!$('find').hidden) { search(); $('q').focus(); } };
 function search() {
-  const q = $('q').value.trim().toLowerCase(), o = [];
-  for (const id in ITEMS) { const n = nameOf(id), w = PANELS[def(id).panel]; if (q ? (n + ' ' + w).toLowerCase().includes(q) : !/^(LETTER|NUMBER|KEYPAD|CODE KEY|LINE SEL)/.test(n)) { const b = node('button'); b.append(node('span', '', n), node('small', '', w)); b.onclick = () => { menus(); const r = rectOf(id); setZoom(Math.min(MAX, Math.max(zoom, 34 / Math.min(r[2], r[3], 14) / fit()))); centreRect(r); open(id); }; o.push([n.toLowerCase().startsWith(q) ? 0 : 1, b]); } }
+  const q = $('q').value.trim().toLowerCase(), o = [], byRef = q.length > 2 && new Set(Object.keys(PARTS).filter(i => (PARTS[i].name + ' ' + PARTS[i].at).toLowerCase().includes(q)));
+  for (const id in ITEMS) { const n = nameOf(id), w = PANELS[def(id).panel]; if (q ? (n + ' ' + w).toLowerCase().includes(q) || byRef && ['COMPUTERS', 'BREAKERS'].some(k => refsOf(id, k).ids.some(i => byRef.has(i))) : !/^(LETTER|NUMBER|KEYPAD|CODE KEY|LINE SEL)/.test(n)) { const b = node('button'); b.append(node('span', '', n), node('small', '', w)); b.onclick = () => { menus(); const r = rectOf(id); setZoom(Math.min(MAX, Math.max(zoom, 34 / Math.min(r[2], r[3], 14) / fit()))); centreRect(r); open(id); }; o.push([n.toLowerCase().startsWith(q) ? 0 : n.toLowerCase().includes(q) ? 1 : 2, b]); } }
   $('list').replaceChildren(...(o.length ? o.sort((a, b) => a[0] - b[0]).map(a => a[1]) : [node('p', '', 'Nothing found. Try another name.')]));
 }
 $('q').oninput = search;
