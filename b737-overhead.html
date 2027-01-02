@@ -12,14 +12,23 @@
   QUE SE PUEDE CAMBIAR:
      === NOMBRE ===   el titulo de la ventana
      TEXT:            la explicacion
+     LOGIC:           la logica que hay detras
      * OFF:           el nombre y el texto de cada posicion
+     NOTE:            la nota del final
+     AT:              donde esta un computador o un circuit breaker.
+                      Se cambia una sola vez, en las dos listas del final
+                      del texto, y cambia en todas las ventanas.
 
   QUE NO HAY QUE TOCAR:
      ID:              une el texto con su boton de la foto
+     COMPUTERS:       los computadores de esa ficha
+     BREAKERS:        los circuit breakers de esa ficha
+                      Puedes quitar o anadir codigos de las listas del final
+                      (unit.fcca, cb.fcca...), separados por comas.
      El orden y el numero de las lineas que empiezan por *
 ======================================================================
 -->
-<html lang="en"><head><meta charset="utf-8"><title>B737 overhead panel</title><meta name="claude:search" content="Interactive Boeing 737 NG overhead panel on a photo of a full panel. Tap any switch to move it and the lights respond; a callout explains what each item does. Dark full-screen view with zoom and search. Training reference only."><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0e1118"></head><body>
+<html lang="en"><head><meta charset="utf-8"><title>B737 overhead panel</title><meta name="claude:search" content="Interactive Boeing 737 NG overhead panel on a photo of a full panel. Tap any switch to move it and the lights respond; a callout explains how each item works, the logic behind it, and the related computers and circuit breakers. Dark full-screen view with zoom and search. Training reference only."><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0e1118"></head><body>
 <script type="text/plain" id="texts">
 
 
@@ -30,88 +39,142 @@
 === FLT CONTROL A ===
 ID: fltA
 TEXT: Controls hydraulic system A pressure to the ailerons, elevators and rudder. Guarded to ON.
+LOGIC: Each system has its own shutoff valve, so one leak can be isolated while system B keeps moving the controls. STBY RUD does two things at once: it closes the normal valve of system A and brings in the standby pump for the rudder. The standby pump can also start by itself: with the switch at ON, flaps extended, and the airplane in the air or the wheels above 60 knots, loss of A or B pressure is enough.
   * STBY RUD: Starts the standby hydraulic pump and opens the standby rudder shutoff valve, so the standby rudder PCU is pressurized.
   * OFF: Closes the flight control shutoff valve. System A no longer powers ailerons, elevators and rudder.
   * ON: Normal guarded position.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.fcv1, cb.fcv2, cb.sbr, cb.sbp
+NOTE: The lists do not say which FLT CONT breaker belongs to each system.
 
 === SPOILER A ===
 ID: spoilA
 TEXT: Flight spoiler shutoff for hydraulic system A. Guarded to ON; normally used for maintenance only.
+LOGIC: Each hydraulic system feeds its own pairs of flight spoilers, left and right together. Closing one valve removes the same panels on both wings, so the airplane stays balanced.
   * OFF: Closes the related flight spoiler shutoff valve.
   * ON: Normal guarded position.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.spl
 
 === FLT CONTROL B ===
 ID: fltB
 TEXT: Controls hydraulic system B pressure to the ailerons, elevators and rudder. Guarded to ON.
+LOGIC: Each system has its own shutoff valve, so one leak can be isolated while system A keeps moving the controls. STBY RUD does two things at once: it closes the normal valve of system B and brings in the standby pump for the rudder. The standby pump can also start by itself: with the switch at ON, flaps extended, and the airplane in the air or the wheels above 60 knots, loss of A or B pressure is enough. The main yaw damper uses system B pressure, so moving this switch out of ON drops it.
   * STBY RUD: Starts the standby hydraulic pump and opens the standby rudder shutoff valve, so the standby rudder PCU is pressurized.
   * OFF: Closes the flight control shutoff valve. System B no longer powers ailerons, elevators and rudder.
   * ON: Normal guarded position.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.fcv1, cb.fcv2, cb.sbr, cb.sbp
+NOTE: The lists do not say which FLT CONT breaker belongs to each system.
 
 === SPOILER B ===
 ID: spoilB
 TEXT: Flight spoiler shutoff for hydraulic system B. Guarded to ON; normally used for maintenance only.
+LOGIC: Each hydraulic system feeds its own pairs of flight spoilers, left and right together. Closing one valve removes the same panels on both wings, so the airplane stays balanced.
   * OFF: Closes the related flight spoiler shutoff valve.
   * ON: Normal guarded position.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.spl
 
 === YAW DAMPER ===
 ID: yaw
-TEXT: Engages the yaw damper, which damps Dutch roll and helps turn coordination. The switch trips to OFF when FLT CONTROL B is moved to OFF. 
-  ASI SI.... La verdad es que todo esto es por nosotros...
+TEXT: Engages the yaw damper, which damps Dutch roll and helps turn coordination. The switch trips to OFF when FLT CONTROL B is moved to OFF.
+LOGIC: SMYD 1 runs the main yaw damper through the main rudder PCU, and needs system B with FLT CONTROL B at ON. SMYD 2 runs the standby one through the standby rudder PCU, with both FLT CONTROL switches at STBY RUD. After you select ON, the computer tests itself and then holds the switch electrically. If it finds a fault, it lets the switch go back to OFF.
   * OFF: Yaw damper disengaged.
   * ON: Engages the main yaw damper if FLT CONTROL B is ON, or the standby yaw damper if both FLT CONTROL switches are at STBY RUD.
+COMPUTERS: unit.smyd1, unit.smyd2
+BREAKERS: cb.yd1, cb.yd2, cb.ydac, cb.smd1, cb.sms1, cb.smd2, cb.sms2
 
 === ALTERNATE FLAPS master ===
 ID: altflapsarm
 TEXT: Guarded switch that arms electric flap extension after loss of hydraulic system B.
+LOGIC: With system B lost there is no pressure for the flap motor. ARM isolates that motor from hydraulic pressure, so it does not work against the electric one, and starts the standby pump for the leading edge devices.
   * OFF: Normal guarded position.
   * ARM: Closes the trailing edge flap bypass valve, starts the standby pump and arms the alternate flaps position switch.
+COMPUTERS: None for this path. The FSEU protections do not act on the electric drive.
+BREAKERS: cb.altf, cb.sbp
 
 === ALTERNATE FLAPS position ===
 ID: altflaps
 TEXT: Works only with the master switch at ARM.
+LOGIC: Trailing edge flaps move with an electric motor, much slower than normal. Leading edge devices move with standby pressure and can only extend, so UP does not retract them. In this mode there is no asymmetry or skew protection: watch the flap indicator.
   * UP: Retracts the trailing edge flaps electrically. Leading edge devices stay extended.
   * OFF: Normal position.
   * DOWN: Momentary: extends the leading edge devices fully with standby pressure. Held: extends the trailing edge flaps electrically.
+COMPUTERS: None for this path. The FSEU protections do not act on the electric drive.
+BREAKERS: cb.altf, cb.sbp
 
 === FLT CONTROL A LOW PRESSURE (light) ===
 ID: fltlowA
 TEXT: Hydraulic system A pressure to the ailerons, elevators and rudder is low. It goes out when the switch is at STBY RUD and the standby rudder valve opens.
+LOGIC: A pressure switch after the shutoff valve turns it on below about 1,300 psi. That is why it comes on for two different reasons: system A has no pressure, or the valve is closed. At STBY RUD the light is cancelled once the standby rudder valve opens, because the rudder has pressure again.
+COMPUTERS: None. A pressure switch turns it on.
+BREAKERS: cb.fcv1, cb.fcv2, cb.sbr, cb.dimt
 
 === FLT CONTROL B LOW PRESSURE (light) ===
 ID: fltlowB
 TEXT: Hydraulic system B pressure to the ailerons, elevators and rudder is low. It goes out when the switch is at STBY RUD and the standby rudder valve opens.
+LOGIC: A pressure switch after the shutoff valve turns it on below about 1,300 psi. That is why it comes on for two different reasons: system B has no pressure, or the valve is closed. At STBY RUD the light is cancelled once the standby rudder valve opens, because the rudder has pressure again.
+COMPUTERS: None. A pressure switch turns it on.
+BREAKERS: cb.fcv1, cb.fcv2, cb.sbr, cb.dimt
 
 === STANDBY HYD LOW QUANTITY (light) ===
 ID: stbylowqty
 TEXT: Fluid quantity in the standby hydraulic reservoir is low. Always armed.
+LOGIC: A float switch in the standby reservoir turns it on at about 50% or less. System B supplies fluid to this reservoir through a balance line, so a standby leak also brings system B down to about 72%.
+COMPUTERS: None. A switch in the reservoir turns it on.
+BREAKERS: cb.dimt
+NOTE: The lists do not name a breaker for the sensor of this light. This one is for the lamp.
 
 === STANDBY HYD LOW PRESSURE (light) ===
 ID: stbylowpress
 TEXT: Standby pump output pressure is low. Armed only when the pump has been commanded on, so it flashes on briefly as the pump spins up.
+LOGIC: If it were always armed it would be on for the whole flight, because the pump is normally stopped. The logic only looks at the pressure when something has asked for the pump: STBY RUD, ALTERNATE FLAPS at ARM, or the automatic start.
+COMPUTERS: None. A pressure switch turns it on.
+BREAKERS: cb.sbp, cb.dimt
 
 === STBY RUD ON (light) ===
 ID: stbyrudon
 TEXT: The standby rudder system is commanded on to pressurize the standby rudder PCU.
+LOGIC: It shows that the standby rudder system has been commanded. That can be the crew, with FLT CONTROL at STBY RUD, or the automatic function after a loss of pressure or after the main rudder PCU detects that its two sides push against each other.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.sbr, cb.sbp, cb.dimt
 
 === YAW DAMPER (light) ===
 ID: yawl
 TEXT: The yaw damper is not engaged.
+LOGIC: It copies the engaged state of the yaw damper, not the position of the switch. After you select ON it takes about 2 seconds to go out, while the computer tests itself. Loss of 28V power to the computer also brings it on.
+COMPUTERS: unit.smyd1, unit.smyd2
+BREAKERS: cb.yd1, cb.yd2, cb.ydac, cb.smd1, cb.smd2, cb.dimt
 
 === FEEL DIFF PRESS (light) ===
 ID: feel
 TEXT: Excessive differential pressure in the elevator feel computer.
+LOGIC: The elevator feel computer uses pressure from A and B to make the column heavier with speed. If the two outputs differ too much, one system or one feel pitot has failed. The light is armed only with flaps up, so normal differences do not turn it on at low speed.
+COMPUTERS: None. The feel computer is a hydraulic and mechanical unit in the tail.
+BREAKERS: cb.dimt
+NOTE: The lists do not name a breaker for the sensor of this light. This one is for the lamp.
 
 === SPEED TRIM FAIL (light) ===
 ID: speedtrim
 TEXT: The speed trim system has failed.
+LOGIC: Speed trim moves the stabilizer at low speed and high thrust with the autopilot off, to help the airplane return to its trimmed speed. Two FCC channels can do it. If one fails, the other takes over and the light appears only during a master caution recall. If it stays on, both have failed.
+COMPUTERS: unit.fcca, unit.fccb
+BREAKERS: cb.fcca, cb.fccb, cb.afst, cb.stab, cb.stcon, cb.dimt
 
 === MACH TRIM FAIL (light) ===
 ID: machtrim
 TEXT: The Mach trim system has failed.
+LOGIC: At high Mach the nose tends to go down. The FCCs compensate by moving the elevator, starting above about Mach 0.615. With one channel failed the light appears only during recall. With both failed it stays on and the speed must be limited.
+COMPUTERS: unit.fcca, unit.fccb
+BREAKERS: cb.mtaa, cb.mtad, cb.mtba, cb.mtbd, cb.dimt
 
 === AUTO SLAT FAIL (light) ===
 ID: autoslat
 TEXT: The auto slat system has failed.
+LOGIC: Near the stall, with the slats partly out, autoslat extends them fully. SMYD 1 and SMYD 2 both calculate it. One failed computer shows only during recall. A steady light means that the function is lost.
+COMPUTERS: unit.smyd1, unit.smyd2, unit.fseu
+BREAKERS: cb.asl1, cb.asl2, cb.smd1, cb.smd2, cb.dimt
 
 
 # ------------------------------------------------------------------
@@ -121,37 +184,53 @@ TEXT: The auto slat system has failed.
 === VHF NAV ===
 ID: vhfnav
 TEXT: Selects which VHF NAV receiver feeds the captain and first officer.
+LOGIC: The switch does not tune anything. It moves transfer relays, so both sides see the same receiver. After a transfer the two pilots no longer have an independent check.
   * BOTH ON 1: Both pilots use VHF NAV receiver 1.
   * NORMAL: Captain uses receiver 1, first officer uses receiver 2.
   * BOTH ON 2: Both pilots use VHF NAV receiver 2.
+COMPUTERS: unit.mmr1, unit.mmr2, unit.vor1, unit.vor2
+BREAKERS: cb.ixfr, cb.mmr1, cb.mmr2, cb.vor1, cb.vor2
 
 === IRS transfer ===
 ID: irssw
 TEXT: Selects which IRS supplies attitude and heading to each side.
+LOGIC: The switch selects the source of attitude and heading, not the source of airspeed and altitude. After a transfer both pilots depend on one IRS, so comparison between sides is lost.
   * BOTH ON L: Both sides use the left IRS.
   * NORMAL: Captain uses the left IRS, first officer the right IRS.
   * BOTH ON R: Both sides use the right IRS.
+COMPUTERS: unit.adl, unit.adr, unit.deu1, unit.deu2
+BREAKERS: cb.ixfr, cb.adla, cb.adld, cb.adle, cb.adra, cb.adrd, cb.adre
 
 === FMC source ===
 ID: fmc
 TEXT: Selects which FMC supplies the CDUs, displays and autothrottle (dual FMC airplanes).
+LOGIC: In NORMAL the left FMC leads and the right one follows and compares. BOTH ON disconnects the other FMC from the displays, the CDUs and the autothrottle, which helps when one has failed or the two disagree.
   * BOTH ON L: The left FMC supplies both sides.
   * NORMAL: The left FMC is primary, with the right FMC synchronized.
   * BOTH ON R: The right FMC supplies both sides.
+COMPUTERS: unit.fmc1, unit.fmc2
+BREAKERS: cb.fmc1, cb.fmc2, cb.fmcx
+NOTE: With one FMC installed, this switch has no function.
 
 === DISPLAYS SOURCE ===
 ID: dispsrc
 TEXT: Selects the display electronics unit (DEU) that drives the displays.
+LOGIC: Each DEU can drive all six displays. In AUTO the change after a failure is automatic. Selecting ALL ON by hand gives a single source, so the DSPLY SOURCE message appears and the two sides are no longer independent.
   * ALL ON 1: DEU 1 drives all display units.
   * AUTO: Each DEU drives its own side, with automatic switching after a failure.
   * ALL ON 2: DEU 2 drives all display units.
+COMPUTERS: unit.deu1, unit.deu2
+BREAKERS: cb.deu1, cb.deu1h, cb.deu2, cb.deu2h
 
 === CONTROL PANEL ===
 ID: ctlpnl
 TEXT: Selects the EFIS control panel in use.
+LOGIC: The panels send their selections to the DEUs. If one panel fails, this switch makes both DEUs listen to the good one, so both sides then share range, mode and minimums.
   * BOTH ON 1: The captain’s EFIS control panel controls both sides.
   * NORMAL: Each EFIS control panel controls its own side.
   * BOTH ON 2: The first officer’s EFIS control panel controls both sides.
+COMPUTERS: unit.deu1, unit.deu2
+BREAKERS: cb.efc, cb.eff, cb.deu1, cb.deu2
 
 
 # ------------------------------------------------------------------
@@ -161,100 +240,165 @@ TEXT: Selects the EFIS control panel in use.
 === FUEL PUMP 1 FWD ===
 ID: fp1FWD
 TEXT: Main tank 1 fwd AC fuel pump.
+LOGIC: Its power comes from the transfer bus 1 side, and pump 1 AFT is on bus 2. Losing one bus never stops both pumps of a tank. With both off, the engine can still draw fuel by suction, but not at every altitude.
   * OFF: Pump off. Its LOW PRESSURE light is on.
   * ON: Pump on. Its LOW PRESSURE light goes out when output pressure is normal.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.p1FWD
 
 === FUEL PUMP 1 AFT ===
 ID: fp1AFT
 TEXT: Main tank 1 aft AC fuel pump.
+LOGIC: Its power comes from the transfer bus 2 side, and pump 1 FWD is on bus 1. Losing one bus never stops both pumps of a tank. With both off, the engine can still draw fuel by suction, but not at every altitude.
   * OFF: Pump off. Its LOW PRESSURE light is on.
   * ON: Pump on. Its LOW PRESSURE light goes out when output pressure is normal.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.p1AFT
 
 === FUEL PUMP 2 FWD ===
 ID: fp2FWD
 TEXT: Main tank 2 fwd AC fuel pump.
+LOGIC: Its power comes from the transfer bus 2 side, and pump 2 AFT is on bus 1. Losing one bus never stops both pumps of a tank. With both off, the engine can still draw fuel by suction, but not at every altitude.
   * OFF: Pump off. Its LOW PRESSURE light is on.
   * ON: Pump on. Its LOW PRESSURE light goes out when output pressure is normal.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.p2FWD
 
 === FUEL PUMP 2 AFT ===
 ID: fp2AFT
 TEXT: Main tank 2 aft AC fuel pump.
+LOGIC: Its power comes from the transfer bus 1 side, and pump 2 FWD is on bus 2. Losing one bus never stops both pumps of a tank. With both off, the engine can still draw fuel by suction, but not at every altitude.
   * OFF: Pump off. Its LOW PRESSURE light is on.
   * ON: Pump on. Its LOW PRESSURE light goes out when output pressure is normal.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.p2AFT
 
 === CTR FUEL PUMP L ===
 ID: ctrL
 TEXT: Center tank left override pump. Its higher output pressure means center tank fuel is used before main tank fuel.
+LOGIC: Nothing selects the tank. The center pumps simply push harder, about 22 psi or more, and keep the main pumps waiting until the center tank is empty. This pump is powered from the transfer bus 1 side.
   * OFF: Pump off. This also resets its automatic shutoff.
   * ON: Pump on. It shuts off automatically after sustained low output pressure (if installed).
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.pL, cb.soLd, cb.soLa
 
 === CTR FUEL PUMP R ===
 ID: ctrR
 TEXT: Center tank right override pump. Its higher output pressure means center tank fuel is used before main tank fuel.
+LOGIC: Nothing selects the tank. The center pumps simply push harder, about 22 psi or more, and keep the main pumps waiting until the center tank is empty. This pump is powered from the transfer bus 2 side.
   * OFF: Pump off. This also resets its automatic shutoff.
   * ON: Pump on. It shuts off automatically after sustained low output pressure (if installed).
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.pR, cb.soRd, cb.soRa
 
 === CROSSFEED ===
 ID: xfeed
 TEXT: Connects or isolates the engine 1 and engine 2 fuel feed manifolds.
+LOGIC: Opening the valve does not move fuel between tanks. It joins the two feed lines, and the side with more pump pressure feeds both engines. To balance fuel, open it and then switch off the pumps of the low side. The valve works with battery power.
   * CLOSED: Each engine is fed from its own side.
   * OPEN: Both feed lines are connected, so either side can feed both engines.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.xf
 
 === FUEL TEMP ===
 ID: gfuel
 TEXT: Fuel temperature in main tank 1. This needle does not move in this trainer.
+LOGIC: The sensor is only in main tank 1. That tank is normally the colder one, because system A has less hydraulic heat going into its tank than system B. Limits are about -43 to +49 °C, and at least 3 °C above the freezing point.
+COMPUTERS: None. The sensor is wired to the gauge.
+BREAKERS: cb.ftmp
 
 === LOW PRESSURE, tank 1 FWD (light) ===
 ID: fpl1FWD
 TEXT: Fuel pump output pressure is low, or the pump switch is OFF.
+LOGIC: A pressure switch turns it on below about 6 psi, with the pump switch ON or OFF. One light alone does not bring the master caution at once: it appears on recall. With both lights of the same tank, it does.
+COMPUTERS: None. A pressure switch turns it on.
+BREAKERS: cb.p1FWD, cb.dimt
 
 === LOW PRESSURE, tank 1 AFT (light) ===
 ID: fpl1AFT
 TEXT: Fuel pump output pressure is low, or the pump switch is OFF.
+LOGIC: A pressure switch turns it on below about 6 psi, with the pump switch ON or OFF. One light alone does not bring the master caution at once: it appears on recall. With both lights of the same tank, it does.
+COMPUTERS: None. A pressure switch turns it on.
+BREAKERS: cb.p1AFT, cb.dimt
 
 === ENG VALVE CLOSED 1 (light) ===
 ID: engvalve1
 TEXT: Engine fuel shutoff valve. Bright: valve in transit or in disagreement with the start lever or fire switch. Dim: valve closed. Out: valve open.
+LOGIC: This valve is at the engine, on the fuel control. The EEC allows it to open during the start. To close it, the start lever at CUTOFF or fire switch 1 is enough. Like the other blue valve lights, bright means that valve and command do not agree.
+COMPUTERS: unit.eec1
+BREAKERS: cb.hp1, cb.hpi1, cb.dimt
 
 === SPAR VALVE CLOSED 1 (light) ===
 ID: sparvalve1
 TEXT: Fuel spar shutoff valve. Bright: valve in transit or in disagreement. Dim: valve closed. Out: valve open.
+LOGIC: This valve is in the wing, before the engine. Start lever 1 and fire switch 1 both close it, with power from the hot battery bus, so it can close even with everything else off.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.spar1, cb.spari, cb.dimt
 
 === FILTER BYPASS 1 (light) ===
 ID: filter1
 TEXT: Contamination has brought the engine fuel filter to, or near, bypass.
+LOGIC: A switch measures the pressure difference across the filter and turns it on at about 11.5 psi. At about 15 psi the filter opens its bypass and unfiltered fuel goes to the engine. If both lights come on, suspect the fuel itself.
+COMPUTERS: None. A differential pressure switch turns it on.
+BREAKERS: cb.dimt
+NOTE: The lists do not name a breaker for the sensor of this light. This one is for the lamp.
 
 === LOW PRESSURE, tank 2 FWD (light) ===
 ID: fpl2FWD
 TEXT: Fuel pump output pressure is low, or the pump switch is OFF.
+LOGIC: A pressure switch turns it on below about 6 psi, with the pump switch ON or OFF. One light alone does not bring the master caution at once: it appears on recall. With both lights of the same tank, it does.
+COMPUTERS: None. A pressure switch turns it on.
+BREAKERS: cb.p2FWD, cb.dimt
 
 === LOW PRESSURE, tank 2 AFT (light) ===
 ID: fpl2AFT
 TEXT: Fuel pump output pressure is low, or the pump switch is OFF.
+LOGIC: A pressure switch turns it on below about 6 psi, with the pump switch ON or OFF. One light alone does not bring the master caution at once: it appears on recall. With both lights of the same tank, it does.
+COMPUTERS: None. A pressure switch turns it on.
+BREAKERS: cb.p2AFT, cb.dimt
 
 === ENG VALVE CLOSED 2 (light) ===
 ID: engvalve2
 TEXT: Engine fuel shutoff valve. Bright: valve in transit or in disagreement with the start lever or fire switch. Dim: valve closed. Out: valve open.
+LOGIC: This valve is at the engine, on the fuel control. The EEC allows it to open during the start. To close it, the start lever at CUTOFF or fire switch 2 is enough. Like the other blue valve lights, bright means that valve and command do not agree.
+COMPUTERS: unit.eec2
+BREAKERS: cb.hp2, cb.hpi2, cb.dimt
 
 === SPAR VALVE CLOSED 2 (light) ===
 ID: sparvalve2
 TEXT: Fuel spar shutoff valve. Bright: valve in transit or in disagreement. Dim: valve closed. Out: valve open.
+LOGIC: This valve is in the wing, before the engine. Start lever 2 and fire switch 2 both close it, with power from the hot battery bus, so it can close even with everything else off.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.spar2, cb.spari, cb.dimt
 
 === FILTER BYPASS 2 (light) ===
 ID: filter2
 TEXT: Contamination has brought the engine fuel filter to, or near, bypass.
+LOGIC: A switch measures the pressure difference across the filter and turns it on at about 11.5 psi. At about 15 psi the filter opens its bypass and unfiltered fuel goes to the engine. If both lights come on, suspect the fuel itself.
+COMPUTERS: None. A differential pressure switch turns it on.
+BREAKERS: cb.dimt
+NOTE: The lists do not name a breaker for the sensor of this light. This one is for the lamp.
 
 === CTR LOW PRESSURE L (light) ===
 ID: ctrlL
 TEXT: Center pump output pressure is low with its switch ON. Unlike the main tank lights, it is out when the switch is OFF.
+LOGIC: It turns on below about 22 psi, but only with the switch ON. An empty tank is the normal reason at the end of its fuel, so the light means: switch this pump off. With automatic shutoff, the pump stops by itself after about 15 seconds of low pressure.
+COMPUTERS: None. A pressure switch turns it on.
+BREAKERS: cb.pL, cb.soLd, cb.soLa, cb.dimt
 
 === CTR LOW PRESSURE R (light) ===
 ID: ctrlR
 TEXT: Center pump output pressure is low with its switch ON. Unlike the main tank lights, it is out when the switch is OFF.
+LOGIC: It turns on below about 22 psi, but only with the switch ON. An empty tank is the normal reason at the end of its fuel, so the light means: switch this pump off. With automatic shutoff, the pump stops by itself after about 15 seconds of low pressure.
+COMPUTERS: None. A pressure switch turns it on.
+BREAKERS: cb.pR, cb.soRd, cb.soRa, cb.dimt
 
 === CROSSFEED VALVE OPEN (light) ===
 ID: xfeedl
 TEXT: Bright: valve in transit or in disagreement with the selector. Dim: valve open. Out: valve closed.
+LOGIC: The light compares the command with the real valve position. Bright means that they do not agree, which is normal for a moment while the valve moves. If it stays bright, the valve has stopped halfway or has not moved.
+COMPUTERS: None. Switches in the valve turn it on.
+BREAKERS: cb.xf, cb.dimt
 
 
 # ------------------------------------------------------------------
@@ -264,24 +408,36 @@ TEXT: Bright: valve in transit or in disagreement with the selector. Dim: valve 
 === BAT ===
 ID: bat
 TEXT: Battery switch. Start here: with no other power, the panel is dark until it is ON.
+LOGIC: The hot battery bus is always connected, even at OFF. This switch adds the battery bus and the switched hot battery bus, and lets the SPCU use the battery for standby power. It also gives control power to start the APU.
   * OFF: Removes power from the battery bus and switched hot battery bus.
   * ON: Powers the switched hot battery bus and arms standby power to use the battery if normal power is lost. Guarded position.
+COMPUTERS: unit.spcu, unit.p513, unit.chg, unit.achg
+BREAKERS: cb.rccb, cb.swp, cb.hot, cb.shot, cb.chg, cb.achg, cb.spn, cb.sps
 
 === CAB/UTIL ===
 ID: cabutil
 TEXT: Power to galley, cabin and utility loads.
+LOGIC: It removes heavy cabin loads in one action, for example for smoke or to save power. The BPCU can also shed these loads by itself when one generator has to feed everything.
   * OFF: Removes power from galley and cabin utility systems, including recirculation fans and door heaters.
   * ON: Supplies galley and cabin utility systems.
+COMPUTERS: unit.bpcu, unit.p513
+BREAKERS: cb.galA, cb.galC, cb.ls1, cb.ls2
+NOTE: The lists do not agree on the positions of galley buses B and D. On some airplanes this switch is labelled GALLEY.
 
 === IFE/PASS SEAT ===
 ID: ife
 TEXT: Power to passenger seat and in-flight entertainment systems.
+LOGIC: It separates the entertainment and seat power from the other cabin loads, so a smoke or heat source there can be isolated without losing the galleys.
   * OFF: Removes power from entertainment and passenger seat systems.
   * ON: Supplies entertainment and passenger seat systems.
+COMPUTERS: unit.bpcu, unit.p513
+BREAKERS: cb.ifed, cb.ifea
+NOTE: Entertainment breakers change with each operator. These two are from the NG list.
 
 === DC METERS selector ===
 ID: dcmeter
 TEXT: Selects the DC source shown on the DC ammeter and voltmeter.
+LOGIC: Turn it to compare. With TR1, TR2 and TR3 you should see about the same voltage and some current in each. A TR with voltage and zero amperes is not carrying load. For BAT, a minus sign means that the battery is discharging.
   * STBY PWR: Shows values for STBY PWR.
   * BAT BUS: Shows values for BAT BUS.
   * BAT: Shows values for BAT.
@@ -290,10 +446,13 @@ TEXT: Selects the DC source shown on the DC ammeter and voltmeter.
   * TR2: Shows values for TR2.
   * TR3: Shows values for TR3.
   * TEST: Maintenance use only.
+COMPUTERS: unit.p513, unit.tru1, unit.tru2, unit.tru3
+BREAKERS: cb.ih, cb.is, cb.ist, cb.ib, cb.i1, cb.i2, cb.tr3i
 
 === AC METERS selector ===
 ID: acmeter
 TEXT: Selects the AC source shown on the AC ammeter, voltmeter and frequency meter.
+LOGIC: Look at the source before you connect it: about 115 V and 400 Hz. A source can show good volts and frequency with zero amperes, because it is ready but not connected.
   * STBY PWR: Shows values for STBY PWR.
   * GRD PWR: Shows values for GRD PWR.
   * GEN1: Shows values for GEN1.
@@ -301,132 +460,209 @@ TEXT: Selects the AC source shown on the AC ammeter, voltmeter and frequency met
   * GEN2: Shows values for GEN2.
   * INV: Shows values for INV.
   * TEST: Maintenance use only.
+COMPUTERS: unit.p513, unit.gcu1, unit.gcu2, unit.agcu, unit.bpcu
+BREAKERS: cb.g1i, cb.g2i, cb.agi, cb.asi, cb.invv
 
 === MAINT ===
 ID: maint
 TEXT: Electrical system self-test and fault readout. Maintenance use only; no crew function.
+LOGIC: The module keeps the faults found by the electrical system. With the selectors at TEST, this button shows them on the display. It works only on the ground.
   * OUT: Released.
   * PUSH: Runs the maintenance function.
+COMPUTERS: unit.p513
+BREAKERS: cb.is, cb.ib
 
 === DISCONNECT 1 ===
 ID: disc1
 TEXT: Mechanically disconnects the engine 1 integrated drive generator (IDG) from its engine. Guarded. It can only be reconnected on the ground, by maintenance.
+LOGIC: A solenoid pulls a mechanical clutch in the drive. It needs electrical power and the start lever at IDLE, because the engine must be turning for the clutch to separate. There is no way to connect it again in flight.
   * NORMAL: Guarded position, IDG connected.
   * DISCONNECT: Disconnects the IDG, if electrical power is available and the start lever is at IDLE.
+COMPUTERS: None. The switch drives the disconnect solenoid.
+BREAKERS: cb.disc1
 
 === GEN 1 ===
 ID: gen1
 TEXT: Connects or disconnects generator 1 and AC transfer bus 1. Spring-loaded to neutral.
+LOGIC: Moving it to ON is a request. GCU 1 checks voltage and frequency first and then closes the generator breaker. The old source is removed a moment before, because this airplane never connects two AC sources in parallel. The switch returns to the center, so look at the lights to know the result.
   * OFF: Opens the generator breaker.
   * NEUTRAL: Rest position.
   * ON: Drops the previous source and connects the IDG to its transfer bus.
+COMPUTERS: unit.gcu1, unit.bpcu
+BREAKERS: cb.gcu1, cb.bpcu, cb.bpcua, cb.g1i
 
 === APU GEN 1 ===
 ID: apugen1
 TEXT: Connects or disconnects the APU generator and AC transfer bus 1. Spring-loaded to neutral.
+LOGIC: There is one APU generator and two switches, one for each transfer bus. On the ground it can feed both buses. In flight it can too, but the BPCU sheds the galley loads first. The BPCU never lets it join a bus that already has another source.
   * OFF: Disconnects the APU generator from this side.
   * NEUTRAL: Rest position.
   * ON: Connects the APU generator. If no engine generator is on line, it also feeds the opposite bus.
+COMPUTERS: unit.agcu, unit.bpcu
+BREAKERS: cb.agcu, cb.agcua, cb.bpcu, cb.bpcua, cb.agi
 
 === DISCONNECT 2 ===
 ID: disc2
 TEXT: Mechanically disconnects the engine 2 integrated drive generator (IDG) from its engine. Guarded. It can only be reconnected on the ground, by maintenance.
+LOGIC: A solenoid pulls a mechanical clutch in the drive. It needs electrical power and the start lever at IDLE, because the engine must be turning for the clutch to separate. There is no way to connect it again in flight.
   * NORMAL: Guarded position, IDG connected.
   * DISCONNECT: Disconnects the IDG, if electrical power is available and the start lever is at IDLE.
+COMPUTERS: None. The switch drives the disconnect solenoid.
+BREAKERS: cb.disc2
 
 === GEN 2 ===
 ID: gen2
 TEXT: Connects or disconnects generator 2 and AC transfer bus 2. Spring-loaded to neutral.
+LOGIC: Moving it to ON is a request. GCU 2 checks voltage and frequency first and then closes the generator breaker. The old source is removed a moment before, because this airplane never connects two AC sources in parallel. The switch returns to the center, so look at the lights to know the result.
   * OFF: Opens the generator breaker.
   * NEUTRAL: Rest position.
   * ON: Drops the previous source and connects the IDG to its transfer bus.
+COMPUTERS: unit.gcu2, unit.bpcu
+BREAKERS: cb.gcu2, cb.bpcu, cb.bpcua, cb.g2i
 
 === APU GEN 2 ===
 ID: apugen2
 TEXT: Connects or disconnects the APU generator and AC transfer bus 2. Spring-loaded to neutral.
+LOGIC: There is one APU generator and two switches, one for each transfer bus. On the ground it can feed both buses. In flight it can too, but the BPCU sheds the galley loads first. The BPCU never lets it join a bus that already has another source.
   * OFF: Disconnects the APU generator from this side.
   * NEUTRAL: Rest position.
   * ON: Connects the APU generator. If no engine generator is on line, it also feeds the opposite bus.
+COMPUTERS: unit.agcu, unit.bpcu
+BREAKERS: cb.agcu, cb.agcua, cb.bpcu, cb.bpcua, cb.agi
 
 === STANDBY POWER ===
 ID: stbypwr
 TEXT: Selects how the standby buses are powered. Guarded to AUTO.
+LOGIC: In AUTO the SPCU watches the normal sources. If all AC is lost it connects the battery to the DC standby bus, and the static inverter makes 115 V AC for the AC standby bus. BAT forces that same connection without waiting. OFF is for isolation only.
   * BAT: The battery feeds the DC standby bus and battery bus, and feeds the AC standby bus through the static inverter.
   * OFF: AC and DC standby buses and the static inverter are not powered.
   * AUTO: Normal sources feed the standby buses, with automatic transfer to the battery after total loss of AC power.
+COMPUTERS: unit.spcu, unit.inv
+BREAKERS: cb.spn, cb.sps, cb.sb1, cb.sb2, cb.inv, cb.asp, cb.swp
 
 === GRD PWR ===
 ID: grdpwr
 TEXT: Connects or disconnects external AC power. Spring-loaded to neutral.
+LOGIC: The BPCU checks the external power first. The switch sends the request and the BPCU opens the other sources and connects both transfer buses at once. A later generator selection takes its own side away from external power.
   * OFF: Disconnects external power from both transfer buses.
   * NEUTRAL: Rest position.
   * ON: If external power is available, drops the previous sources and connects it to both transfer buses.
+COMPUTERS: unit.bpcu
+BREAKERS: cb.ext1, cb.ext2, cb.extb, cb.bpcu, cb.bpcua
 
 === BUS TRANSFER ===
 ID: busxfer
 TEXT: Controls the automatic tie between the two transfer buses. Guarded to AUTO.
+LOGIC: AUTO allows the bus tie breakers to close when one side loses its source, and lets TR3 and the DC cross tie back up the other side. OFF keeps the two sides apart, for example to isolate a fault.
   * OFF: Isolates the two AC transfer buses and opens the DC cross tie.
   * AUTO: If one side loses its source, the bus tie breakers feed it from the other side.
+COMPUTERS: unit.bpcu, unit.gcu1, unit.gcu2
+BREAKERS: cb.bpcu, cb.bpcua, cb.tr3x
 
 === AC and DC meters ===
 ID: gmeter
 TEXT: Shows current, voltage and frequency of the sources chosen with the DC and AC selectors.
+LOGIC: The values come from the source chosen with the two selectors. They are measured at the source, so a generator can read normal even when it is not feeding its bus.
+COMPUTERS: unit.p513
+BREAKERS: cb.g1i, cb.g2i, cb.agi, cb.asi, cb.ih, cb.is, cb.ist, cb.ib, cb.i1, cb.i2
 
 === BAT DISCHARGE (light) ===
 ID: batdis
 TEXT: With the BAT switch ON, excessive battery discharge is detected.
+LOGIC: It uses current and time together, so a short heavy load does not turn it on. Values published for the NG are about 5 A for 95 seconds, 15 A for 25 seconds, or 100 A for 1.2 seconds. It is normal for a moment when the APU starts on battery.
+COMPUTERS: unit.p513, unit.spcu, unit.chg
+BREAKERS: cb.ih, cb.is, cb.chg, cb.dimt
 
 === TR UNIT (light) ===
 ID: trunit
 TEXT: On the ground: any transformer rectifier has failed. In flight: TR1 has failed, or TR2 and TR3 have both failed.
+LOGIC: In flight one failed TR is not always a problem, because TR2 and TR3 back each other up. On the ground any failure is shown, so that it is repaired before departure.
+COMPUTERS: unit.p513, unit.tru1, unit.tru2, unit.tru3
+BREAKERS: cb.tr1, cb.tr2, cb.tr3, cb.tr3a, cb.tr3i, cb.dimt
 
 === ELEC (light) ===
 ID: elecl
 TEXT: A fault exists in the DC or standby power system. Works only on the ground.
+LOGIC: It is blocked in flight because the crew can do nothing about these faults there. On the ground it says: do not depart, read the fault on the meter panel with MAINT.
+COMPUTERS: unit.p513, unit.spcu
+BREAKERS: cb.spn, cb.sps, cb.dimt
 
 === DRIVE 1 (light) ===
 ID: drive1
 TEXT: IDG oil pressure is low: engine shut down, IDG failed, or IDG disconnected.
+LOGIC: A pressure switch in the IDG turns it on at low oil pressure, about 165 psi. The same light also appears for underspeed. If the engine is stopped, it is normal. With the engine running, it means: disconnect this drive.
+COMPUTERS: unit.gcu1
+BREAKERS: cb.gcu1, cb.disc1, cb.dimt
 
 === TRANSFER BUS OFF 1 (light) ===
 ID: xferoff1
 TEXT: AC transfer bus 1 is not powered.
+LOGIC: This light answers one question: does transfer bus 1 have power? It does not say from where. If it is on, everything fed by that bus is lost: TR, fuel pumps, hydraulic pump and window heat of that side.
+COMPUTERS: unit.gcu1, unit.bpcu
+BREAKERS: cb.gcu1, cb.bpcu, cb.bpcua, cb.dimt
 
 === SOURCE OFF 1 (light) ===
 ID: srcoff1
 TEXT: No source has been selected for transfer bus 1, or the selected source has disconnected. The bus may still be powered from the other side.
+LOGIC: It looks at what was last selected for this side. If that source disconnects, the light comes on even though the bus tie breakers may already be feeding the bus from the other side. SOURCE OFF without TRANSFER BUS OFF means exactly that.
+COMPUTERS: unit.gcu1, unit.bpcu
+BREAKERS: cb.gcu1, cb.bpcu, cb.bpcua, cb.dimt
 
 === GEN OFF BUS 1 (light) ===
 ID: genoff1
 TEXT: Generator 1 is not supplying its transfer bus.
+LOGIC: It follows the generator breaker. Breaker open, light on. It is blue, not amber, because on the ground with external power or APU it is the normal situation.
+COMPUTERS: unit.gcu1
+BREAKERS: cb.gcu1, cb.bpcu, cb.dimt
 
 === DRIVE 2 (light) ===
 ID: drive2
 TEXT: IDG oil pressure is low: engine shut down, IDG failed, or IDG disconnected.
+LOGIC: A pressure switch in the IDG turns it on at low oil pressure, about 165 psi. The same light also appears for underspeed. If the engine is stopped, it is normal. With the engine running, it means: disconnect this drive.
+COMPUTERS: unit.gcu2
+BREAKERS: cb.gcu2, cb.disc2, cb.dimt
 
 === TRANSFER BUS OFF 2 (light) ===
 ID: xferoff2
 TEXT: AC transfer bus 2 is not powered.
+LOGIC: This light answers one question: does transfer bus 2 have power? It does not say from where. If it is on, everything fed by that bus is lost: TR, fuel pumps, hydraulic pump and window heat of that side.
+COMPUTERS: unit.gcu2, unit.bpcu
+BREAKERS: cb.gcu2, cb.bpcu, cb.bpcua, cb.x2i, cb.dimt
 
 === SOURCE OFF 2 (light) ===
 ID: srcoff2
 TEXT: No source has been selected for transfer bus 2, or the selected source has disconnected. The bus may still be powered from the other side.
+LOGIC: It looks at what was last selected for this side. If that source disconnects, the light comes on even though the bus tie breakers may already be feeding the bus from the other side. SOURCE OFF without TRANSFER BUS OFF means exactly that.
+COMPUTERS: unit.gcu2, unit.bpcu
+BREAKERS: cb.gcu2, cb.bpcu, cb.bpcua, cb.dimt
 
 === GEN OFF BUS 2 (light) ===
 ID: genoff2
 TEXT: Generator 2 is not supplying its transfer bus.
+LOGIC: It follows the generator breaker. Breaker open, light on. It is blue, not amber, because on the ground with external power or APU it is the normal situation.
+COMPUTERS: unit.gcu2
+BREAKERS: cb.gcu2, cb.bpcu, cb.dimt
 
 === STANDBY PWR OFF (light) ===
 ID: stbyoff
 TEXT: One or more of these are not powered: AC standby bus, DC standby bus, battery bus.
+LOGIC: One light covers three buses: AC standby, DC standby and battery bus. It tells you that one is missing, not which one. The DC and AC meters, set to STBY PWR and BAT BUS, tell you which.
+COMPUTERS: unit.spcu
+BREAKERS: cb.asi, cb.ist, cb.ib, cb.spn, cb.sps, cb.dimt
 
 === GRD POWER AVAILABLE (light) ===
 ID: grdavail
 TEXT: External power is connected to the airplane and its quality is acceptable. It does not mean that it is feeding the buses. It works even with the battery switch OFF.
+LOGIC: It means that the plug is connected and the BPCU accepts its quality. It gets power from the external supply itself, so it works with the airplane completely off. It stays on while external power is in use.
+COMPUTERS: unit.bpcu
+BREAKERS: cb.extb, cb.ext1, cb.ext2
 
 === APU GEN OFF BUS (light) ===
 ID: apugenoff
 TEXT: The APU is running and its generator is not powering a bus.
+LOGIC: It needs two conditions: the APU is at its running speed, and its generator breaker is not feeding any bus. So it also tells you, after a start, that the APU is ready to take load.
+COMPUTERS: unit.agcu, unit.bpcu, unit.apuecu
+BREAKERS: cb.agcu, cb.agcua, cb.apu, cb.dimt
 
 
 # ------------------------------------------------------------------
@@ -436,29 +672,47 @@ TEXT: The APU is running and its generator is not powering a bus.
 === APU ===
 ID: apu
 TEXT: Starts and stops the auxiliary power unit. It needs the battery switch ON. In this trainer the start takes about 8 seconds.
+LOGIC: START only asks. The ECU then does the whole start: it opens the inlet door, the SPU and SCU turn the starter generator, and the ECU adds fuel and ignition and watches temperature and speed. At OFF the ECU closes the bleed valve and lets the APU cool for 60 seconds before it cuts the fuel. Keep the battery ON until it has stopped.
   * OFF: Shuts the APU down. The real one first closes its bleed valve and runs a 60 second cooldown.
   * ON: Normal running position.
   * START: Momentary. Starts the automatic start sequence, then returns to ON.
+COMPUTERS: unit.apuecu, unit.spu, unit.scu, unit.agcu
+BREAKERS: cb.apu, cb.apusc, cb.apufan
 
 === APU EGT ===
 ID: gegt
 TEXT: APU exhaust gas temperature, in hundreds of °C.
+LOGIC: The ECU reads the exhaust sensors and sends the value to this gauge. During the start the needle can jump before it rises normally. If the limit is exceeded, the ECU stops the APU. The gauge stays powered for about 5 minutes after OFF.
+COMPUTERS: unit.apuecu
+BREAKERS: cb.apu
 
 === MAINT (light) ===
 ID: apumaint
 TEXT: An APU maintenance condition exists. The APU may be operated.
+LOGIC: The ECU has found something that does not stop the APU, for example low oil quantity. It is blue because it is information for maintenance. It is not armed with the switch at OFF.
+COMPUTERS: unit.apuecu
+BREAKERS: cb.apu, cb.dimt
 
 === LOW OIL PRESSURE (light) ===
 ID: apulop
 TEXT: APU oil pressure is low. It is normal during the start; afterwards it means an automatic shutdown.
+LOGIC: Pressure is zero before the start, so the light is normal at first. Once the APU is above about 95% speed the ECU treats low pressure, about 35 psi, as a real fault and stops the APU by itself.
+COMPUTERS: unit.apuecu
+BREAKERS: cb.apu, cb.dimt
 
 === FAULT (light) ===
 ID: apufault
 TEXT: A malfunction has caused an automatic APU shutdown.
+LOGIC: It groups the automatic shutdowns that have no light of their own, such as high temperature or a start that is too slow. To clear it, move the switch to OFF. The exact fault is stored in the ECU.
+COMPUTERS: unit.apuecu
+BREAKERS: cb.apu, cb.dimt
 
 === OVERSPEED (light) ===
 ID: apuover
 TEXT: APU RPM limit exceeded, causing automatic shutdown, or the overspeed protection failed its self-test.
+LOGIC: The ECU cuts the fuel at about 106% speed. At each normal shutdown the ECU also tests this protection. If the test fails, the light comes on although the speed was never high.
+COMPUTERS: unit.apuecu
+BREAKERS: cb.apu, cb.dimt
 
 
 # ------------------------------------------------------------------
@@ -468,97 +722,146 @@ TEXT: APU RPM limit exceeded, causing automatic shutdown, or the overspeed prote
 === EQUIP COOLING SUPPLY ===
 ID: eqsup
 TEXT: Selects the supply fan that cools the flight deck displays and the electronics in the E&E bay.
+LOGIC: The two supply fans are on different transfer buses: NORM on bus 2 and ALTN on bus 1. Moving the switch therefore changes the fan and its power source at the same time.
   * NORM: The normal fan runs.
   * ALTN: The alternate fan runs.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.scn, cb.sca, cb.spwn, cb.spwa, cb.lfs
 
 === EQUIP COOLING EXHAUST ===
 ID: eqexh
 TEXT: Selects the exhaust fan that cools the flight deck displays and the electronics in the E&E bay.
+LOGIC: The two exhaust fans are on different transfer buses: NORM on bus 1 and ALTN on bus 2. Moving the switch therefore changes the fan and its power source at the same time.
   * NORM: The normal fan runs.
   * ALTN: The alternate fan runs.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.ecn, cb.eca, cb.epwn, cb.epwa, cb.lfe
 
 === EMER EXIT LIGHTS ===
 ID: emerexit
 TEXT: Controls the emergency exit lighting. Guarded to ARMED.
+LOGIC: The lights have their own batteries near the doors, charged by the airplane. In ARMED the signal that keeps them off comes from DC bus 1, so when that bus dies they come on by themselves, for at least 10 minutes. The switch at the aft attendant panel overrides this one.
   * OFF: Prevents the emergency lights from coming on when power is lost.
   * ARMED: The lights come on automatically if DC bus 1 fails or AC power is turned off.
   * ON: All emergency exit lights come on.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.emf, cb.eml, cb.emr
 
 === NO SMOKING ===
 ID: nosmoke
 TEXT: Controls the no smoking (or chime) sign. The legend depends on the airline.
+LOGIC: In AUTO the sign follows the landing gear: on with the gear down, off with it up. Many airlines keep this sign on for the whole flight or use the switch for another sign.
   * OFF: Sign off.
   * AUTO: Controlled automatically from flap and landing gear position (and altitude, for chime/no smoking options).
   * ON: Sign on.
+COMPUTERS: unit.pseu
+BREAKERS: cb.nsl, cb.nsr, cb.sign
 
 === SEAT BELTS ===
 ID: belts
 TEXT: Controls the fasten seat belt and return to seat signs. The real ones chime when they change.
+LOGIC: In AUTO the sign comes on with flaps or gear out, and goes off only when both are up. The crew can always force them on with the switch.
   * OFF: Sign off.
   * AUTO: Controlled automatically from flap and landing gear position (and altitude, for chime/no smoking options).
   * ON: Sign on.
+COMPUTERS: unit.pseu
+BREAKERS: cb.fbl, cb.fbr, cb.sign
 
 === ATTEND ===
 ID: attend
-TEXT: Calls the flight attendants: high chime in the cabin and a pink light at the exit panels.
+TEXT: Calls the flight attendants: chime in the cabin and a pink light at the exit panels.
+LOGIC: The cabin uses a different light color for each kind of call: pink for the flight deck or another attendant, blue for a passenger and amber for a lavatory.
   * OUT: Released.
   * PUSH: Calls the attendants.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.crew
 
 === GRD CALL ===
 ID: grdcall
 TEXT: Sounds a horn in the nose wheel well to call the ground crew.
+LOGIC: The horn is in the nose wheel well because the ground crew works there. The same horn also sounds alone if equipment cooling fails or the airplane is draining its battery on the ground, so a horn with nobody calling is a warning.
   * OUT: Released.
   * PUSH: Horn sounds while pressed.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.crew
 
 === WIPER L ===
 ID: wiperL
 TEXT: Captain’s windshield wiper. Do not run it on a dry windshield.
+LOGIC: Each side has its own motor and its own breaker, so one failure leaves the other wiper working. At PARK the motor runs until the blade reaches its rest position, and then stops. A heat switch stops an overloaded motor.
   * PARK: Wiper off and stowed.
   * INT: One sweep about every 7 seconds.
   * LOW: Low speed.
   * HIGH: High speed.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.wipL
 
 === WIPER R ===
 ID: wiperR
 TEXT: First officer’s windshield wiper. Do not run it on a dry windshield.
+LOGIC: Each side has its own motor and its own breaker, so one failure leaves the other wiper working. At PARK the motor runs until the blade reaches its rest position, and then stops. A heat switch stops an overloaded motor.
   * PARK: Wiper off and stowed.
   * INT: One sweep about every 7 seconds.
   * LOW: Low speed.
   * HIGH: High speed.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.wipR
 
 === PANEL brightness ===
 ID: dimpanel
 TEXT: Adjusts the integral lighting of the overhead panels.
+LOGIC: It changes only the lighting of the labels on the overhead panels. The amber, blue and green lights have their own dimming, with the BRIGHT/DIM/TEST switch on the main panel.
   * OFF: Panel lighting off.
   * MID: Medium brightness.
   * BRIGHT: Full brightness.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.oh1, cb.oh2, cb.oh5
 
 === CIRCUIT BREAKER brightness ===
 ID: dimcb
 TEXT: Adjusts the lighting of the circuit breaker panels.
+LOGIC: It lights the breaker panels P18 and P6, behind the pilots. Turn it up before you look for a breaker.
   * OFF: Lighting off.
   * MID: Medium brightness.
   * BRIGHT: Full brightness.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.cbl
 
 === EQUIP COOLING SUPPLY OFF (light) ===
 ID: eqlsup
 TEXT: No airflow from the selected supply fan. Selecting the other fan should put it out.
+LOGIC: It does not look at the fan motor. A sensor in the duct measures the cooling air, so a stopped fan, a blocked duct or a closed valve all give the same light. After you change fan it should go out in about 5 seconds.
+COMPUTERS: None. A low flow sensor in the duct turns it on.
+BREAKERS: cb.lfs, cb.scn, cb.sca, cb.spwn, cb.spwa, cb.dimt
 
 === EQUIP COOLING EXHAUST OFF (light) ===
 ID: eqlexh
 TEXT: No airflow from the selected exhaust fan. Selecting the other fan should put it out.
+LOGIC: It does not look at the fan motor. A sensor in the duct measures the air leaving the displays and the electronics compartment. After you change fan it should go out in about 5 seconds.
+COMPUTERS: None. A low flow sensor in the duct turns it on.
+BREAKERS: cb.lfe, cb.ecn, cb.eca, cb.epwn, cb.epwa, cb.dimt
 
 === NOT ARMED (light) ===
 ID: notarmed
 TEXT: The EMER EXIT LIGHTS switch is not at ARMED.
+LOGIC: It looks only at the position of the switch. It does not test the lights or their batteries. It is also on with the switch at ON.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.dimt
+NOTE: The lists do not name a breaker for the sensor of this light. This one is for the lamp.
 
 === CALL (light) ===
 ID: call
 TEXT: The flight deck is being called by a flight attendant or by the ground crew.
+LOGIC: It stays on only while the call button is pressed, with a chime in the flight deck. A short light that nobody answers is easy to miss.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.crew, cb.dimt
 
 === LAVATORY SMOKE (light) ===
 ID: smoke
 TEXT: Smoke has been detected in a lavatory.
+LOGIC: Each lavatory has its own detector, which also sounds locally. This light joins all of them, so it does not say which lavatory. It goes out when the smoke clears or the detector is reset.
+COMPUTERS: None. The detectors in the lavatories turn it on.
+BREAKERS: cb.lav, cb.dimt
 
 
 # ------------------------------------------------------------------
@@ -568,157 +871,256 @@ TEXT: Smoke has been detected in a lavatory.
 === WINDOW HEAT L SIDE ===
 ID: whLs
 TEXT: Electric heat for the L SIDE flight deck window.
+LOGIC: It heats window number 2 of its side. A WHCU reads a sensor in the glass and raises the power slowly, so the window does not crack, then holds the temperature. This switch also powers windows 4 and 5 of its side, which use simple thermal switches and have no lights here.
   * OFF: Window heat off.
   * ON: Heat is applied and regulated automatically.
+COMPUTERS: unit.whLs
+BREAKERS: cb.whLsp, cb.whLsa, cb.whLsd, cb.wh45L
 
 === WINDOW HEAT L FWD ===
 ID: whLf
 TEXT: Electric heat for the L FWD flight deck window.
+LOGIC: It heats window number 1 of its side. A WHCU reads a sensor in the glass and raises the power slowly, so the window does not crack, then holds the temperature.
   * OFF: Window heat off.
   * ON: Heat is applied and regulated automatically.
+COMPUTERS: unit.whLf
+BREAKERS: cb.whLfp, cb.whLfa, cb.whLfd
 
 === WINDOW HEAT R FWD ===
 ID: whRf
 TEXT: Electric heat for the R FWD flight deck window.
+LOGIC: It heats window number 1 of its side. A WHCU reads a sensor in the glass and raises the power slowly, so the window does not crack, then holds the temperature.
   * OFF: Window heat off.
   * ON: Heat is applied and regulated automatically.
+COMPUTERS: unit.whRf
+BREAKERS: cb.whRfp, cb.whRfa, cb.whRfd
 
 === WINDOW HEAT R SIDE ===
 ID: whRs
 TEXT: Electric heat for the R SIDE flight deck window.
+LOGIC: It heats window number 2 of its side. A WHCU reads a sensor in the glass and raises the power slowly, so the window does not crack, then holds the temperature. This switch also powers windows 4 and 5 of its side, which use simple thermal switches and have no lights here.
   * OFF: Window heat off.
   * ON: Heat is applied and regulated automatically.
+COMPUTERS: unit.whRs
+BREAKERS: cb.whRsp, cb.whRsa, cb.whRsd, cb.wh45R
 
 === WINDOW HEAT TEST ===
 ID: whtest
 TEXT: Tests the window heat system. Spring-loaded to neutral.
+LOGIC: OVHT makes the WHCUs believe that the windows are too hot: all four amber lights should come on, and the switches must then be cycled. PWR TEST forces current to check that ON lights appear, and must be released at once because it can overheat a warm window.
   * OVHT: Simulates an overheat.
   * NEUTRAL: Rest position.
   * PWR TEST: Confidence test: forces full power.
+COMPUTERS: unit.whLs, unit.whLf, unit.whRf, unit.whRs
+BREAKERS: cb.whLfa, cb.whLsa, cb.whRfa, cb.whRsa
 
 === PROBE HEAT A ===
 ID: probeA
 TEXT: Electric heat for the group A pitot probes, alpha vane and temperature sensor. Newer airplanes have AUTO in place of OFF, which turns the heat on when an engine runs.
+LOGIC: The heaters are split in two groups with different power, so one failure never leaves both pilots without airspeed. If all AC is lost, only the captain’s pitot is heated, from the AC standby bus. On the ground the TAT probe is heated only with TAT TEST.
   * OFF: Probe heat off.
   * ON: Probe heat on.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.hcapt, cb.hlelev, cb.hlalpha, cb.htemp, cb.pic
 
 === PROBE HEAT B ===
 ID: probeB
 TEXT: Electric heat for the group B pitot probes, alpha vane and temperature sensor. Newer airplanes have AUTO in place of OFF, which turns the heat on when an engine runs.
+LOGIC: The heaters are split in two groups with different power, so one failure never leaves both pilots without airspeed. None of the group B probes is heated on standby power.
   * OFF: Probe heat off.
   * ON: Probe heat on.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.hfo, cb.hrelev, cb.hralpha, cb.haux, cb.pif
 
 === WING ANTI-ICE ===
 ID: wai
 TEXT: Hot bleed air for the three inboard leading edge slats on each wing.
+LOGIC: On the ground three things can close the valves without moving the switch: a duct above about 125 °C, a thrust lever advanced for takeoff, or loss of power. At lift-off the switch itself trips to OFF. In flight those ground protections do not act. Once it has been used in flight, stall warning stays in icing mode until landing.
   * OFF: Wing anti-ice valves closed.
   * ON: In flight: valves open. On the ground: valves open if thrust and duct temperature allow it; the switch trips OFF at lift-off.
+COMPUTERS: unit.p511, unit.pseu, unit.smyd1, unit.smyd2
+BREAKERS: cb.wai, cb.aic1, cb.ps1, cb.ps2
 
 === ENG ANTI-ICE 1 ===
 ID: eai1
 TEXT: Engine 1 cowl lip thermal anti-ice.
+LOGIC: The valve needs an electric signal and bleed pressure, so it cannot open with the engine stopped. It takes air before the engine bleed valve, so it works with BLEED 1 OFF. ON also tells the EEC to use a higher idle, and the SMYDs to give the stall warning earlier.
   * OFF: Cowl anti-ice valve closed.
   * ON: Cowl anti-ice valve open. Stick shaker logic is set for icing conditions.
+COMPUTERS: unit.p511, unit.eec1, unit.smyd1, unit.smyd2
+BREAKERS: cb.cow1, cb.aic1
 
 === ENG ANTI-ICE 2 ===
 ID: eai2
 TEXT: Engine 2 cowl lip thermal anti-ice.
+LOGIC: The valve needs an electric signal and bleed pressure, so it cannot open with the engine stopped. It takes air before the engine bleed valve, so it works with BLEED 2 OFF. ON also tells the EEC to use a higher idle, and the SMYDs to give the stall warning earlier.
   * OFF: Cowl anti-ice valve closed.
   * ON: Cowl anti-ice valve open. Stick shaker logic is set for icing conditions.
+COMPUTERS: unit.p511, unit.eec2, unit.smyd1, unit.smyd2
+BREAKERS: cb.cow2, cb.aic2
 
 === TAT TEST ===
 ID: tat
 TEXT: Applies electrical power to the TAT probe heater on the ground, so it can be tested.
+LOGIC: The TAT probe is normally without heat on the ground. This button bypasses the air/ground logic for as long as you hold it. Do not hold it longer than needed: the probe gets hot and the temperature shown is wrong.
   * OUT: Released.
   * PUSH: TAT probe heater powered. TEMP PROBE light goes out.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.htemp, cb.pic
 
 === WINDOW L SIDE OVERHEAT (light) ===
 ID: whoLs
 TEXT: A window overheat is detected, or electrical power to the window heat is interrupted.
+LOGIC: Two different reasons: the window is too hot, or the system has lost its power. In both cases the WHCU cuts the heat. To reset an overheat, wait for the window to cool and move the switch to OFF and then ON.
+COMPUTERS: unit.whLs
+BREAKERS: cb.whLsp, cb.whLsa, cb.whLsd, cb.wh45L, cb.dimt
 
 === WINDOW L SIDE ON (light) ===
 ID: whonLs
 TEXT: Heat is being applied to the window. Out if the switch is OFF, the window is at the right temperature, or there is a failure.
+LOGIC: It means that current is going through the window now. With the window already warm, the WHCU stops the current and the light goes out. So ON out and OVERHEAT out, with the switch ON, is normal on a hot day.
+COMPUTERS: unit.whLs
+BREAKERS: cb.whLsp, cb.whLsa, cb.whLsd, cb.wh45L, cb.dimt
 
 === WINDOW L FWD OVERHEAT (light) ===
 ID: whoLf
 TEXT: A window overheat is detected, or electrical power to the window heat is interrupted.
+LOGIC: Two different reasons: the window is too hot, or the system has lost its power. In both cases the WHCU cuts the heat. To reset an overheat, wait for the window to cool and move the switch to OFF and then ON.
+COMPUTERS: unit.whLf
+BREAKERS: cb.whLfp, cb.whLfa, cb.whLfd, cb.dimt
 
 === WINDOW L FWD ON (light) ===
 ID: whonLf
 TEXT: Heat is being applied to the window. Out if the switch is OFF, the window is at the right temperature, or there is a failure.
+LOGIC: It means that current is going through the window now. With the window already warm, the WHCU stops the current and the light goes out. So ON out and OVERHEAT out, with the switch ON, is normal on a hot day.
+COMPUTERS: unit.whLf
+BREAKERS: cb.whLfp, cb.whLfa, cb.whLfd, cb.dimt
 
 === WINDOW R FWD OVERHEAT (light) ===
 ID: whoRf
 TEXT: A window overheat is detected, or electrical power to the window heat is interrupted.
+LOGIC: Two different reasons: the window is too hot, or the system has lost its power. In both cases the WHCU cuts the heat. To reset an overheat, wait for the window to cool and move the switch to OFF and then ON.
+COMPUTERS: unit.whRf
+BREAKERS: cb.whRfp, cb.whRfa, cb.whRfd, cb.dimt
 
 === WINDOW R FWD ON (light) ===
 ID: whonRf
 TEXT: Heat is being applied to the window. Out if the switch is OFF, the window is at the right temperature, or there is a failure.
+LOGIC: It means that current is going through the window now. With the window already warm, the WHCU stops the current and the light goes out. So ON out and OVERHEAT out, with the switch ON, is normal on a hot day.
+COMPUTERS: unit.whRf
+BREAKERS: cb.whRfp, cb.whRfa, cb.whRfd, cb.dimt
 
 === WINDOW R SIDE OVERHEAT (light) ===
 ID: whoRs
 TEXT: A window overheat is detected, or electrical power to the window heat is interrupted.
+LOGIC: Two different reasons: the window is too hot, or the system has lost its power. In both cases the WHCU cuts the heat. To reset an overheat, wait for the window to cool and move the switch to OFF and then ON.
+COMPUTERS: unit.whRs
+BREAKERS: cb.whRsp, cb.whRsa, cb.whRsd, cb.wh45R, cb.dimt
 
 === WINDOW R SIDE ON (light) ===
 ID: whonRs
 TEXT: Heat is being applied to the window. Out if the switch is OFF, the window is at the right temperature, or there is a failure.
+LOGIC: It means that current is going through the window now. With the window already warm, the WHCU stops the current and the light goes out. So ON out and OVERHEAT out, with the switch ON, is normal on a hot day.
+COMPUTERS: unit.whRs
+BREAKERS: cb.whRsp, cb.whRsa, cb.whRsd, cb.wh45R, cb.dimt
 
 === CAPT PITOT (light) ===
 ID: prcapt
 TEXT: This probe is not being heated.
+LOGIC: It measures heater current, not temperature. Light on means no current: switch OFF, no power, breaker out or broken heater.
+COMPUTERS: None. A current sensor turns it on.
+BREAKERS: cb.hcapt, cb.pic, cb.dimt
 
 === L ELEV PITOT (light) ===
 ID: prlelev
 TEXT: This probe is not being heated.
+LOGIC: It measures heater current, not temperature. This probe is on the tail and feeds the elevator feel computer, not the airspeed of a pilot.
+COMPUTERS: None. A current sensor turns it on.
+BREAKERS: cb.hlelev, cb.pic, cb.dimt
 
 === L ALPHA VANE (light) ===
 ID: prlalpha
 TEXT: This probe is not being heated.
+LOGIC: It measures heater current, not temperature. The vane also has a heater in its case, which this light does not watch. An iced vane can give false stall warnings on its side.
+COMPUTERS: None. A current sensor turns it on.
+BREAKERS: cb.hlalpha, cb.pic, cb.dimt
 
 === TEMP PROBE (light) ===
 ID: prtemp
 TEXT: This probe is not being heated.
+LOGIC: It measures heater current. On the ground the probe is not heated even with the switch ON, to protect it and the reading, so this light can behave differently from the others. TAT TEST gives it power for a moment.
+COMPUTERS: None. A current sensor turns it on.
+BREAKERS: cb.htemp, cb.pic, cb.dimt
 
 === F/O PITOT (light) ===
 ID: prfo
 TEXT: This probe is not being heated.
+LOGIC: It measures heater current, not temperature. Light on means no current: switch OFF, no power, breaker out or broken heater.
+COMPUTERS: None. A current sensor turns it on.
+BREAKERS: cb.hfo, cb.pif, cb.dimt
 
 === R ELEV PITOT (light) ===
 ID: prrelev
 TEXT: This probe is not being heated.
+LOGIC: It measures heater current, not temperature. This probe is on the tail and feeds the elevator feel computer, not the airspeed of a pilot.
+COMPUTERS: None. A current sensor turns it on.
+BREAKERS: cb.hrelev, cb.pif, cb.dimt
 
 === R ALPHA VANE (light) ===
 ID: prralpha
 TEXT: This probe is not being heated.
+LOGIC: It measures heater current, not temperature. The vane also has a heater in its case, which this light does not watch. An iced vane can give false stall warnings on its side.
+COMPUTERS: None. A current sensor turns it on.
+BREAKERS: cb.hralpha, cb.pif, cb.dimt
 
 === AUX PITOT (light) ===
 ID: praux
 TEXT: This probe is not being heated.
+LOGIC: It measures heater current, not temperature. Light on means no current: switch OFF, no power, breaker out or broken heater.
+COMPUTERS: None. A current sensor turns it on.
+BREAKERS: cb.haux, cb.pif, cb.dimt
 
 === L VALVE OPEN (wing) (light) ===
 ID: wvL
 TEXT: Bright: valve in transit or in disagreement with the switch. Dim: valve open. Out: valve closed.
+LOGIC: It compares the switch with the valve of this wing. On the ground it can go bright by itself with the switch ON: the overheat or thrust protection has closed the valve. One light bright and the other dim means unequal heat between the wings.
+COMPUTERS: unit.p511
+BREAKERS: cb.wai, cb.aic1, cb.dimt
 
 === R VALVE OPEN (wing) (light) ===
 ID: wvR
 TEXT: Bright: valve in transit or in disagreement with the switch. Dim: valve open. Out: valve closed.
+LOGIC: It compares the switch with the valve of this wing. On the ground it can go bright by itself with the switch ON: the overheat or thrust protection has closed the valve. One light bright and the other dim means unequal heat between the wings.
+COMPUTERS: unit.p511
+BREAKERS: cb.wai, cb.aic1, cb.dimt
 
 === COWL VALVE OPEN 1 (light) ===
 ID: cv1
 TEXT: Bright: valve in transit or in disagreement with the switch. Dim: valve open. Out: valve closed.
+LOGIC: It compares the switch with the valve. Bright for a moment is normal. If it stays bright with the switch ON, the valve has not opened: that engine has no protection and you should avoid icing.
+COMPUTERS: unit.p511
+BREAKERS: cb.cow1, cb.aic1, cb.dimt
 
 === COWL ANTI-ICE 1 (light) ===
 ID: cowl1
 TEXT: Overpressure in the duct downstream of the cowl anti-ice valve.
+LOGIC: A pressure switch after the valve turns it on above about 65 psi. It means that the valve is not limiting the pressure, not that the cowl is cold. Reducing thrust lowers the pressure.
+COMPUTERS: unit.p511
+BREAKERS: cb.cow1, cb.aic1, cb.dimt
 
 === COWL VALVE OPEN 2 (light) ===
 ID: cv2
 TEXT: Bright: valve in transit or in disagreement with the switch. Dim: valve open. Out: valve closed.
+LOGIC: It compares the switch with the valve. Bright for a moment is normal. If it stays bright with the switch ON, the valve has not opened: that engine has no protection and you should avoid icing.
+COMPUTERS: unit.p511
+BREAKERS: cb.cow2, cb.aic2, cb.dimt
 
 === COWL ANTI-ICE 2 (light) ===
 ID: cowl2
 TEXT: Overpressure in the duct downstream of the cowl anti-ice valve.
+LOGIC: A pressure switch after the valve turns it on above about 65 psi. It means that the valve is not limiting the pressure, not that the cowl is cold. Reducing thrust lowers the pressure.
+COMPUTERS: unit.p511
+BREAKERS: cb.cow2, cb.aic2, cb.dimt
 
 
 # ------------------------------------------------------------------
@@ -728,50 +1130,80 @@ TEXT: Overpressure in the duct downstream of the cowl anti-ice valve.
 === HYD PUMP ENG 1 ===
 ID: hydeng1
 TEXT: Engine-driven pump for system A. The main source of pressure in flight.
+LOGIC: The engine turns this pump all the time, and the switch cannot stop it. OFF energizes a solenoid that blocks the output. Without electricity the solenoid is released and the pump gives pressure, so a power failure never takes it away. Fire switch 1 also cuts its fluid.
   * OFF: Energizes the blocking valve, so pump output is blocked. The pump still turns with the engine.
   * ON: Normal position. Also left ON at shutdown to extend solenoid life.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.dep1, cb.hyd1
 
 === HYD PUMP ELEC 1 ===
 ID: hydelec1
 TEXT: Electric motor-driven pump for system B. Note the crossover: ELEC 2 belongs to system A and ELEC 1 to system B.
+LOGIC: The numbers cross on purpose. The electric pump of system B takes its power from transfer bus 1, which engine 1 normally feeds, so one engine failure leaves each system with one pump. The fluid is cooled in the fuel of main tank 2, so that tank needs enough fuel on the ground.
   * OFF: Pump motor off.
   * ON: Pump motor powered.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.epb, cb.epbc
 
 === HYD PUMP ENG 2 ===
 ID: hydeng2
 TEXT: Engine-driven pump for system B. The main source of pressure in flight.
+LOGIC: The engine turns this pump all the time, and the switch cannot stop it. OFF energizes a solenoid that blocks the output. Without electricity the solenoid is released and the pump gives pressure, so a power failure never takes it away. Fire switch 2 also cuts its fluid.
   * OFF: Energizes the blocking valve, so pump output is blocked. The pump still turns with the engine.
   * ON: Normal position. Also left ON at shutdown to extend solenoid life.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.dep2, cb.hyd2
 
 === HYD PUMP ELEC 2 ===
 ID: hydelec2
 TEXT: Electric motor-driven pump for system A. Note the crossover: ELEC 2 belongs to system A and ELEC 1 to system B.
+LOGIC: The numbers cross on purpose. The electric pump of system A takes its power from transfer bus 2, which engine 2 normally feeds, so one engine failure leaves each system with one pump. The fluid is cooled in the fuel of main tank 1, so that tank needs enough fuel on the ground.
   * OFF: Pump motor off.
   * ON: Pump motor powered.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.epa, cb.epac
 
 === LOW PRESSURE ENG 1 (light) ===
 ID: hleng1
 TEXT: Engine-driven pump output pressure is low.
+LOGIC: A pressure switch at the pump turns it on below about 1,300 psi. It is before the point where the two pumps of system A join, so it is about this pump only: system A can still have full pressure from the electric pump. Pulling fire switch 1 cancels it.
+COMPUTERS: None. A pressure switch turns it on.
+BREAKERS: cb.dep1, cb.dimt
 
 === LOW PRESSURE ELEC 1 (light) ===
 ID: hlelec1
 TEXT: Electric pump output pressure is low.
+LOGIC: A pressure switch at the pump turns it on below about 1,300 psi. It is about this pump only: system B can still have full pressure from the engine pump. With transfer bus 1 off, it comes on with the switch ON.
+COMPUTERS: None. A pressure switch turns it on.
+BREAKERS: cb.epb, cb.epbc, cb.dimt
 
 === OVERHEAT ELEC 1 (light) ===
 ID: hoelec1
 TEXT: The electric pump, or the fluid that cools and lubricates it, has overheated.
+LOGIC: Heat is measured in two places: in the motor and in the fluid that returns from it, a little above 100 °C. The pump does not always stop by itself, so the light is a request to switch it OFF. Some airplanes cut its power automatically.
+COMPUTERS: None. Temperature switches turn it on.
+BREAKERS: cb.epbc, cb.dimt
 
 === LOW PRESSURE ENG 2 (light) ===
 ID: hleng2
 TEXT: Engine-driven pump output pressure is low.
+LOGIC: A pressure switch at the pump turns it on below about 1,300 psi. It is before the point where the two pumps of system B join, so it is about this pump only: system B can still have full pressure from the electric pump. Pulling fire switch 2 cancels it.
+COMPUTERS: None. A pressure switch turns it on.
+BREAKERS: cb.dep2, cb.dimt
 
 === LOW PRESSURE ELEC 2 (light) ===
 ID: hlelec2
 TEXT: Electric pump output pressure is low.
+LOGIC: A pressure switch at the pump turns it on below about 1,300 psi. It is about this pump only: system A can still have full pressure from the engine pump. With transfer bus 2 off, it comes on with the switch ON.
+COMPUTERS: None. A pressure switch turns it on.
+BREAKERS: cb.epa, cb.epac, cb.dimt
 
 === OVERHEAT ELEC 2 (light) ===
 ID: hoelec2
 TEXT: The electric pump, or the fluid that cools and lubricates it, has overheated.
+LOGIC: Heat is measured in two places: in the motor and in the fluid that returns from it, a little above 100 °C. The pump does not always stop by itself, so the light is a request to switch it OFF. Some airplanes cut its power automatically.
+COMPUTERS: None. Temperature switches turn it on.
+BREAKERS: cb.epac, cb.dimt
 
 
 # ------------------------------------------------------------------
@@ -781,46 +1213,79 @@ TEXT: The electric pump, or the fluid that cools and lubricates it, has overheat
 === FWD ENTRY (light) ===
 ID: dfe
 TEXT: The related door is unlocked or not fully closed.
+LOGIC: A proximity sensor at the door tells the PSEU if it is closed and locked. The PSEU also uses it for the overwing exits: with at least 3 of the 4 entry and service doors closed, it can lock them for flight.
+COMPUTERS: unit.pseu
+BREAKERS: cb.ps1, cb.ps2, cb.dimt
 
 === AFT ENTRY (light) ===
 ID: dae
 TEXT: The related door is unlocked or not fully closed.
+LOGIC: A proximity sensor at the door tells the PSEU if it is closed and locked. The PSEU also uses it for the overwing exits: with at least 3 of the 4 entry and service doors closed, it can lock them for flight.
+COMPUTERS: unit.pseu
+BREAKERS: cb.ps1, cb.ps2, cb.dimt
 
 === FWD SERVICE (light) ===
 ID: dfs
 TEXT: The related door is unlocked or not fully closed.
+LOGIC: A proximity sensor at the door tells the PSEU if it is closed and locked. The PSEU also uses it for the overwing exits: with at least 3 of the 4 entry and service doors closed, it can lock them for flight.
+COMPUTERS: unit.pseu
+BREAKERS: cb.ps1, cb.ps2, cb.dimt
 
 === AFT SERVICE (light) ===
 ID: das
 TEXT: The related door is unlocked or not fully closed.
+LOGIC: A proximity sensor at the door tells the PSEU if it is closed and locked. The PSEU also uses it for the overwing exits: with at least 3 of the 4 entry and service doors closed, it can lock them for flight.
+COMPUTERS: unit.pseu
+BREAKERS: cb.ps1, cb.ps2, cb.dimt
 
 === FWD CARGO (light) ===
 ID: dfc
 TEXT: The related door is unlocked or not fully closed.
+LOGIC: The cargo doors open inwards, so cabin pressure holds them closed. A sensor tells the PSEU that the door is not latched. If it appears in flight with normal pressure, a bad sensor is more likely than an open door.
+COMPUTERS: unit.pseu
+BREAKERS: cb.ps1, cb.ps2, cb.dimt
 
 === AFT CARGO (light) ===
 ID: dac
 TEXT: The related door is unlocked or not fully closed.
+LOGIC: The cargo doors open inwards, so cabin pressure holds them closed. A sensor tells the PSEU that the door is not latched. If it appears in flight with normal pressure, a bad sensor is more likely than an open door.
+COMPUTERS: unit.pseu
+BREAKERS: cb.ps1, cb.ps2, cb.dimt
 
 === EQUIP (light) ===
 ID: deq
 TEXT: The related door is unlocked or not fully closed.
+LOGIC: One light covers two doors under the fuselage, one ahead of the nose gear and one behind it. The light does not say which. The flight deck cannot see them, so this is the only warning.
+COMPUTERS: unit.pseu
+BREAKERS: cb.ps1, cb.ps2, cb.dimt
 
 === LEFT FWD OVERWING (light) ===
 ID: dlfo
 TEXT: The overwing exit is not closed and locked, or its flight lock is not engaged when it should be.
+LOGIC: These exits open outwards, so a solenoid locks them for flight. The PSEU commands the lock with 3 of the 4 entry and service doors closed, plus one of these: an engine running, airplane in the air, or both thrust levers advanced. If DC power is lost the lock opens, so that people can always get out.
+COMPUTERS: unit.pseu
+BREAKERS: cb.ps1, cb.ps2, cb.owl, cb.dimt
 
 === RIGHT FWD OVERWING (light) ===
 ID: drfo
 TEXT: The overwing exit is not closed and locked, or its flight lock is not engaged when it should be.
+LOGIC: These exits open outwards, so a solenoid locks them for flight. The PSEU commands the lock with 3 of the 4 entry and service doors closed, plus one of these: an engine running, airplane in the air, or both thrust levers advanced. If DC power is lost the lock opens, so that people can always get out.
+COMPUTERS: unit.pseu
+BREAKERS: cb.ps1, cb.ps2, cb.owr, cb.dimt
 
 === LEFT AFT OVERWING (light) ===
 ID: dlao
 TEXT: The overwing exit is not closed and locked, or its flight lock is not engaged when it should be.
+LOGIC: These exits open outwards, so a solenoid locks them for flight. The PSEU commands the lock with 3 of the 4 entry and service doors closed, plus one of these: an engine running, airplane in the air, or both thrust levers advanced. If DC power is lost the lock opens, so that people can always get out.
+COMPUTERS: unit.pseu
+BREAKERS: cb.ps1, cb.ps2, cb.owl, cb.dimt
 
 === RIGHT AFT OVERWING (light) ===
 ID: drao
 TEXT: The overwing exit is not closed and locked, or its flight lock is not engaged when it should be.
+LOGIC: These exits open outwards, so a solenoid locks them for flight. The PSEU commands the lock with 3 of the 4 entry and service doors closed, plus one of these: an engine running, airplane in the air, or both thrust levers advanced. If DC power is lost the lock opens, so that people can always get out.
+COMPUTERS: unit.pseu
+BREAKERS: cb.ps1, cb.ps2, cb.owr, cb.dimt
 
 
 # ------------------------------------------------------------------
@@ -830,20 +1295,29 @@ TEXT: The overwing exit is not closed and locked, or its flight lock is not enga
 === CVR TEST ===
 ID: cvrtest
 TEXT: Tests the cockpit voice recorder channels.
+LOGIC: It sends a signal through every channel and reads it back. The status light or the needle confirms all channels together. With a headset in the panel jack you can hear the test tone.
   * OUT: Released.
   * PUSH: Runs the self-test.
+COMPUTERS: unit.cvr, unit.reu
+BREAKERS: cb.cvr, cb.cvrr
 
 === CVR ERASE ===
 ID: cvrerase
 TEXT: Erases the recording. Works only on the ground with the parking brake set.
+LOGIC: Two conditions protect the recording: the airplane is on the ground and the parking brake is set. In flight the button does nothing.
   * OUT: Released.
   * PUSH: Hold for 2 seconds to erase.
+COMPUTERS: unit.cvr
+BREAKERS: cb.cvr, cb.cvrr
 
 === VOICE RECORDER ===
 ID: voice
 TEXT: Controls power to the cockpit voice recorder.
+LOGIC: AUTO uses engine running as the signal, so a normal flight needs no action. ON is for recording the first checklists, before the engines run. At the first engine start the switch moves to AUTO by itself.
   * AUTO: The recorder is powered automatically from first engine start until 5 minutes after the last engine shutdown.
   * ON: The recorder is powered at once until the first engine start; the switch then trips to AUTO.
+COMPUTERS: unit.cvr
+BREAKERS: cb.cvr, cb.cvrr
 
 
 # ------------------------------------------------------------------
@@ -853,6 +1327,7 @@ TEXT: Controls power to the cockpit voice recorder.
 === AIR TEMP source ===
 ID: airtemp
 TEXT: Selects what the AIR TEMP gauge shows.
+LOGIC: Use SUPPLY to see what the system is sending and PASS CAB to see the result. A hot supply duct with a cold cabin means that the zone is still warming up. PACK shows the air leaving each pack.
   * SUPPLY CONT: Flight deck supply duct.
   * SUPPLY FWD: Forward cabin supply duct.
   * SUPPLY AFT: Aft cabin supply duct.
@@ -860,155 +1335,242 @@ TEXT: Selects what the AIR TEMP gauge shows.
   * PASS CAB AFT: Aft cabin temperature.
   * PACK R: Right pack temperature.
   * PACK L: Left pack temperature.
+COMPUTERS: None. The sensors are wired to the gauge.
+BREAKERS: cb.tind
 
 === TRIM AIR ===
 ID: trim
 TEXT: Controls the trim air pressure regulating and shutoff valve, which adds hot air for zone temperature control.
+LOGIC: The packs cool all the air to what the coldest zone needs. Trim air then adds hot bleed air to the other zones. With it OFF, the left pack follows the flight deck and the right pack follows the average of the two cabin zones.
   * OFF: Trim air valve closed.
   * ON: Trim air valve open.
+COMPUTERS: unit.pzl, unit.pzr
+BREAKERS: cb.trim
 
 === TEMP CONT CAB ===
 ID: tcont
 TEXT: Sets the temperature for the CONT CAB zone.
+LOGIC: You select a temperature, about 18 to 30 °C, not a valve position. The right controller is the primary one for the flight deck and the left one is its backup. With all three selectors OFF, the left pack holds about 24 °C and the right pack about 18 °C.
   * OFF: Closes the zone trim air valve.
   * COOL: Cooler target.
   * AUTO: Automatic control, about 24 °C at the middle.
   * WARM: Warmer target.
+COMPUTERS: unit.pzr, unit.pzl
+BREAKERS: cb.zvcont, cb.trim
 
 === TEMP FWD CAB ===
 ID: tfwd
 TEXT: Sets the temperature for the FWD CAB zone.
+LOGIC: You select a temperature, about 18 to 30 °C, not a valve position. The right controller looks after this zone. With all three selectors OFF, the left pack holds about 24 °C and the right pack about 18 °C.
   * OFF: Closes the zone trim air valve.
   * COOL: Cooler target.
   * AUTO: Automatic control, about 24 °C at the middle.
   * WARM: Warmer target.
+COMPUTERS: unit.pzr
+BREAKERS: cb.zvfwd, cb.trim
 
 === TEMP AFT CAB ===
 ID: taft
 TEXT: Sets the temperature for the AFT CAB zone.
+LOGIC: You select a temperature, about 18 to 30 °C, not a valve position. The left controller looks after this zone. With all three selectors OFF, the left pack holds about 24 °C and the right pack about 18 °C.
   * OFF: Closes the zone trim air valve.
   * COOL: Cooler target.
   * AUTO: Automatic control, about 24 °C at the middle.
   * WARM: Warmer target.
+COMPUTERS: unit.pzl
+BREAKERS: cb.zvaft, cb.trim
 
 === RECIRC FAN L ===
 ID: recircL
 TEXT: Recirculation fan. It reuses cabin air and reduces bleed air demand.
+LOGIC: Reused cabin air saves bleed air and fuel. When a pack goes to high flow the system already has enough fresh air, so the fans can stop: both with two packs at HIGH in flight, and this left one with just one pack at HIGH. On the ground it stops with both packs at HIGH.
   * OFF: Fan off.
   * AUTO: The fan runs automatically according to pack operation.
+COMPUTERS: unit.acau
+BREAKERS: cb.rfL, cb.rcL
 
 === PACK L ===
 ID: packL
 TEXT: Left air conditioning pack.
+LOGIC: The left pack normally uses bleed air from engine 1. If the other pack stops, this one goes to high flow by itself, but not on the ground or with flaps out, to keep thrust available. One pack alone can hold cabin pressure.
   * OFF: Pack off.
   * AUTO: Low flow with both packs running; high flow with one pack in flight with flaps up, or one pack supplied by the APU.
   * HIGH: High flow. Maximum flow on the ground with APU bleed ON.
+COMPUTERS: unit.pzl, unit.pzr, unit.acau
+BREAKERS: cb.pkvL, cb.pkdL, cb.pkaL, cb.ramL, cb.ramcL
 
 === RECIRC FAN R ===
 ID: recircR
 TEXT: Recirculation fan. It reuses cabin air and reduces bleed air demand.
+LOGIC: Reused cabin air saves bleed air and fuel. When a pack goes to high flow the system already has enough fresh air, so the fans can stop: both with two packs at HIGH in flight. On the ground this right fan keeps running.
   * OFF: Fan off.
   * AUTO: The fan runs automatically according to pack operation.
+COMPUTERS: unit.acau
+BREAKERS: cb.rfR, cb.rcR
 
 === PACK R ===
 ID: packR
 TEXT: Right air conditioning pack.
+LOGIC: The right pack normally uses bleed air from engine 2. If the other pack stops, this one goes to high flow by itself, but not on the ground or with flaps out, to keep thrust available. One pack alone can hold cabin pressure.
   * OFF: Pack off.
   * AUTO: Low flow with both packs running; high flow with one pack in flight with flaps up, or one pack supplied by the APU.
   * HIGH: High flow. Maximum flow on the ground with APU bleed ON.
+COMPUTERS: unit.pzr, unit.pzl, unit.acau
+BREAKERS: cb.pkvR, cb.pkdR, cb.pkaR, cb.ramR, cb.ramcR
 
 === ISOLATION VALVE ===
 ID: isol
 TEXT: Connects or isolates the left and right bleed air ducts.
+LOGIC: In AUTO the valve looks only at four switches: both engine BLEEDs and both PACKs. If any is OFF it opens, so the good side can feed the other. The APU BLEED switch does not count. That is why, to start engine 2 with the APU, a pack must be OFF or the valve OPEN. It uses AC power and stays where it is if that power is lost.
   * CLOSE: Valve closed.
   * AUTO: Closed if both engine BLEED switches are ON and both PACK switches are AUTO or HIGH. Open if any of them is OFF.
   * OPEN: Valve open.
+COMPUTERS: unit.acau
+BREAKERS: cb.isol
 
 === BLEED 1 ===
 ID: bleed1
 TEXT: Engine 1 bleed air valve.
+LOGIC: The switch arms the valve, and the engine pressure opens it. With the engine stopped the valve is closed even at ON. It also closes by itself for high temperature, high pressure, fire switch 1 or engine start.
   * OFF: Valve closed.
   * ON: Valve opens when the engine is running and duct pressure allows.
+COMPUTERS: unit.acau
+BREAKERS: cb.blL, cb.xdL
 
 === BLEED 2 ===
 ID: bleed2
 TEXT: Engine 2 bleed air valve.
+LOGIC: The switch arms the valve, and the engine pressure opens it. With the engine stopped the valve is closed even at ON. It also closes by itself for high temperature, high pressure, fire switch 2 or engine start.
   * OFF: Valve closed.
   * ON: Valve opens when the engine is running and duct pressure allows.
+COMPUTERS: unit.acau
+BREAKERS: cb.blR, cb.xdR
 
 === APU BLEED ===
 ID: apubleed
 TEXT: Connects APU bleed air to the left duct. It is the usual air source for engine start.
+LOGIC: The ECU opens the valve only with the APU running at speed, and closes it to protect the APU temperature. APU air enters the left duct. To reach the right side it must pass through the isolation valve. In flight it is a backup only up to about 17,000 ft.
   * OFF: APU bleed valve closed.
   * ON: Valve open when the APU is running.
+COMPUTERS: unit.apuecu
+BREAKERS: cb.apu
+NOTE: The lists have no separate breaker for the APU bleed valve. This one powers the ECU that controls it.
 
 === TRIP RESET ===
 ID: tripreset
 TEXT: Resets BLEED TRIP OFF, PACK and ZONE TEMP lights once the fault has gone.
+LOGIC: It clears the memory of the trip, not the fault. If the part is still too hot, the light stays or comes back. It works on BLEED TRIP OFF, PACK and ZONE TEMP. It does nothing for WING-BODY OVERHEAT.
   * OUT: Released.
   * PUSH: Resets the lights and reopens the related valves.
+COMPUTERS: unit.acau, unit.pzl, unit.pzr
+BREAKERS: cb.ovhL, cb.ovhR, cb.zocont, cb.zofwd, cb.zoaft
 
 === OVHT TEST ===
 ID: ovhttest
 TEXT: Tests the wing-body overheat detector loops.
+LOGIC: It makes the detector wires look hot. Hold it for at least 5 seconds and both lights should come on. It proves the wires and the module, left and right, with one button.
   * OUT: Released.
   * PUSH: Both WING-BODY OVERHEAT lights come on.
+COMPUTERS: unit.ovht
+BREAKERS: cb.wb
 
 === AIR TEMP ===
 ID: gair
 TEXT: Temperature at the source chosen with the AIR TEMP selector. This needle does not move in this trainer.
+LOGIC: This gauge has its own sensors, separate from the ones used by the temperature controllers. It can show a fault that the controllers do not see.
+COMPUTERS: None. The sensors are wired to the gauge.
+BREAKERS: cb.tind
 
 === DUCT PRESSURE ===
 ID: gduct
 TEXT: Bleed air pressure in the left (L) and right (R) ducts, in psi.
+LOGIC: Two needles, one sensor in each duct. Needles apart are normal with the isolation valve closed. Needles together mean that the ducts are joined. Before an engine start, this is where you confirm that there is enough air.
+COMPUTERS: None. The sensors are wired to the gauge.
+BREAKERS: cb.bpi, cb.xdL, cb.xdR
 
 === ZONE TEMP CONT CAB (light) ===
 ID: zcont
 TEXT: Supply duct overheat, or failure of both primary and standby flight deck temperature control.
+LOGIC: When the duct gets too hot the trim valve of this zone closes by itself. After it cools, TRIP RESET opens it again. This zone has a second reason, loss of both controllers, because it is the only one with a backup.
+COMPUTERS: unit.pzr, unit.pzl
+BREAKERS: cb.zocont, cb.zvcont, cb.dimt
 
 === ZONE TEMP FWD CAB (light) ===
 ID: zfwd
 TEXT: Supply duct overheat in this zone.
+LOGIC: When the duct gets too hot the trim valve of this zone closes by itself. After it cools, TRIP RESET opens it again. If it comes back after the reset, select a cooler temperature or turn TRIM AIR off.
+COMPUTERS: unit.pzr
+BREAKERS: cb.zofwd, cb.zvfwd, cb.dimt
 
 === ZONE TEMP AFT CAB (light) ===
 ID: zaft
 TEXT: Supply duct overheat in this zone.
+LOGIC: When the duct gets too hot the trim valve of this zone closes by itself. After it cools, TRIP RESET opens it again. If it comes back after the reset, select a cooler temperature or turn TRIM AIR off.
+COMPUTERS: unit.pzl
+BREAKERS: cb.zoaft, cb.zvaft, cb.dimt
 
 === RAM DOOR FULL OPEN L (light) ===
 ID: ramL
 TEXT: The ram air door is fully open. Normal on the ground and in slow flight with flaps extended.
+LOGIC: The ram air door gives outside air to cool the pack. On the ground or slow with flaps out there is little air, so the door opens fully. In cruise it closes partly to reduce drag, and the light goes out.
+COMPUTERS: unit.pzl
+BREAKERS: cb.ramL, cb.ramcL, cb.dimt
 
 === PACK L (light) ===
 ID: packlL
 TEXT: Pack trip from overheat, or failure of both primary and standby pack control. Fix the cause, then press TRIP RESET.
+LOGIC: Two different reasons. An overheat closes the pack valve. A failure of both of its controls, primary and standby, turns on the same light but the pack keeps running without control. With one control lost, the light appears only on recall.
+COMPUTERS: unit.pzl, unit.pzr, unit.acau
+BREAKERS: cb.pkvL, cb.pkdL, cb.pkaL, cb.ovhL, cb.tclL, cb.dimt
 
 === WING-BODY OVERHEAT L (light) ===
 ID: wboL
 TEXT: Overheat from a bleed duct leak on the left side, the keel beam or the APU duct.
+LOGIC: Two wires along the ducts change when they get hot. The module turns on the light but closes nothing: the crew must isolate the duct. TRIP RESET does not clear it. It goes out when the area cools. The left light also covers the APU duct and the keel beam, so with the left side isolated the APU bleed can still be the source.
+COMPUTERS: unit.ovht
+BREAKERS: cb.wb, cb.dimt
 
 === RAM DOOR FULL OPEN R (light) ===
 ID: ramR
 TEXT: The ram air door is fully open. Normal on the ground and in slow flight with flaps extended.
+LOGIC: The ram air door gives outside air to cool the pack. On the ground or slow with flaps out there is little air, so the door opens fully. In cruise it closes partly to reduce drag, and the light goes out.
+COMPUTERS: unit.pzr
+BREAKERS: cb.ramR, cb.ramcR, cb.dimt
 
 === PACK R (light) ===
 ID: packlR
 TEXT: Pack trip from overheat, or failure of both primary and standby pack control. Fix the cause, then press TRIP RESET.
+LOGIC: Two different reasons. An overheat closes the pack valve. A failure of both of its controls, primary and standby, turns on the same light but the pack keeps running without control. With one control lost, the light appears only on recall.
+COMPUTERS: unit.pzr, unit.pzl, unit.acau
+BREAKERS: cb.pkvR, cb.pkdR, cb.pkaR, cb.ovhR, cb.tclR, cb.dimt
 
 === WING-BODY OVERHEAT R (light) ===
 ID: wboR
 TEXT: Overheat from a bleed duct leak on the right side.
+LOGIC: Two wires along the ducts change when they get hot. The module turns on the light but closes nothing: the crew must isolate the duct. TRIP RESET does not clear it. It goes out when the area cools.
+COMPUTERS: unit.ovht
+BREAKERS: cb.wb, cb.dimt
 
 === BLEED TRIP OFF 1 (light) ===
 ID: trip1
 TEXT: Engine bleed overheat or overpressure. The bleed valve closes by itself. Fix the cause, then press TRIP RESET.
+LOGIC: Sensors before the valve turn it on at about 254 °C or 220 psi. The valve closes and stays closed until you press TRIP RESET, so it cannot open and close repeatedly. A high load on one side, such as wing anti-ice with one bleed, is a common reason.
+COMPUTERS: unit.acau
+BREAKERS: cb.blL, cb.ovhL, cb.xdL, cb.dimt
 
 === BLEED TRIP OFF 2 (light) ===
 ID: trip2
 TEXT: Engine bleed overheat or overpressure. The bleed valve closes by itself. Fix the cause, then press TRIP RESET.
+LOGIC: Sensors before the valve turn it on at about 254 °C or 220 psi. The valve closes and stays closed until you press TRIP RESET, so it cannot open and close repeatedly. A high load on one side, such as wing anti-ice with one bleed, is a common reason.
+COMPUTERS: unit.acau
+BREAKERS: cb.blR, cb.ovhR, cb.xdR, cb.dimt
 
 === DUAL BLEED (light) ===
 ID: dual
 TEXT: The APU bleed valve is open and an engine bleed could backpressure the APU: BLEED 1 is ON, or BLEED 2 is ON with the isolation valve open. Thrust must stay at idle.
+LOGIC: It looks at switch and valve positions, not at real pressure. Engine air is stronger than APU air and could push back into the APU. It is normal during an engine start with the APU. Keep thrust at idle and switch APU BLEED off afterwards.
+COMPUTERS: unit.apuecu
+BREAKERS: cb.apu, cb.dimt
 
 
 # ------------------------------------------------------------------
@@ -1018,58 +1580,94 @@ TEXT: The APU bleed valve is open and an engine bleed could backpressure the APU
 === PRESSURIZATION MODE ===
 ID: pmode
 TEXT: Selects how the outflow valve is controlled.
+LOGIC: There are two equal controllers and each one has its own motor on the outflow valve. They change roles after every landing. If the active one fails, the other takes over without any action. MAN uses a third motor, fed by the battery side, so it works even with both controllers lost.
   * AUTO: Automatic control by the active controller.
   * ALTN: Automatic control by the alternate controller.
   * MAN: Manual control with the outflow valve switch. Both automatic controllers are bypassed.
+COMPUTERS: unit.cpc1, unit.cpc2
+BREAKERS: cb.pr1, cb.pr2, cb.prm, cb.pri, cb.prl
 
 === OUTFLOW VALVE ===
 ID: outflow
 TEXT: Moves the outflow valve with the mode selector at MAN. Spring-loaded to center.
+LOGIC: It works only at MAN. You control the valve, and the valve controls how much air leaves: the cabin answers late, so make small movements. Full travel takes up to about 20 seconds. Before landing the valve must be open, so that there is no pressure left.
   * CLOSE: Closes the valve, so cabin altitude goes down.
   * NEUTRAL: Valve stays where it is.
   * OPEN: Opens the valve, so cabin altitude goes up.
+COMPUTERS: None at MAN. Both controllers are bypassed.
+BREAKERS: cb.prm, cb.pri
 
 === FLT ALT ===
 ID: fltalt
 TEXT: Sets the planned cruise altitude, from -1,000 to 42,000 ft in 500 ft steps. Shown in the window above the knob.
+LOGIC: The controller uses it to plan the climb of the cabin and the final pressure difference. If you cruise much higher than this value, the cabin reaches its limits. If you descend before reaching it, the system thinks that you are returning and shows OFF SCHED DESCENT.
+COMPUTERS: unit.cpc1, unit.cpc2
+BREAKERS: cb.pr1, cb.pr2, cb.prl
 
 === LAND ALT ===
 ID: landalt
 TEXT: Sets the landing field altitude, from -1,000 to 14,000 ft in 50 ft steps. Shown in the window above the knob.
+LOGIC: The controller brings the cabin to slightly below this altitude, so the airplane lands with a little pressure and then opens the valve smoothly. A value too high leaves the cabin unpressurized early. A value too low leaves pressure at landing.
+COMPUTERS: unit.cpc1, unit.cpc2
+BREAKERS: cb.pr1, cb.pr2, cb.prl
 
 === ALT HORN CUTOUT ===
 ID: horn
 TEXT: Silences the intermittent cabin altitude warning horn, which sounds above 10,000 ft cabin altitude.
+LOGIC: The horn starts with its own pressure switch at about 10,000 ft cabin altitude, not with the controllers, so it also works if both have failed. Its sound is the same as the takeoff configuration warning. On the ground it is configuration, in flight it is the cabin: put the oxygen masks on first.
   * OUT: Released.
   * PUSH: Silences the horn.
+COMPUTERS: unit.aural
+BREAKERS: cb.aural
 
 === CABIN ALT / DIFF PRESS ===
 ID: gcabin
 TEXT: Inner scale: cabin altitude in thousands of feet. Outer scale: difference between cabin and outside pressure, in psi. The needles do not move in this trainer.
+LOGIC: In cruise the cabin is at about 8,000 ft or lower, with a difference near 8.35 psi. Relief valves open by themselves at about 9 psi if everything else fails. Read both scales together: high difference with low cabin altitude is normal at high level.
+COMPUTERS: None. It is a direct reading gauge.
+BREAKERS: Not identified in the public lists.
 
 === CABIN CLIMB ===
 ID: gclimb
 TEXT: Rate of change of cabin altitude, in thousands of feet per minute. This needle does not move in this trainer.
+LOGIC: This gauge shows the result first. The automatic system keeps it smooth. In MAN, watch this needle while you move the valve.
+COMPUTERS: None. It is a direct reading gauge.
+BREAKERS: Not identified in the public lists.
 
 === OUTFLOW VALVE position ===
 ID: gvalve
 TEXT: Shows how far open the outflow valve is. It works in every mode. This needle does not move in this trainer.
+LOGIC: A sensor in the valve gives the position. On the ground it is fully open. In cruise it is almost closed. In MAN it confirms that the valve is really moving.
+COMPUTERS: None. The sensor in the valve is wired to the gauge.
+BREAKERS: cb.pri
 
 === AUTO FAIL (light) ===
 ID: autofail
 TEXT: Automatic pressurization failure. With ALTN also on: one controller has failed and the other has taken over. Alone: both have failed.
+LOGIC: The active controller is rejected for a fault, loss of DC power, a difference above about 8.75 psi, a cabin change faster than about 2,000 ft per minute, or a cabin above about 15,800 ft. With ALTN also on, the other controller is working. Alone, go to MAN.
+COMPUTERS: unit.cpc1, unit.cpc2
+BREAKERS: cb.pr1, cb.pr2, cb.dimt
 
 === OFF SCHED DESCENT (light) ===
 ID: offsched
 TEXT: The airplane descended before reaching the cruise altitude set in FLT ALT.
+LOGIC: The controller then programs a landing at the departure airport, which is right if you are returning. If you are not, set FLT ALT to the real altitude: the light goes out and the normal program continues.
+COMPUTERS: unit.cpc1, unit.cpc2
+BREAKERS: cb.pr1, cb.pr2, cb.dimt
 
 === ALTN (light) ===
 ID: altn
 TEXT: The system is working in alternate automatic mode.
+LOGIC: Green means that the backup controller is working correctly. You can choose it with the selector, or it comes on by itself together with AUTO FAIL. Moving the selector to ALTN turns AUTO FAIL off.
+COMPUTERS: unit.cpc1, unit.cpc2
+BREAKERS: cb.pr1, cb.pr2, cb.dimt
 
 === MANUAL (light) ===
 ID: manual
 TEXT: The system is working in manual mode.
+LOGIC: It follows the selector. It reminds you that nothing is controlling the cabin except your hand on the OUTFLOW VALVE switch.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.prm, cb.dimt
 
 
 # ------------------------------------------------------------------
@@ -1079,100 +1677,1426 @@ TEXT: The system is working in manual mode.
 === LANDING RETRACTABLE L ===
 ID: ldgretL
 TEXT: Left retractable landing light.
+LOGIC: The motor and the lamp are separate. EXTEND brings the light out without turning it on, and it shines forward in any position of the flaps. It can be extended at any speed, but it makes noise and drag.
   * RETRACT: Retracted, off.
   * EXTEND: Extended, off.
   * ON: Extended and on.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.rlL
+NOTE: Late airplanes do not have retractable landing lights.
 
 === LANDING RETRACTABLE R ===
 ID: ldgretR
 TEXT: Right retractable landing light.
+LOGIC: The motor and the lamp are separate. EXTEND brings the light out without turning it on, and it shines forward in any position of the flaps. It can be extended at any speed, but it makes noise and drag.
   * RETRACT: Retracted, off.
   * EXTEND: Extended, off.
   * ON: Extended and on.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.rlR
+NOTE: Late airplanes do not have retractable landing lights.
 
 === LANDING FIXED L ===
 ID: ldgL
 TEXT: Left fixed landing light, in the wing root.
+LOGIC: Each light has its own breaker, and the left one does not depend on the other. They are also used in flight at low altitude, so that other airplanes and birds can see you.
   * OFF: Light off.
   * ON: Light on.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.flL
 
 === LANDING FIXED R ===
 ID: ldgR
 TEXT: Right fixed landing light, in the wing root.
+LOGIC: Each light has its own breaker, and the right one does not depend on the other. They are also used in flight at low altitude, so that other airplanes and birds can see you.
   * OFF: Light off.
   * ON: Light on.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.flR
 
 === RUNWAY TURNOFF L ===
 ID: rwyL
 TEXT: Left runway turnoff light: lights the area to the side of the nose.
+LOGIC: It lights the left side, where the taxi light does not reach. Use it to see the edge of a turn.
   * OFF: Light off.
   * ON: Light on.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.rtL
 
 === RUNWAY TURNOFF R ===
 ID: rwyR
 TEXT: Right runway turnoff light: lights the area to the side of the nose.
+LOGIC: It lights the right side, where the taxi light does not reach. Use it to see the edge of a turn.
   * OFF: Light off.
   * ON: Light on.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.rtR
 
 === TAXI ===
 ID: taxi
 TEXT: Taxi light on the nose gear.
+LOGIC: On the nose gear it points where the wheels point. That is why it lights a turn well. Switch it off when you stop, so it does not dazzle the ground crew.
   * OFF: Light off.
   * ON: Light on.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.taxi
+NOTE: On late airplanes the taxi light is in the wing root.
 
 === LOGO ===
 ID: logo
 TEXT: Lights the airline logo on the vertical fin.
+LOGIC: It has no operational function. It helps others to see and identify the airplane on the apron.
   * OFF: Light off.
   * ON: Light on.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.logo
 
 === ANTI COLLISION ===
 ID: beacon
 TEXT: Red beacons on top and bottom of the fuselage. ON before engine start or pushback.
+LOGIC: It is a message for the ground crew: engines running or about to run, stay away. So it goes on before the start and off only when the engines have stopped.
   * OFF: Light off.
   * ON: Light on.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.red
 
 === WING ===
 ID: wing
 TEXT: Lights the wing leading edges, for ice inspection.
+LOGIC: The lamps are in the fuselage and shine back along the wing. There is no ice detector for the wing as standard, so at night this light is how you check it.
   * OFF: Light off.
   * ON: Light on.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.wing
 
 === WHEEL WELL ===
 ID: wheel
 TEXT: Lights the main and nose wheel wells.
+LOGIC: It lets you see the gear down marks from the cabin viewer at night, if the green lights are not clear. There is also a local switch in the wheel well for maintenance.
   * OFF: Light off.
   * ON: Light on.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.well
 
 === POSITION ===
 ID: position
 TEXT: Navigation lights (red left, green right, white aft) and white strobes.
+LOGIC: One switch controls two different systems. The steady colors tell others which way you are going. The strobes are for distance, and can dazzle people near you on the ground, so they are used from the runway onwards.
   * STROBE & STEADY: Position lights and wingtip and tail strobes on.
   * OFF: All off.
   * STEADY: Position lights on, strobes off.
+COMPUTERS: None. It works by direct wiring.
+BREAKERS: cb.posl, cb.posr, cb.wht
 
 === ENGINE START 1 ===
 ID: start1
 TEXT: Engine 1 starter and ignition. In this trainer, GRD starts the engine if there is bleed air in its duct (for example APU BLEED ON), with the start lever assumed at IDLE.
+LOGIC: GRD opens the start valve and closes the engine bleed valve. Nothing burns until you move the start lever to IDLE. At about 56% N2 the EEC lets the switch go back to OFF. CONT and FLT only change the ignition. At OFF the EEC can still turn on the ignition by itself if N2 drops in flight.
   * GRD: Opens the start valve. The real switch is held magnetically and releases to OFF at starter cutout.
   * OFF: Ignition normally off.
   * CONT: Selected igniters on. Used for takeoff, landing and heavy rain.
   * FLT: Both igniters on, for flight start.
+COMPUTERS: unit.eec1
+BREAKERS: cb.sv1, cb.igl1, cb.igr1, cb.run1, cb.ea1, cb.eb1
 
 === ENGINE START 2 ===
 ID: start2
 TEXT: Engine 2 starter and ignition. In this trainer, GRD starts the engine if there is bleed air in its duct (for example APU BLEED ON), with the start lever assumed at IDLE.
+LOGIC: GRD opens the start valve and closes the engine bleed valve. Nothing burns until you move the start lever to IDLE. At about 56% N2 the EEC lets the switch go back to OFF. CONT and FLT only change the ignition. At OFF the EEC can still turn on the ignition by itself if N2 drops in flight.
   * GRD: Opens the start valve. The real switch is held magnetically and releases to OFF at starter cutout.
   * OFF: Ignition normally off.
   * CONT: Selected igniters on. Used for takeoff, landing and heavy rain.
   * FLT: Both igniters on, for flight start.
+COMPUTERS: unit.eec2
+BREAKERS: cb.sv2, cb.igl2, cb.igr2, cb.run2, cb.ea2, cb.eb2
 
 === IGNITION SELECT ===
 ID: ign
 TEXT: Selects the igniters used on both engines.
+LOGIC: Each engine has two igniters. Changing between left and right every flight shows a failed one on the ground. With the start switch at FLT this selector does not matter: both are used.
   * IGN L: Left igniters.
   * BOTH: Both igniters.
   * IGN R: Right igniters.
+COMPUTERS: unit.eec1, unit.eec2
+BREAKERS: cb.igl1, cb.igr1, cb.igl2, cb.igr2
+
+
+# ------------------------------------------------------------------
+# COMPUTERS: NAME AND POSITION
+# ------------------------------------------------------------------
+
+=== FCC A, flight control computer ===
+ID: unit.fcca
+AT: E1-1 shelf, electronics compartment
+
+=== FCC B, flight control computer ===
+ID: unit.fccb
+AT: E1-4 shelf, electronics compartment
+
+=== SMYD 1, stall management yaw damper ===
+ID: unit.smyd1
+AT: E3-2 shelf, electronics compartment
+
+=== SMYD 2, stall management yaw damper ===
+ID: unit.smyd2
+AT: E3-2 shelf, electronics compartment
+
+=== FSEU, flap/slat electronics unit ===
+ID: unit.fseu
+AT: E1-1 shelf, electronics compartment
+
+=== PSEU, proximity switch electronics unit ===
+ID: unit.pseu
+AT: Forward equipment compartment, right side
+
+=== MMR 1, multi-mode receiver (ILS, GPS) ===
+ID: unit.mmr1
+AT: E1-2 shelf, electronics compartment
+
+=== MMR 2, multi-mode receiver (ILS, GPS) ===
+ID: unit.mmr2
+AT: E1-4 shelf, electronics compartment
+
+=== VOR / marker beacon receiver 1 ===
+ID: unit.vor1
+AT: E1-2 shelf, electronics compartment
+
+=== VOR / marker beacon receiver 2 ===
+ID: unit.vor2
+AT: E1-4 shelf, electronics compartment
+
+=== ADIRU, left ===
+ID: unit.adl
+AT: E5-2 shelf, electronics compartment
+
+=== ADIRU, right ===
+ID: unit.adr
+AT: E5-2 shelf, electronics compartment
+
+=== FMC 1, flight management computer ===
+ID: unit.fmc1
+AT: E5-2 shelf, electronics compartment
+
+=== FMC 2, flight management computer ===
+ID: unit.fmc2
+AT: E5-2 shelf, electronics compartment
+NOTE: Only if the second FMC is installed.
+
+=== DEU 1, display electronics unit ===
+ID: unit.deu1
+AT: Electronics compartment
+NOTE: Shelf not confirmed.
+
+=== DEU 2, display electronics unit ===
+ID: unit.deu2
+AT: Electronics compartment
+NOTE: Shelf not confirmed.
+
+=== EEC 1, electronic engine control ===
+ID: unit.eec1
+AT: Engine 1, right side of the fan case
+
+=== EEC 2, electronic engine control ===
+ID: unit.eec2
+AT: Engine 2, right side of the fan case
+
+=== Electrical meters, battery and galley power module (P5-13) ===
+ID: unit.p513
+AT: Forward overhead panel
+NOTE: This is the module that holds these switches, meters and lights. It has its own fault memory.
+
+=== SPCU, standby power control unit ===
+ID: unit.spcu
+AT: P6 panel, behind the first officer
+
+=== BPCU, bus power control unit ===
+ID: unit.bpcu
+AT: E4-2 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
+
+=== GCU 1, generator control unit ===
+ID: unit.gcu1
+AT: E2-1 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
+
+=== GCU 2, generator control unit ===
+ID: unit.gcu2
+AT: E4-2 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
+
+=== AGCU, APU generator control unit ===
+ID: unit.agcu
+AT: E2-1 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
+
+=== TRU 1, transformer rectifier ===
+ID: unit.tru1
+AT: E2-1 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
+
+=== TRU 2, transformer rectifier ===
+ID: unit.tru2
+AT: E4-2 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
+
+=== TRU 3, transformer rectifier ===
+ID: unit.tru3
+AT: E4-2 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
+
+=== Battery charger ===
+ID: unit.chg
+AT: E2-1 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
+
+=== Auxiliary battery charger ===
+ID: unit.achg
+AT: E3-3 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG. Only with the auxiliary battery.
+
+=== Static inverter ===
+ID: unit.inv
+AT: E2-2 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
+
+=== APU ECU, electronic control unit ===
+ID: unit.apuecu
+AT: E6-2 shelf, aft cargo compartment, right side
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
+
+=== SPU, APU start power unit ===
+ID: unit.spu
+AT: E2-2 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
+
+=== SCU, APU start converter unit ===
+ID: unit.scu
+AT: E2-2 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
+
+=== WHCU, window heat control unit, left side ===
+ID: unit.whLs
+AT: E2-1 or E4-2 shelf, electronics compartment
+NOTE: There are two units on each shelf. Which one is which is not confirmed.
+
+=== WHCU, window heat control unit, left forward ===
+ID: unit.whLf
+AT: E2-1 or E4-2 shelf, electronics compartment
+NOTE: There are two units on each shelf. Which one is which is not confirmed.
+
+=== WHCU, window heat control unit, right forward ===
+ID: unit.whRf
+AT: E2-1 or E4-2 shelf, electronics compartment
+NOTE: There are two units on each shelf. Which one is which is not confirmed.
+
+=== WHCU, window heat control unit, right side ===
+ID: unit.whRs
+AT: E2-1 or E4-2 shelf, electronics compartment
+NOTE: There are two units on each shelf. Which one is which is not confirmed.
+
+=== Wing and engine anti-ice module (P5-11) ===
+ID: unit.p511
+AT: Forward overhead panel
+NOTE: This is the module that holds these switches and lights. It contains the wing anti-ice ground logic.
+
+=== Pack/zone temperature controller, left ===
+ID: unit.pzl
+AT: Electronics compartment
+NOTE: Shelf not confirmed.
+
+=== Pack/zone temperature controller, right ===
+ID: unit.pzr
+AT: Electronics compartment
+NOTE: Shelf not confirmed.
+
+=== ACAU, air conditioning accessory units (left and right) ===
+ID: unit.acau
+AT: E4-1 shelf, electronics compartment
+
+=== CPC 1, cabin pressure controller ===
+ID: unit.cpc1
+AT: E2-2 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
+
+=== CPC 2, cabin pressure controller ===
+ID: unit.cpc2
+AT: E1-1 shelf, electronics compartment
+NOTE: The NG source gives only the E1 rack. The shelf comes from a MAX list.
+
+=== Compartment overheat detection control module (wheel well, wing and body) ===
+ID: unit.ovht
+AT: E1-4 shelf, electronics compartment
+
+=== Aural warning module ===
+ID: unit.aural
+AT: Flight deck, forward pedestal area (P9)
+NOTE: Position not confirmed.
+
+=== REU, remote electronics unit (audio) ===
+ID: unit.reu
+AT: E4-1 shelf, electronics compartment
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
+
+=== Cockpit voice recorder ===
+ID: unit.cvr
+AT: E6-2 shelf, aft cargo compartment, right side
+NOTE: Shelf taken from a 737 MAX list. Confirm it on the NG.
+
+
+# ------------------------------------------------------------------
+# CIRCUIT BREAKERS: NAME, PANEL AND GRID
+# ------------------------------------------------------------------
+
+=== IND MASTER DIM, DIM/TEST CONT ===
+ID: cb.dimt
+AT: P6-3 D11
+NOTE: Dimming and test of the annunciator lights.
+
+=== FLIGHT CONT SHUTOFF VALVES FLT CONT ===
+ID: cb.fcv1
+AT: P6-2 B13
+
+=== FLIGHT CONT SHUTOFF VALVES FLT CONT ===
+ID: cb.fcv2
+AT: P6-2 C13
+
+=== FLIGHT CONT SHUTOFF VALVES STBY RUD ===
+ID: cb.sbr
+AT: P6-2 C11
+
+=== FLIGHT CONT SHUTOFF VALVES SPOILER ===
+ID: cb.spl
+AT: P6-2 B12
+
+=== STANDBY HYDRAULIC PUMP ===
+ID: cb.sbp
+AT: P92 F2
+
+=== ALTN T.E. FLAP DRIVE ===
+ID: cb.altf
+AT: P6-2 D13
+
+=== YAW DAMPER 1 DC ===
+ID: cb.yd1
+AT: P18-1 D7
+
+=== YAW DAMPER 2 DC ===
+ID: cb.yd2
+AT: P18-1 D6
+
+=== YAW DAMPER AC ===
+ID: cb.ydac
+AT: P18-1 C7
+
+=== SMYD-1 CMPTR DC ===
+ID: cb.smd1
+AT: P18-2 E5
+
+=== SMYD-1 SNSR EXC AC ===
+ID: cb.sms1
+AT: P18-2 E6
+
+=== SMYD-2 CMPTR DC ===
+ID: cb.smd2
+AT: P6-1 B5
+
+=== SMYD-2 SNSR EXC AC ===
+ID: cb.sms2
+AT: P6-1 B4
+
+=== AFCS SYS A FCC DC ===
+ID: cb.fcca
+AT: P18-1 D2
+
+=== AFCS SYS B FCC DC ===
+ID: cb.fccb
+AT: P6-2 B3
+
+=== AFCS STABILIZER TRIM ===
+ID: cb.afst
+AT: P18-1 C2
+NOTE: Found in the NG lists only. The MAX list does not have it.
+
+=== STAB TRIM ACTUATOR ===
+ID: cb.stab
+AT: P6-2 D10
+
+=== STAB TRIM CONT ===
+ID: cb.stcon
+AT: P6-2 B10
+
+=== AFCS SYS A MACH TRIM AC ===
+ID: cb.mtaa
+AT: P18-1 C4
+
+=== AFCS SYS A MACH TRIM DC ===
+ID: cb.mtad
+AT: P18-1 D4
+
+=== AFCS SYS B MACH TRIM AC ===
+ID: cb.mtba
+AT: P6-2 C1
+
+=== AFCS SYS B MACH TRIM DC ===
+ID: cb.mtbd
+AT: P6-2 B2
+
+=== AUTOSLAT DC 1 ===
+ID: cb.asl1
+AT: P6-2 C14
+
+=== AUTOSLAT DC 2 ===
+ID: cb.asl2
+AT: P6-2 B14
+
+=== INSTR XFR ===
+ID: cb.ixfr
+AT: P18-2 E2
+
+=== MMR 1 ===
+ID: cb.mmr1
+AT: P18-1 A2
+NOTE: Labelled ILS 1 on some airplanes.
+
+=== MMR 2 ===
+ID: cb.mmr2
+AT: P6-1 A13
+NOTE: Labelled ILS 2 on some airplanes.
+
+=== VOR/MKR BCN 1 ===
+ID: cb.vor1
+AT: P18-1 A1
+
+=== VOR 2 ===
+ID: cb.vor2
+AT: P6-1 A12
+
+=== ADIRU LEFT AC ===
+ID: cb.adla
+AT: P18-1 E7
+
+=== ADIRU LEFT DC ===
+ID: cb.adld
+AT: P18-1 E5
+
+=== ADIRU LEFT EXC ===
+ID: cb.adle
+AT: P18-2 E8
+
+=== ADIRU RIGHT AC ===
+ID: cb.adra
+AT: P6-1 C14
+
+=== ADIRU RIGHT DC ===
+ID: cb.adrd
+AT: P6-1 C17
+
+=== ADIRU RIGHT EXC ===
+ID: cb.adre
+AT: P6-1 C15
+
+=== FMCS CMPTR 1 ===
+ID: cb.fmc1
+AT: P18-2 A6
+
+=== FMCS CMPTR 2 ===
+ID: cb.fmc2
+AT: P6-1 D16
+NOTE: Only with two FMCs.
+
+=== FMCS XFR ===
+ID: cb.fmcx
+AT: P6-1 E15
+NOTE: Only with two FMCs.
+
+=== DISPLAY DEU 1 PRI ===
+ID: cb.deu1
+AT: P18-2 D5
+
+=== DISPLAY DEU 1 HOLDUP ===
+ID: cb.deu1h
+AT: P6-1 D10
+
+=== DISPLAY DEU 2 PRI ===
+ID: cb.deu2
+AT: P6-1 D11
+
+=== DISPLAY DEU 2 HOLDUP ===
+ID: cb.deu2h
+AT: P6-1 D9
+
+=== DISPLAY CAPT EFIS CONT PANEL ===
+ID: cb.efc
+AT: P18-2 D1
+
+=== DISPLAY F/O EFIS CONT PANEL ===
+ID: cb.eff
+AT: P6-1 E13
+
+=== FUEL BOOST PUMP TANK 1 FWD ===
+ID: cb.p1FWD
+AT: P91 D2
+NOTE: The MAX list shows D1.
+
+=== FUEL BOOST PUMP TANK 1 AFT ===
+ID: cb.p1AFT
+AT: P92 D2
+NOTE: The MAX list shows D1.
+
+=== FUEL BOOST PUMP TANK 2 FWD ===
+ID: cb.p2FWD
+AT: P92 D4
+NOTE: The MAX list shows D3.
+
+=== FUEL BOOST PUMP TANK 2 AFT ===
+ID: cb.p2AFT
+AT: P91 D4
+NOTE: The MAX list shows D3.
+
+=== FUEL BOOST PUMP CTR TANK LEFT ===
+ID: cb.pL
+AT: P91 D6
+NOTE: The MAX list shows D5.
+
+=== FUEL BOOST PUMP CTR TANK RIGHT ===
+ID: cb.pR
+AT: P92 D6
+NOTE: The MAX list shows D5.
+
+=== CTR TANK L AUTO SHUTOFF DC ===
+ID: cb.soLd
+AT: P6-3 C3
+NOTE: Only with automatic shutoff of the center pumps.
+
+=== CTR TANK L AUTO SHUTOFF AC ===
+ID: cb.soLa
+AT: P6-3 D7
+NOTE: Only with automatic shutoff of the center pumps.
+
+=== CTR TANK R AUTO SHUTOFF DC ===
+ID: cb.soRd
+AT: P6-3 C7
+NOTE: Only with automatic shutoff of the center pumps.
+
+=== CTR TANK R AUTO SHUTOFF AC ===
+ID: cb.soRa
+AT: P6-3 E7
+NOTE: Only with automatic shutoff of the center pumps.
+
+=== FUEL CROSS FEED VALVE ===
+ID: cb.xf
+AT: P6-3 B7
+
+=== FUEL TEMP IND ===
+ID: cb.ftmp
+AT: P6-3 A7
+
+=== FUEL SPAR VALVE ENG 1 ===
+ID: cb.spar1
+AT: P6-3 B4
+
+=== FUEL SPAR VALVE ENG 2 ===
+ID: cb.spar2
+AT: P6-3 B3
+
+=== FUEL SPAR VALVE IND ===
+ID: cb.spari
+AT: P6-3 B5
+
+=== ENGINE 1 HPSOV CONT ===
+ID: cb.hp1
+AT: P6-3 E5
+
+=== ENGINE 1 HPSOV IND ===
+ID: cb.hpi1
+AT: P6-3 E6
+
+=== ENGINE 2 HPSOV CONT ===
+ID: cb.hp2
+AT: P6-3 E3
+
+=== ENGINE 2 HPSOV IND ===
+ID: cb.hpi2
+AT: P6-3 E4
+
+=== DUAL BAT RCCB REMOTE ===
+ID: cb.rccb
+AT: P6-5 A4
+NOTE: On the face of the SPCU (M1720).
+
+=== INVERTER REMOTE ===
+ID: cb.inv
+AT: P6-5 A5
+NOTE: On the face of the SPCU (M1720).
+
+=== INVERTER VOLTS ===
+ID: cb.invv
+AT: P6-5 A2
+NOTE: On the face of the SPCU (M1720).
+
+=== SPCU NORMAL ===
+ID: cb.spn
+AT: P6-5 B1
+NOTE: On the face of the SPCU (M1720).
+
+=== SPCU STANDBY ===
+ID: cb.sps
+AT: P6-5 B2
+NOTE: On the face of the SPCU (M1720).
+
+=== HOT BAT BUS ===
+ID: cb.hot
+AT: P6-5 B3
+NOTE: On the face of the SPCU (M1720).
+
+=== SW HOT BAT BUS ===
+ID: cb.shot
+AT: P6-5 B4
+NOTE: On the face of the SPCU (M1720).
+
+=== BAT/STBY SW POS IND ===
+ID: cb.swp
+AT: P6-5 B5
+NOTE: On the face of the SPCU (M1720).
+
+=== STBY BUS SECT 1 ===
+ID: cb.sb1
+AT: P6-5 C1
+NOTE: On the face of the SPCU (M1720).
+
+=== STBY BUS SECT 2 ===
+ID: cb.sb2
+AT: P6-5 C2
+NOTE: On the face of the SPCU (M1720).
+
+=== TR3-DC IND ===
+ID: cb.tr3i
+AT: P6-5 C3
+NOTE: On the face of the SPCU (M1720).
+
+=== BAT CHGR ===
+ID: cb.chg
+AT: P92 E1
+
+=== AUX BAT CHGR ===
+ID: cb.achg
+AT: P91 E3
+NOTE: Only with the auxiliary battery.
+
+=== DC BUS INDICATION HOT BAT ===
+ID: cb.ih
+AT: P6-4 E15
+
+=== DC BUS INDICATION SW HOT BAT ===
+ID: cb.is
+AT: P6-4 E16
+
+=== DC BUS INDICATION STBY ===
+ID: cb.ist
+AT: P6-4 E18
+
+=== DC BUS INDICATION BAT ===
+ID: cb.ib
+AT: P6-4 F14
+
+=== DC BUS INDICATION BUS 1 ===
+ID: cb.i1
+AT: P6-4 F16
+
+=== DC BUS INDICATION BUS 2 ===
+ID: cb.i2
+AT: P6-4 F18
+
+=== AC STBY BUS 115V AC IND ===
+ID: cb.asi
+AT: P6-4 D16
+
+=== AC STBY BUS PWR ===
+ID: cb.asp
+AT: P6-4 D18
+
+=== AC XFR BUS 2 115V AC IND ===
+ID: cb.x2i
+AT: P6-4 D13
+
+=== GALLEY BUS A ===
+ID: cb.galA
+AT: P92 F7
+
+=== GALLEY BUS C ===
+ID: cb.galC
+AT: P91 F7
+
+=== GEN 1 LOAD SHED ===
+ID: cb.ls1
+AT: P91 C7
+
+=== GEN 2 LOAD SHED ===
+ID: cb.ls2
+AT: P92 C7
+
+=== ENT VID CONT CENTER DC ===
+ID: cb.ifed
+AT: P6-1 C5
+NOTE: Found in the NG lists only. The MAX list does not have it.
+
+=== ENT VID CONT CENTER AC ===
+ID: cb.ifea
+AT: P6-1 C7
+NOTE: Found in the NG lists only. The MAX list does not have it.
+
+=== GENERATOR DISC 1 ===
+ID: cb.disc1
+AT: P6-4 F8
+
+=== GENERATOR DISC 2 ===
+ID: cb.disc2
+AT: P6-4 F9
+
+=== GENERATOR CONT UNIT 1 ===
+ID: cb.gcu1
+AT: P6-4 F10
+
+=== GENERATOR CONT UNIT 2 ===
+ID: cb.gcu2
+AT: P6-4 F11
+
+=== GENERATOR APU GEN CONT UNIT ===
+ID: cb.agcu
+AT: P6-4 F12
+
+=== APU GEN CONT UNIT ===
+ID: cb.agcua
+AT: P92 C9
+
+=== GENERATOR BUS PWR CONT UNIT ===
+ID: cb.bpcu
+AT: P6-4 F13
+
+=== BUS PWR CONT UNIT ===
+ID: cb.bpcua
+AT: P91 C10
+
+=== AC GEN 1 IND ===
+ID: cb.g1i
+AT: P91 B12
+
+=== AC GEN 2 IND ===
+ID: cb.g2i
+AT: P92 B12
+
+=== AC APU GEN IND ===
+ID: cb.agi
+AT: P91 B11
+
+=== EXT PWR 1 ===
+ID: cb.ext1
+AT: P92 A18
+
+=== EXT PWR 2 ===
+ID: cb.ext2
+AT: P92 A15
+
+=== EXT PWR BPCU ===
+ID: cb.extb
+AT: P92 A12
+
+=== TRU 1 ===
+ID: cb.tr1
+AT: P91 A6
+
+=== TRU 2 ===
+ID: cb.tr2
+AT: P92 A4
+
+=== TRU 3 ===
+ID: cb.tr3
+AT: P92 A6
+
+=== TRU 3 ALTN ===
+ID: cb.tr3a
+AT: P91 A4
+
+=== TR3 XFR RELAY CONT ===
+ID: cb.tr3x
+AT: P6-4 E11
+
+=== AUX POWER UNIT CONT ===
+ID: cb.apu
+AT: P6-4 A14
+
+=== APU START CONV ===
+ID: cb.apusc
+AT: P91 A11
+
+=== AUX POWER UNIT SCU FAN POWER ===
+ID: cb.apufan
+AT: P6-4 B14
+NOTE: Found in the NG lists only. The MAX list does not have it.
+
+=== EQPT COOLING SUPPLY FAN CONT NORMAL ===
+ID: cb.scn
+AT: P6-4 C12
+
+=== EQPT COOLING SUPPLY FAN CONT ALTN ===
+ID: cb.sca
+AT: P6-4 C13
+
+=== EQPT COOLING EXHAUST FAN CONT NORMAL ===
+ID: cb.ecn
+AT: P6-4 C14
+
+=== EQPT COOLING EXHAUST FAN CONT ALTN ===
+ID: cb.eca
+AT: P6-4 C15
+
+=== EQPT CLG SPLY FAN PWR NORM ===
+ID: cb.spwn
+AT: P92 A8
+NOTE: The MAX list shows D10.
+
+=== EQPT CLG SPLY FAN PWR ALTN ===
+ID: cb.spwa
+AT: P91 A8
+
+=== EQPT CLG EXH FAN PWR NORM ===
+ID: cb.epwn
+AT: P91 E1
+
+=== EQPT CLG EXH FAN PWR ALTN ===
+ID: cb.epwa
+AT: P92 A10
+NOTE: The MAX list shows D12.
+
+=== EQPT COOLING LOW FLOW DETECT SUPPLY ===
+ID: cb.lfs
+AT: P18-3 A17
+
+=== EQPT COOLING LOW FLOW DETECT EXHAUST ===
+ID: cb.lfe
+AT: P18-3 A18
+
+=== PASS CABIN LIGHTING EMER CHGR FWD ===
+ID: cb.emf
+AT: P18-3 A11
+
+=== PASS CABIN LIGHTING EMER CHGR L AFT ===
+ID: cb.eml
+AT: P18-3 A10
+
+=== PASS CABIN LIGHTING EMER CHGR R AFT ===
+ID: cb.emr
+AT: P18-3 B10
+
+=== PASS CABIN SIGNS NO SMOKING LEFT ===
+ID: cb.nsl
+AT: P18-3 C11
+
+=== PASS CABIN SIGNS NO SMOKING RIGHT ===
+ID: cb.nsr
+AT: P18-3 C10
+
+=== PASS CABIN SIGNS FASTEN SEAT BELT L ===
+ID: cb.fbl
+AT: P18-3 C9
+
+=== PASS CABIN SIGNS FASTEN SEAT BELT R ===
+ID: cb.fbr
+AT: P18-3 C8
+
+=== PASSENGER CABIN SIGNS PASS SIGN CONT ===
+ID: cb.sign
+AT: P18-3 D11
+
+=== PASSENGER CABIN CREW CALL ===
+ID: cb.crew
+AT: P18-3 A9
+
+=== LAVATORY SMOKE ===
+ID: cb.lav
+AT: P18-3 E12
+
+=== WSHLD WIPER LEFT ===
+ID: cb.wipL
+AT: P18-3 B3
+
+=== WSHLD WIPER RIGHT ===
+ID: cb.wipR
+AT: P18-3 B1
+
+=== OVERHEAD 28V PRI ===
+ID: cb.oh1
+AT: P6-3 D9
+
+=== OVERHEAD 28V SEC ===
+ID: cb.oh2
+AT: P6-3 D10
+
+=== OVERHEAD 5V SECONDARY (six breakers) ===
+ID: cb.oh5
+AT: P6-3 E8
+NOTE: Also E9, E10, F8, F9 and F10.
+
+=== PANEL & INSTR CB PANEL ===
+ID: cb.cbl
+AT: P6-3 C9
+
+=== WINDOW HEAT POWER LEFT FRONT ===
+ID: cb.whLfp
+AT: P6-11 B9
+NOTE: The MAX list shows P6-5 B21.
+
+=== WINDOW HEAT POWER LEFT SIDE ===
+ID: cb.whLsp
+AT: P6-12 B9
+NOTE: The MAX list shows P6-5 B9.
+
+=== WINDOW HEAT POWER RIGHT FRONT ===
+ID: cb.whRfp
+AT: P6-12 B8
+NOTE: The MAX list shows P6-5 B8.
+
+=== WINDOW HEAT POWER RIGHT SIDE ===
+ID: cb.whRsp
+AT: P6-11 B8
+NOTE: The MAX list shows P6-5 B20.
+
+=== WINDOW HEAT POWER L4 & L5 ===
+ID: cb.wh45L
+AT: P6-11 B7
+NOTE: Found in the NG lists only. The MAX list does not have it.
+
+=== WINDOW HEAT POWER R4 & R5 ===
+ID: cb.wh45R
+AT: P6-12 B7
+NOTE: Found in the NG lists only. The MAX list does not have it.
+
+=== WINDOW HEAT CONTROL LEFT FRONT AC ===
+ID: cb.whLfa
+AT: P18-3 E1
+NOTE: Found in the NG lists only. The MAX list does not have it.
+
+=== WINDOW HEAT CONTROL LEFT SIDE AC ===
+ID: cb.whLsa
+AT: P18-3 D2
+NOTE: Found in the NG lists only. The MAX list does not have it.
+
+=== WINDOW HEAT CONTROL RIGHT FRONT AC ===
+ID: cb.whRfa
+AT: P18-3 D1
+NOTE: Found in the NG lists only. The MAX list does not have it.
+
+=== WINDOW HEAT CONTROL RIGHT SIDE AC ===
+ID: cb.whRsa
+AT: P18-3 E2
+NOTE: Found in the NG lists only. The MAX list does not have it.
+
+=== WINDOW HEAT CONT LEFT FRONT DC ===
+ID: cb.whLfd
+AT: P18-3 F5
+NOTE: On later airplanes only, according to the NG list.
+
+=== WINDOW HEAT CONT LEFT SIDE DC ===
+ID: cb.whLsd
+AT: P18-3 F2
+NOTE: On later airplanes only, according to the NG list.
+
+=== WINDOW HEAT CONT RIGHT FRONT DC ===
+ID: cb.whRfd
+AT: P18-3 F1
+NOTE: On later airplanes only, according to the NG list.
+
+=== WINDOW HEAT CONT RIGHT SIDE DC ===
+ID: cb.whRsd
+AT: P18-3 F4
+NOTE: On later airplanes only, according to the NG list.
+
+=== HEATERS CAPT PITOT ===
+ID: cb.hcapt
+AT: P18-3 C1
+
+=== HEATERS TEMP PROBE ===
+ID: cb.htemp
+AT: P18-3 C2
+
+=== HEATERS ALPHA VANE LEFT ===
+ID: cb.hlalpha
+AT: P18-3 C3
+
+=== HEATERS ELEV PITOT LEFT ===
+ID: cb.hlelev
+AT: P18-3 C4
+
+=== HEATERS ALPHA VANE RIGHT ===
+ID: cb.hralpha
+AT: P18-3 D3
+
+=== HEATERS ELEV PITOT RIGHT ===
+ID: cb.hrelev
+AT: P18-3 D4
+
+=== HEATERS F/O PITOT ===
+ID: cb.hfo
+AT: P18-3 D5
+
+=== HEATERS AUX PITOT ===
+ID: cb.haux
+AT: P18-3 D6
+
+=== PROBE INDICATION CAPT ===
+ID: cb.pic
+AT: P6-3 F18
+
+=== PROBE INDICATION F/O ===
+ID: cb.pif
+AT: P6-3 F16
+
+=== WING ANTI-ICE VALVE ===
+ID: cb.wai
+AT: P18-3 A1
+
+=== ENG 1 & WING CONT (anti-ice) ===
+ID: cb.aic1
+AT: P18-3 A6
+
+=== ENGINE 2 CONTROL (anti-ice) ===
+ID: cb.aic2
+AT: P18-3 B6
+NOTE: The MAX list shows P6-5 D11.
+
+=== ENG 1 COWL AI VALVE ===
+ID: cb.cow1
+AT: P18-3 A7
+
+=== ENG 2 COWL AI VALVE ===
+ID: cb.cow2
+AT: P18-3 B7
+
+=== HYD SYS ENG PUMP DEPRESS VALVE 1 ===
+ID: cb.dep1
+AT: P6-2 B15
+
+=== HYD SYS ENG PUMP DEPRESS VALVE 2 ===
+ID: cb.dep2
+AT: P6-2 A17
+
+=== HYDRAULIC SHUTOFF VALVE ENG 1 ===
+ID: cb.hyd1
+AT: P6-2 C19
+
+=== HYDRAULIC SHUTOFF VALVE ENG 2 ===
+ID: cb.hyd2
+AT: P6-2 C18
+
+=== ELEC HYD PUMP SYS A ===
+ID: cb.epa
+AT: P92 F3
+
+=== ELEC HYD PUMP CONTROL SYS A ===
+ID: cb.epac
+AT: P92 C8
+
+=== ELEC HYD PUMP SYS B ===
+ID: cb.epb
+AT: P91 F3
+
+=== ELEC HYD PUMP CONTROL SYS B ===
+ID: cb.epbc
+AT: P91 C8
+
+=== PSEU PRI ===
+ID: cb.ps1
+AT: P6-3 D1
+
+=== PSEU ALTN ===
+ID: cb.ps2
+AT: P6-3 D2
+
+=== OVERWING FLIGHT LOCK LEFT ===
+ID: cb.owl
+AT: P6-2 D2
+
+=== OVERWING FLIGHT LOCK RIGHT ===
+ID: cb.owr
+AT: P6-2 D1
+
+=== VOICE RCDR ===
+ID: cb.cvr
+AT: P18-2 D7
+
+=== VOICE RCDR RELAY ===
+ID: cb.cvrr
+AT: P18-2 C7
+
+=== AIR CONDITIONING TEMP IND ===
+ID: cb.tind
+AT: P6-4 D8
+
+=== AIR CONDITIONING TRIM AIR PRESS ===
+ID: cb.trim
+AT: P6-4 D9
+
+=== ZONE TEMP DUCT OVHT FLT DECK ===
+ID: cb.zocont
+AT: P6-4 C4
+
+=== ZONE TEMP VALVE/FAN CONT FLT DECK ===
+ID: cb.zvcont
+AT: P6-4 B3
+
+=== ZONE TEMP DUCT OVHT FWD PASS ===
+ID: cb.zofwd
+AT: P6-4 C3
+
+=== ZONE TEMP VALVE/FAN CONT FWD PASS ===
+ID: cb.zvfwd
+AT: P6-4 B2
+
+=== ZONE TEMP DUCT OVHT AFT PASS ===
+ID: cb.zoaft
+AT: P6-4 C2
+
+=== ZONE TEMP VALVE/FAN CONT AFT PASS ===
+ID: cb.zvaft
+AT: P6-4 A3
+
+=== PACK CONT LEFT DC ===
+ID: cb.pkdL
+AT: P6-4 A9
+
+=== PACK CONT LEFT AC ===
+ID: cb.pkaL
+AT: P6-4 A11
+
+=== PACK CONT VALVES LEFT ===
+ID: cb.pkvL
+AT: P6-4 C6
+
+=== RAM AIR MOD CONT LEFT ===
+ID: cb.ramcL
+AT: P6-4 A8
+NOTE: The MAX list labels it MISC LOADS.
+
+=== RAM AIR MOD LEFT ===
+ID: cb.ramL
+AT: P6-4 A4
+
+=== TEMP CONT VALVE CLOSE LEFT ===
+ID: cb.tclL
+AT: P6-4 A1
+
+=== PACK/ENGINE BLEED AIR OVHT LEFT ===
+ID: cb.ovhL
+AT: P6-4 C8
+
+=== BLEED AIR VALVES LEFT ===
+ID: cb.blL
+AT: P6-4 A7
+
+=== BLEED AIR XDCR LEFT ===
+ID: cb.xdL
+AT: P6-4 A6
+NOTE: The MAX list labels it BLEED AIR CONTROL PRIMARY.
+
+=== RECIRC FAN LEFT CABIN AIR ===
+ID: cb.rfL
+AT: P18-3 E7
+
+=== RECIRC FAN LEFT CONT ===
+ID: cb.rcL
+AT: P18-3 E9
+
+=== PACK CONT RIGHT DC ===
+ID: cb.pkdR
+AT: P6-4 B9
+
+=== PACK CONT RIGHT AC ===
+ID: cb.pkaR
+AT: P6-4 B11
+
+=== PACK CONT VALVES RIGHT ===
+ID: cb.pkvR
+AT: P6-4 C5
+
+=== RAM AIR MOD CONT RIGHT ===
+ID: cb.ramcR
+AT: P6-4 B8
+NOTE: The MAX list labels it MISC LOADS.
+
+=== RAM AIR MOD RIGHT ===
+ID: cb.ramR
+AT: P6-4 B4
+
+=== TEMP CONT VALVE CLOSE RIGHT ===
+ID: cb.tclR
+AT: P6-4 B1
+
+=== PACK/ENGINE BLEED AIR OVHT RIGHT ===
+ID: cb.ovhR
+AT: P6-4 C7
+
+=== BLEED AIR VALVES RIGHT ===
+ID: cb.blR
+AT: P6-4 B7
+
+=== BLEED AIR XDCR RIGHT ===
+ID: cb.xdR
+AT: P6-4 B6
+NOTE: The MAX list labels it BLEED AIR CONTROL PRIMARY.
+
+=== RECIRC FAN RIGHT CABIN AIR ===
+ID: cb.rfR
+AT: P6-4 E4
+
+=== RECIRC FAN RIGHT CONT ===
+ID: cb.rcR
+AT: P6-4 E2
+
+=== BLEED AIR VALVE ISLN ===
+ID: cb.isol
+AT: P6-4 A5
+
+=== BLEED AIR PRESS IND ===
+ID: cb.bpi
+AT: P6-4 B5
+
+=== FIRE DETECTION OVHT WW WING BODY ===
+ID: cb.wb
+AT: P6-2 A19
+
+=== PRESSURIZATION CONTROL AUTO 1 ===
+ID: cb.pr1
+AT: P6-4 F3
+
+=== PRESSURIZATION CONTROL AUTO 2 ===
+ID: cb.pr2
+AT: P6-4 F5
+
+=== PRESSURIZATION CONTROL MANUAL ===
+ID: cb.prm
+AT: P6-4 F6
+
+=== PRESSURIZATION CONTROL IND ===
+ID: cb.pri
+AT: P6-4 F7
+
+=== PRESSURIZATION LCD LTG ===
+ID: cb.prl
+AT: P6-4 F1
+
+=== LANDING GEAR AURAL WARN ===
+ID: cb.aural
+AT: P6-3 D18
+
+=== LANDING LEFT RETRACTABLE ===
+ID: cb.rlL
+AT: P18-3 C15
+NOTE: Found in the NG lists only. The MAX list does not have it.
+
+=== LANDING RIGHT RETRACTABLE ===
+ID: cb.rlR
+AT: P18-3 B14
+
+=== LANDING LEFT FIXED ===
+ID: cb.flL
+AT: P18-3 B15
+
+=== LANDING RIGHT FIXED ===
+ID: cb.flR
+AT: P18-3 C14
+NOTE: Found in the NG lists only. The MAX list does not have it.
+
+=== RUNWAY TURNOFF LEFT ===
+ID: cb.rtL
+AT: P18-3 C13
+NOTE: Found in the NG lists only. The MAX list does not have it.
+
+=== RUNWAY TURNOFF RIGHT ===
+ID: cb.rtR
+AT: P18-3 C12
+NOTE: Found in the NG lists only. The MAX list does not have it.
+
+=== NOSE GEAR TAXI ===
+ID: cb.taxi
+AT: P18-3 D14
+NOTE: Found in the NG lists only. The MAX list does not have it.
+
+=== LOGO ILLUM ===
+ID: cb.logo
+AT: P18-3 A15
+
+=== ANTI COLLISION RED ===
+ID: cb.red
+AT: P18-3 B12
+
+=== ANTI COLLISION WHITE ===
+ID: cb.wht
+AT: P18-3 B13
+NOTE: Found in the NG lists only. The MAX list does not have it.
+
+=== WING SCAN ===
+ID: cb.wing
+AT: P18-3 A14
+
+=== WHEEL WELL LT ===
+ID: cb.well
+AT: P92 C2
+
+=== POSITION LEFT ===
+ID: cb.posl
+AT: P18-3 A13
+
+=== POSITION RIGHT ===
+ID: cb.posr
+AT: P18-3 A12
+
+=== ENGINE 1 START VALVE ===
+ID: cb.sv1
+AT: P18-2 B8
+
+=== ENGINE 1 IGNITION LEFT ===
+ID: cb.igl1
+AT: P18-2 A3
+
+=== ENGINE 1 IGNITION RIGHT ===
+ID: cb.igr1
+AT: P18-2 A1
+
+=== ENGINE 1 RUN/PWR ===
+ID: cb.run1
+AT: P18-2 B3
+
+=== ENGINE 1 ALTN PWR CHAN A ===
+ID: cb.ea1
+AT: P18-2 A5
+
+=== ENGINE 1 ALTN PWR CHAN B ===
+ID: cb.eb1
+AT: P18-2 A4
+
+=== ENGINE 2 START VALVE ===
+ID: cb.sv2
+AT: P6-2 C4
+
+=== ENGINE 2 IGNITION LEFT ===
+ID: cb.igl2
+AT: P6-2 D6
+
+=== ENGINE 2 IGNITION RIGHT ===
+ID: cb.igr2
+AT: P6-2 D4
+
+=== ENGINE 2 RUN/PWR ===
+ID: cb.run2
+AT: P6-2 B5
+
+=== ENGINE 2 ALTN PWR CHAN A ===
+ID: cb.ea2
+AT: P6-2 D8
+
+=== ENGINE 2 ALTN PWR CHAN B ===
+ID: cb.eb2
+AT: P6-2 D7
 
 </script>
 <!-- ===== FIN DE LOS TEXTOS. De aqui para abajo no hace falta tocar nada. ===== -->
@@ -1210,6 +3134,10 @@ button:hover{border-color:var(--glow)}nav [aria-expanded=true],[aria-pressed=tru
 .pos button:hover{background:#ffffff0d}.pos b{color:var(--ink);font-size:16px}.pos span{grid-column:2}
 .pos i{width:14px;height:14px;margin-top:4px;border-radius:50%;border:2px solid #8b949e}.pos [aria-pressed=true]{color:var(--ink);background:#ffffff12}.pos [aria-pressed=true] i{border-color:var(--glow);background:var(--glow);box-shadow:0 0 8px var(--glow)}.pos [aria-pressed=true] b{color:var(--glow)}
 .act{margin-top:14px;width:100%}.dial{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}.dial output{grid-column:1/-1;font-size:28px;text-align:center;color:#ff6a5c;background:#14080a;border-radius:3px;font-variant-numeric:tabular-nums}
+.pop h3{margin:14px 0 0;font-size:16px;color:var(--glow);font-weight:600}.pop h3+p{margin-top:2px}
+.units,.cbs{list-style:none;margin:4px 0 0;padding:0;line-height:1.4}.units li,.cbs li{padding:6px 0;border-top:1px solid #ffffff1c}.units small,.cbs small{display:block;font-size:14px;color:var(--soft)}
+.cbs li{display:grid;grid-template-columns:52px 1fr}.cbs li.pn{display:block;border:0;padding:10px 0 4px;font-size:14px;color:var(--soft)}.cbs b{font:700 17px Consolas,"Roboto Mono",Menlo,monospace;color:var(--glow)}.cbs small{grid-column:2}
+.pop .chk{font-size:14px;color:var(--soft)}
 .menu{top:68px;right:12px;width:min(380px,calc(100vw - 24px));max-height:calc(100dvh - 84px);overflow:auto;padding:14px 16px}
 .menu h2{margin:0 0 8px;font-size:18px;color:var(--glow);font-weight:600}.menu h2:not(:first-child){margin-top:16px}.menu .g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .menu p{margin:14px 0 0;font-size:14px;color:var(--soft)}
@@ -1236,7 +3164,7 @@ input{width:100%;font:inherit;padding:11px 12px;color:var(--ink);background:#171
 <main class="view" id="view"><div class="stage" id="stage"></div></main>
 <div class="zoom"><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Fit</button><button id="zin" aria-label="Zoom in">+</button></div>
 <section class="plate menu" id="menu" aria-label="Airplane state" hidden></section>
-<section class="plate menu" id="find" aria-label="Find a switch or light" hidden><input id="q" type="search" placeholder="Switch or light, e.g. crossfeed" aria-label="Find a switch or light"><div id="list"></div></section>
+<section class="plate menu" id="find" aria-label="Find a switch or light" hidden><input id="q" type="search" placeholder="Name, computer or breaker, e.g. P6-3 B7" aria-label="Find by name, computer or circuit breaker"><div id="list"></div></section>
 <section class="plate pop" id="pop" role="dialog" aria-labelledby="pt" hidden></section>
 <div class="toast" id="toast" role="status"></div>
 <script>/* photo */
@@ -1807,6 +3735,7 @@ const IMG_ATLAS="data:image/webp;base64,"+["UklGRmBJBwBXRUJQVlA4WAoAAAAQAAAA/wcA
 </script>
 <script>
 const LAYOUT={"w":2048,"h":2048,"aw":2048,"ah":1125,"items":{"fp1AFT":{"r":[133,1644,64,77],"s":[[1723,609],[1789,609]]},"fp1FWD":{"r":[220,1645,62,76],"s":[[236,692],[300,692]]},"fp2FWD":{"r":[336,1645,59,76],"s":[[364,692],[425,692]]},"fp2AFT":{"r":[425,1645,57,76],"s":[[486,692],[545,692]]},"ctrL":{"r":[235,1492,62,71],"s":[[765,692],[829,692]]},"ctrR":{"r":[325,1492,59,71],"s":[[893,692],[954,692]]},"gen1":{"r":[558,1459,57,70],"s":[[1192,692],[1251,692],[1310,692]]},"apugen1":{"r":[635,1460,57,70],"s":[[1369,692],[1428,692],[1487,692]]},"apugen2":{"r":[754,1461,57,71],"s":[[1015,692],[1074,692],[1133,692]]},"gen2":{"r":[828,1460,57,70],"s":[[1546,692],[1605,692],[1664,692]]},"grdpwr":{"r":[697,1189,57,63],"s":[[1484,771],[1543,771],[1602,771]]},"hydeng1":{"r":[1159,895,57,61],"s":[[1897,771],[1956,771]]},"hydelec2":{"r":[1239,895,57,61],"s":[[0,841],[59,841]]},"hydelec1":{"r":[1339,895,57,61],"s":[[118,841],[177,841]]},"hydeng2":{"r":[1424,895,57,61],"s":[[236,841],[295,841]]},"wai":{"r":[1208,655,57,68],"s":[[1851,692],[1910,692]]},"eai1":{"r":[1342,655,57,68],"s":[[1969,692],[0,771]]},"eai2":{"r":[1415,655,57,68],"s":[[59,771],[118,771]]},"probeA":{"r":[1252,312,57,77],"s":[[1855,609],[1914,609]]},"probeB":{"r":[1329,312,57,77],"s":[[1973,609],[0,692]]},"whLs":{"r":[1143,207,57,80],"s":[[413,609],[472,609]]},"whLf":{"r":[1211,207,57,80],"s":[[531,609],[590,609]]},"whRf":{"r":[1371,207,57,80],"s":[[649,609],[708,609]]},"whRs":{"r":[1439,207,57,80],"s":[[767,609],[826,609]]},"whtest":{"r":[1289,192,57,80],"s":[[885,609],[944,609],[1003,609]]},"trim":{"r":[1680,355,59,76],"s":[[604,692],[665,692]]},"voice":{"r":[1687,99,59,83],"s":[[1800,518],[1861,518]]},"recircL":{"r":[1592,699,57,67],"s":[[177,771],[236,771]]},"recircR":{"r":[1804,699,62,67],"s":[[295,771],[359,771]]},"packL":{"r":[1559,895,57,61],"s":[[354,841],[413,841],[472,841]]},"packR":{"r":[1835,895,63,61],"s":[[531,841],[596,841],[661,841]]},"isol":{"r":[1698,937,59,60],"s":[[1100,841],[1161,841],[1222,841]]},"bleed1":{"r":[1562,1122,57,61],"s":[[726,841],[785,841]]},"apubleed":{"r":[1669,1121,58,61],"s":[[844,841],[904,841]]},"bleed2":{"r":[1838,1122,66,61],"s":[[964,841],[1032,841]]},"yaw":{"r":[215,582,62,70],"s":[[1723,692],[1787,692]]},"altflaps":{"r":[442,309,57,77],"s":[[59,692],[118,692],[177,692]]},"cabutil":{"r":[737,718,57,66],"s":[[612,771],[671,771]]},"ife":{"r":[817,718,57,66],"s":[[730,771],[789,771]]},"eqsup":{"r":[949,838,57,63],"s":[[1661,771],[1720,771]]},"eqexh":{"r":[1038,838,57,63],"s":[[1779,771],[1838,771]]},"nosmoke":{"r":[948,1229,57,65],"s":[[848,771],[907,771],[966,771]]},"belts":{"r":[1039,1229,57,64],"s":[[1025,771],[1084,771],[1143,771]]},"rwyL":{"r":[572,1800,57,81],"s":[[1922,518],[1981,518]]},"rwyR":{"r":[638,1800,57,81],"s":[[0,609],[59,609]]},"taxi":{"r":[710,1800,57,81],"s":[[118,609],[177,609]]},"apu":{"r":[790,1829,57,81],"s":[[236,609],[295,609],[354,609]]},"logo":{"r":[1428,1798,57,80],"s":[[1062,609],[1121,609]]},"position":{"r":[1520,1798,57,80],"s":[[1180,609],[1239,609],[1298,609]]},"beacon":{"r":[1612,1798,57,80],"s":[[1357,609],[1416,609]]},"wing":{"r":[1679,1798,59,80],"s":[[1475,609],[1536,609]]},"wheel":{"r":[1750,1798,61,80],"s":[[1597,609],[1660,609]]},"vhfnav":{"r":[165,722,81,57],"s":[[1652,841],[1735,841],[1818,841]]},"irssw":{"r":[379,722,75,57],"s":[[1901,841],[0,904],[77,904]]},"fmc":{"r":[379,820,75,57],"s":[[154,904],[231,904],[308,904]]},"ctlpnl":{"r":[379,984,75,57],"s":[[385,904],[462,904],[539,904]]},"ign":{"r":[1109,1797,61,67],"s":[[423,771],[486,771],[549,771]]},"outflow":{"r":[1817,1404,80,57],"s":[[616,904],[698,904],[780,904]]},"dimcb":{"r":[974,414,109,109],"s":[[1819,282],[1930,282],[0,407]]},"dimpanel":{"r":[993,585,87,87],"s":[[910,518],[999,518],[1088,518]]},"dcmeter":{"r":[577,578,89,89],"s":[[0,518],[91,518],[182,518],[273,518],[364,518],[455,518],[546,518],[637,518]]},"acmeter":{"r":[803,581,87,87],"s":[[1177,518],[1266,518],[1355,518],[1444,518],[1533,518],[1622,518],[1711,518]]},"dispsrc":{"r":[147,944,123,123],"s":[[1828,151],[0,282],[125,282]]},"xfeed":{"r":[266,1320,89,89],"s":[[728,518],[819,518]]},"airtemp":{"r":[1768,232,117,117],"s":[[360,282],[479,282],[598,282],[717,282],[836,282],[955,282],[1074,282]]},"tcont":{"r":[1556,490,117,117],"s":[[1193,282],[1312,282],[1431,282],[1550,282]]},"tfwd":{"r":[1666,486,125,125],"s":[[1040,151],[1167,151],[1294,151],[1421,151]]},"taft":{"r":[1781,485,127,127],"s":[[524,151],[653,151],[782,151],[911,151]]},"wiperL":{"r":[754,1630,93,93],"s":[[1599,407],[1694,407],[1789,407],[1884,407]]},"wiperR":{"r":[957,1604,129,129],"s":[[0,151],[131,151],[262,151],[393,151]]},"start1":{"r":[902,1780,145,145],"s":[[453,0],[600,0],[747,0],[894,0]]},"start2":{"r":[1235,1780,145,145],"s":[[1041,0],[1188,0],[1335,0],[1482,0]]},"pmode":{"r":[1746,1473,149,149],"s":[[0,0],[151,0],[302,0]]},"fltA":{"r":[166,152,68,100],"s":[[1389,407],[1459,407],[1529,407]]},"fltB":{"r":[258,150,74,102],"s":[[1161,407],[1237,407],[1313,407]]},"spoilA":{"r":[179,392,65,108],"s":[[111,407],[178,407]]},"spoilB":{"r":[243,390,73,110],"s":[[1669,282],[1744,282]]},"altflapsarm":{"r":[332,258,76,144],"s":[[1629,0],[1707,0]]},"bat":{"r":[594,692,53,118],"s":[[250,282],[305,282]]},"disc1":{"r":[562,928,72,124],"s":[[1548,151],[1622,151]]},"disc2":{"r":[824,928,64,124],"s":[[1696,151],[1762,151]]},"emerexit":{"r":[1003,1016,59,130],"s":[[1785,0],[1846,0],[1907,0]]},"stbypwr":{"r":[655,908,121,58],"s":[[1283,841],[1406,841],[1529,841]]},"busxfer":{"r":[655,1296,139,64],"s":[[1202,771],[1343,771]]},"maint":{"r":[830,480,51,51],"s":[[862,904],[915,904]]},"tat":{"r":[1297,460,45,45],"s":[[968,904],[1015,904]]},"attend":{"r":[950,1365,45,45],"s":[[1062,904],[1109,904]]},"grdcall":{"r":[1051,1364,45,45],"s":[[1156,904],[1203,904]]},"ovhttest":{"r":[1828,804,45,45],"s":[[1250,904],[1297,904]]},"tripreset":{"r":[1705,1055,45,45],"s":[[1344,904],[1391,904]]},"horn":{"r":[1429,1405,45,45],"s":[[1438,904],[1485,904]]},"cvrerase":{"r":[1274,1222,43,43],"s":[[1618,904],[1663,904]]},"cvrtest":{"r":[1327,1222,43,43],"s":[[1708,904],[1753,904]]},"ldgretL":{"r":[224,1798,94,104],"s":[[245,407],[341,407],[437,407]]},"ldgretR":{"r":[306,1798,90,104],"s":[[533,407],[625,407],[717,407]]},"ldgL":{"r":[382,1798,88,104],"s":[[809,407],[899,407]]},"ldgR":{"r":[461,1798,84,104],"s":[[989,407],[1075,407]]},"fltalt":{"r":[1618,1342,76,72],"s":[]},"landalt":{"r":[1620,1503,79,79],"s":[]},"gmeter":{"r":[588,303,288,155],"s":[]},"gfuel":{"r":[250,1115,140,140],"s":[]},"gegt":{"r":[562,1595,138,140],"s":[]},"gair":{"r":[1553,223,137,137],"s":[]},"gduct":{"r":[1620,740,180,150],"s":[]},"gcabin":{"r":[1165,1320,230,235],"s":[]},"gclimb":{"r":[1205,1570,145,140],"s":[]},"gvalve":{"r":[1775,1297,95,93],"s":[]},"whoLs":{"r":[1159,106,73,37],"s":[[792,1048]]},"whoLf":{"r":[1235,106,71,37],"s":[[867,1048]]},"whoRf":{"r":[1322,106,74,37],"s":[[940,1048]]},"whoRs":{"r":[1397,106,74,37],"s":[[1016,1048]]},"whonLs":{"r":[1159,145,73,36],"s":[[156,1088]]},"whonLf":{"r":[1235,145,71,36],"s":[[231,1088]]},"whonRf":{"r":[1322,145,74,36],"s":[[304,1088]]},"whonRs":{"r":[1397,145,74,36],"s":[[380,1088]]},"stbylowqty":{"r":[395,123,75,39],"s":[[1528,963]]},"stbylowpress":{"r":[395,165,75,37],"s":[[1092,1048]]},"stbyrudon":{"r":[395,206,75,39],"s":[[1605,963]]},"fltlowA":{"r":[177,300,75,36],"s":[[456,1088]]},"fltlowB":{"r":[253,300,75,36],"s":[[533,1088]]},"feel":{"r":[371,433,81,39],"s":[[1682,963]]},"speedtrim":{"r":[371,475,81,38],"s":[[962,1007]]},"machtrim":{"r":[371,517,81,38],"s":[[1045,1007]]},"autoslat":{"r":[371,558,81,39],"s":[[1765,963]]},"yawl":{"r":[210,550,77,39],"s":[[1848,963]]},"batdis":{"r":[579,494,76,38],"s":[[1128,1007]]},"trunit":{"r":[656,494,75,38],"s":[[1206,1007]]},"elecl":{"r":[732,494,74,38],"s":[[1283,1007]]},"prcapt":{"r":[1148,308,74,35],"s":[[1235,1088]]},"prlelev":{"r":[1148,347,74,36],"s":[[610,1088]]},"prlalpha":{"r":[1148,387,74,35],"s":[[1311,1088]]},"prtemp":{"r":[1148,426,74,36],"s":[[686,1088]]},"prfo":{"r":[1408,308,74,35],"s":[[1387,1088]]},"prrelev":{"r":[1408,347,74,36],"s":[[762,1088]]},"prralpha":{"r":[1408,387,74,35],"s":[[1463,1088]]},"praux":{"r":[1408,426,74,36],"s":[[838,1088]]},"zcont":{"r":[1563,440,80,39],"s":[[1927,963]]},"zfwd":{"r":[1680,440,80,39],"s":[[0,1007]]},"zaft":{"r":[1795,440,80,39],"s":[[82,1007]]},"cowl1":{"r":[1328,554,75,37],"s":[[1169,1048]]},"cowl2":{"r":[1403,554,75,37],"s":[[1246,1048]]},"wvL":{"r":[1156,592,78,39],"s":[[164,1007]]},"wvR":{"r":[1232,592,76,39],"s":[[244,1007]]},"cv1":{"r":[1326,592,77,39],"s":[[322,1007]]},"cv2":{"r":[1402,592,77,39],"s":[[401,1007]]},"dual":{"r":[1578,642,74,39],"s":[[480,1007]]},"ramL":{"r":[1652,642,79,39],"s":[[556,1007]]},"ramR":{"r":[1783,642,79,39],"s":[[637,1007]]},"smoke":{"r":[983,736,79,39],"s":[[718,1007]]},"eqlsup":{"r":[945,913,78,42],"s":[[0,963]]},"eqlexh":{"r":[1022,913,78,42],"s":[[80,963]]},"drive1":{"r":[576,857,85,41],"s":[[487,963]]},"drive2":{"r":[799,857,79,41],"s":[[574,963]]},"stbyoff":{"r":[687,837,84,44],"s":[[1532,904]]},"hoelec2":{"r":[1233,799,78,36],"s":[[914,1088]]},"hoelec1":{"r":[1330,799,76,36],"s":[[994,1088]]},"hleng1":{"r":[1158,834,77,38],"s":[[1359,1007]]},"hlelec2":{"r":[1234,834,77,38],"s":[[1438,1007]]},"hlelec1":{"r":[1331,834,75,38],"s":[[1517,1007]]},"hleng2":{"r":[1406,834,77,38],"s":[[1594,1007]]},"dfe":{"r":[1244,991,76,38],"s":[[1673,1007]]},"dfs":{"r":[1322,991,76,38],"s":[[1751,1007]]},"dlfo":{"r":[1244,1030,76,37],"s":[[1323,1048]]},"drfo":{"r":[1322,1030,76,37],"s":[[1401,1048]]},"dfc":{"r":[1400,1030,76,37],"s":[[1479,1048]]},"deq":{"r":[1168,1067,76,37],"s":[[1557,1048]]},"dlao":{"r":[1244,1067,76,37],"s":[[1635,1048]]},"drao":{"r":[1322,1067,76,37],"s":[[1713,1048]]},"dac":{"r":[1400,1067,76,37],"s":[[1791,1048]]},"dae":{"r":[1244,1107,76,38],"s":[[1829,1007]]},"das":{"r":[1322,1107,76,38],"s":[[1907,1007]]},"notarmed":{"r":[944,1064,37,74],"s":[[726,692]]},"call":{"r":[942,1429,77,41],"s":[[655,963]]},"packlL":{"r":[1603,990,80,36],"s":[[1072,1088]]},"wboL":{"r":[1603,1028,80,38],"s":[[0,1048]]},"trip1":{"r":[1603,1067,80,39],"s":[[799,1007]]},"packlR":{"r":[1767,990,79,36],"s":[[1154,1088]]},"wboR":{"r":[1767,1028,79,38],"s":[[82,1048]]},"trip2":{"r":[1767,1067,79,39],"s":[[881,1007]]},"autofail":{"r":[1582,1211,76,37],"s":[[1869,1048]]},"offsched":{"r":[1659,1211,77,37],"s":[[1947,1048]]},"altn":{"r":[1736,1211,76,37],"s":[[0,1088]]},"manual":{"r":[1813,1211,76,37],"s":[[78,1088]]},"engvalve1":{"r":[160,1112,76,38],"s":[[163,1048]]},"engvalve2":{"r":[398,1112,77,38],"s":[[241,1048]]},"sparvalve1":{"r":[158,1154,78,38],"s":[[320,1048]]},"sparvalve2":{"r":[398,1154,77,38],"s":[[400,1048]]},"filter1":{"r":[158,1265,76,38],"s":[[479,1048]]},"xfeedl":{"r":[277,1265,77,38],"s":[[557,1048]]},"filter2":{"r":[397,1265,75,38],"s":[[636,1048]]},"ctrlL":{"r":[230,1415,80,40],"s":[[734,963]]},"ctrlR":{"r":[313,1415,80,40],"s":[[816,963]]},"fpl1AFT":{"r":[130,1574,80,42],"s":[[160,963]]},"fpl1FWD":{"r":[212,1574,80,42],"s":[[242,963]]},"fpl2FWD":{"r":[327,1574,80,42],"s":[[324,963]]},"fpl2AFT":{"r":[410,1574,79,42],"s":[[406,963]]},"grdavail":{"r":[686,1100,77,38],"s":[[713,1048]]},"xferoff1":{"r":[543,1311,77,40],"s":[[898,963]]},"srcoff1":{"r":[543,1353,77,40],"s":[[977,963]]},"genoff1":{"r":[543,1393,79,43],"s":[[1798,904]]},"xferoff2":{"r":[822,1311,78,40],"s":[[1056,963]]},"srcoff2":{"r":[822,1353,78,40],"s":[[1136,963]]},"genoff2":{"r":[821,1393,81,43],"s":[[1879,904]]},"apugenoff":{"r":[680,1388,83,43],"s":[[1962,904]]},"apumaint":{"r":[571,1555,77,40],"s":[[1216,963]]},"apulop":{"r":[650,1555,74,40],"s":[[1295,963]]},"apufault":{"r":[726,1555,76,40],"s":[[1371,963]]},"apuover":{"r":[803,1555,77,40],"s":[[1449,963]]}}};
+const PARTS={};
 // B737-800 (NG) overhead: every control and light, its explanation, and the logic that links them.
 // Written in our own words. Training aid only, not approved data.
 'use strict';
@@ -1942,7 +3871,7 @@ L('notarmed', 'mid', 'NOT ARMED', 'amber', 'The EMER EXIT LIGHTS switch is not a
 const sign = [['OFF', 'Sign off.'], ['AUTO', 'Controlled automatically from flap and landing gear position (and altitude, for chime/no smoking options).'], ['ON', 'Sign on.']];
 S('nosmoke', 'mid', 'NO SMOKING', 'Controls the no smoking (or chime) sign. The legend depends on the airline.', sign, { def: 1 });
 S('belts', 'mid', 'SEAT BELTS', 'Controls the fasten seat belt and return to seat signs. The real ones chime when they change.', sign, { def: 1 });
-S('attend', 'mid', 'ATTEND', 'Calls the flight attendants: high chime in the cabin and a pink light at the exit panels.', [['OUT', 'Released.'], ['PUSH', 'Calls the attendants.']], { kind: 'push', spring: { 1: 0 } });
+S('attend', 'mid', 'ATTEND', 'Calls the flight attendants: chime in the cabin and a pink light at the exit panels.', [['OUT', 'Released.'], ['PUSH', 'Calls the attendants.']], { kind: 'push', spring: { 1: 0 } });
 S('grdcall', 'mid', 'GRD CALL', 'Sounds a horn in the nose wheel well to call the ground crew.', [['OUT', 'Released.'], ['PUSH', 'Horn sounds while pressed.']], { kind: 'push', spring: { 1: 0 } });
 L('call', 'mid', 'CALL', 'blue', 'The flight deck is being called by a flight attendant or by the ground crew.', () => 0, 'Incoming call');
 for (const s of ['L', 'R'])
@@ -2105,19 +4034,22 @@ const $ = id => document.getElementById(id);
   const raw = $('texts').textContent.replace(/\r/g, '');
   for (const b of raw.split(/^===/m).slice(1)) {
     const lines = b.split('\n'), name = lines.shift().replace(/=+\s*$/, '').replace(/\(light\)\s*$/i, '').trim();
-    let id = '', text = [], pos = [], cur = text;
+    const pos = [], out = { TEXT: [], LOGIC: [], AT: [], NOTE: [], COMPUTERS: [], BREAKERS: [] };
+    let id = '', cur = [], m;
     for (const l of lines) {
-      let m;
       if (/^\s*#/.test(l)) continue;
       if ((m = l.match(/^\s*ID:\s*(\S+)/))) { id = m[1]; cur = []; }
-      else if ((m = l.match(/^\s*TEXT:\s?(.*)/))) { cur = text; cur.push(m[1]); }
-      else if ((m = l.match(/^\s*\*\s*([^:]*):\s?(.*)/))) { pos.push([m[1].trim(), cur = [m[2]]]); }
+      else if ((m = l.match(/^\s*(TEXT|LOGIC|AT|NOTE|COMPUTERS|BREAKERS):\s?(.*)/))) (cur = out[m[1]]).push(m[2]);
+      else if ((m = l.match(/^\s*\*\s*([^:]*):\s?(.*)/))) pos.push([m[1].trim(), cur = [m[2]]]);
       else cur.push(l.trim());
     }
+    const s = k => out[k].join('\n').trim();
+    if (/^(unit|cb)\./.test(id)) { PARTS[id] = { name, at: s('AT'), note: s('NOTE') }; continue; }
     const it = CONTROLS[id] || LIGHTS[id];
     if (!it) { console.warn('Unknown ID in texts:', id, name); continue; }
     if (name) it.name = name;
-    if (text.join('').trim()) it.desc = text.join('\n').trim();
+    if (s('TEXT')) it.desc = s('TEXT');
+    it.logic = s('LOGIC'); it.note = s('NOTE'); it.COMPUTERS = s('COMPUTERS'); it.BREAKERS = s('BREAKERS');
     if (it.positions) it.show = it.positions.map((q, i) => pos[i] ? [pos[i][0] || q[0], pos[i][1].join('\n').trim()] : q);
   }
   for (const c of Object.values(CONTROLS)) c.show = c.show || c.positions;
@@ -2228,16 +4160,34 @@ function place() {
   pop.style.left = Math.max(12, Math.min(innerWidth - w - 12, left)) + 'px'; pop.style.top = Math.max(12, Math.min(innerHeight - h - 12, b.top + b.height / 2 - 60)) + 'px';
 }
 function close() { cur = null; pop.hidden = ring.hidden = true; stage.style.marginBottom = ''; }
+function refsOf(id, kind) { // a list of codes, or a plain sentence
+  const t = all[id][kind] || '', k = t.split(/[\s,]+/).filter(Boolean);
+  if (!k.length || !k.every(i => /^(unit|cb)\./.test(i))) return { ids: [], say: t };
+  return { ids: k.filter(i => PARTS[i] || console.warn('Unknown ID in', id, i)), say: '' };
+}
+const BEHIND = { P6: 'behind the first officer', P18: 'behind the captain', P91: 'electronics compartment', P92: 'electronics compartment' };
+function refList(id, kind, title) {
+  const { ids, say } = refsOf(id, kind), cb = kind === 'BREAKERS', o = [node('h3', '', title)]; if (!ids.length) return [...o, node('p', '', say || 'Not identified in the public lists.')];
+  const u = node('ul', cb ? 'cbs' : 'units'); let panel = '';
+  for (const q of ids.map(i => PARTS[i]).sort((a, b) => cb ? a.at.split(' ')[0].localeCompare(b.at.split(' ')[0], 'en', { numeric: true }) : 0)) {
+    const [p, ...g] = q.at.split(' '), li = node('li');
+    if (cb) { if (p !== panel) { const w = BEHIND[p.split('-')[0]]; u.append(node('li', 'pn', p + (w ? ', ' + w : ''))); panel = p; } li.append(node('b', '', g.join(' ')), node('span', '', q.name)); } else li.append(node('span', '', q.name), node('small', '', q.at));
+    if (q.note) li.append(node('small', 'nt', q.note)); u.append(li);
+  }
+  return [...o, u];
+}
 function draw() {
   if (!cur) return;
   const id = cur, c = CONTROLS[id], l = LIGHTS[id], it = c || l, idx = pop.contains(document.activeElement) ? [...pop.querySelectorAll('button')].indexOf(document.activeElement) : -1, top = pop.scrollTop;
   const h = node('h2', '', it.name); h.id = 'pt'; const x = node('button', 'x', '✕'); x.setAttribute('aria-label', 'Close'); x.onclick = close;
   pop.replaceChildren(h, x, node('p', 'sub', PANELS[it.panel] + (l ? ` · ${l.color} light` : '')));
   if (l) { const v = lit(id); pop.append(node('div', 'tag' + (v ? ' ' + l.color : ''), !v ? 'Light off' : v < 1 ? 'Light on, dim' : 'Light on')); }
-  pop.append(node('p', '', it.desc));
+  pop.append(node('p', '', it.desc)); if (it.logic) pop.append(node('h3', '', 'Logic behind it'), node('p', '', it.logic));
   if (l && l.fault) { const b = node('button', 'act', (st.fault[id] ? 'Clear: ' : 'Simulate: ') + l.fault); b.setAttribute('aria-pressed', !!st.fault[id]); b.onclick = () => { st.fault[id] = !st.fault[id]; if (st.fault[id] && !powered()) note('No power: set the BAT switch ON to see the light.'); refresh(); }; pop.append(b); }
   if (c && c.kind === 'dial') { const g = node('div', 'dial'), f = n => n.toLocaleString('en-US'); g.append(node('output', '', f(st.val[id]) + ' ft')); for (const k of [-10, -1, 1, 10]) { const b = node('button', '', (k > 0 ? '+' : '−') + f(Math.abs(k * c.step))); b.onclick = () => turn(id, k); g.append(b); } pop.append(g); }
   if (c && c.positions.length) { const g = node('div', 'pos'); c.show.forEach(([n, t], i) => { const b = node('button'); b.append(node('i'), node('b', '', n), node('span', '', t)); b.setAttribute('aria-pressed', (st.pos[id] ?? c.def) === i); b.onclick = () => setPos(id, i); g.append(b); }); pop.append(g); }
+  pop.append(...refList(id, 'COMPUTERS', 'Related computers'), ...refList(id, 'BREAKERS', 'Circuit breakers')); if (it.note) pop.append(node('p', '', it.note));
+  if (refsOf(id, 'BREAKERS').ids.length) pop.append(node('p', 'chk', 'Positions change between airplanes. Confirm them in the WDM or AMM for your airplane.'));
   pop.scrollTop = top; if (idx > -1) pop.querySelectorAll('button')[idx]?.focus({ preventScroll: true });
 }
 let tt; note = m => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 3500); };
@@ -2259,8 +4209,8 @@ function menus(id) { for (const [b, m] of [['bState', 'menu'], ['bFind', 'find']
 $('bState').onclick = () => { close(); menus('menu'); }; $('bFind').onclick = () => { close(); menus('find'); if (!$('find').hidden) { search(); $('q').focus(); } };
 $('bTest').onclick = () => { st.test = +!st.test; if (st.test && !powered()) note('No power: set the BAT switch ON first.'); refresh(); };
 function search() {
-  const q = $('q').value.trim().toLowerCase(), o = [];
-  for (const id in AT) { const it = all[id], n = it.name.toLowerCase(), where = PANELS[it.panel]; if (!q || (n + ' ' + where.toLowerCase()).includes(q)) { const b = node('button'); b.append(node('span', '', it.name), node('small', '', where)); b.onclick = () => { menus(); if (zoom < 2) setZoom(phone() ? 3 : 2); open(id); centre(id, false); place(); }; o.push([n.startsWith(q) ? 0 : 1, b]); } }
+  const q = $('q').value.trim().toLowerCase(), o = [], byRef = new Set(q.length > 2 ? Object.keys(PARTS).filter(i => (PARTS[i].name + ' ' + PARTS[i].at).toLowerCase().includes(q)) : []);
+  for (const id in AT) { const it = all[id], n = it.name.toLowerCase(), where = PANELS[it.panel]; if (!q || (n + ' ' + where.toLowerCase()).includes(q) || ['COMPUTERS', 'BREAKERS'].some(k => refsOf(id, k).ids.some(i => byRef.has(i)))) { const b = node('button'); b.append(node('span', '', it.name), node('small', '', where)); b.onclick = () => { menus(); if (zoom < 2) setZoom(phone() ? 3 : 2); open(id); centre(id, false); place(); }; o.push([n.startsWith(q) ? 0 : n.includes(q) ? 1 : 2, b]); } }
   $('list').replaceChildren(...(o.length ? o.sort((a, b) => a[0] - b[0]).map(a => a[1]) : [node('p', '', 'Nothing found. Try another name.')]));
 }
 $('q').oninput = search;
